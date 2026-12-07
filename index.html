@@ -1141,7 +1141,7 @@
             });
         } else if (st === 'tiller') {
             const adj = tillerAdjustable(b);
-            h += `<div class="tune-card"><div class="tune-instr">${tt('tillerInstr')}</div>${picTiller()}${adj ? `<div class="tune-range">${tt('tillerTarget', { r: isIn() ? '0 – +1/8"' : '0 – +3 mm' })}</div>` : ''}</div>`;
+            h += `<div class="tune-card"><div class="tune-instr">${tt('tillerInstr')}</div>${picTiller()}${adj ? `<div class="tune-range">${tt('tillerTarget', { r: isIn() ? '−1/4" – +1/4"' : '−6.4 – +6.4 mm' })}</div>` : ''}</div>`;
             const rv = tuneCtx.result || {};
             h += `<div class="gear-grid">${tInput('t-ttop', tt('tillerTop', { u: unitLabel('mm') }), fromMetric(rv.top != null ? rv.top : (setup.tillerTop || ''), 'mm'))}${tInput('t-tbot', tt('tillerBottom', { u: unitLabel('mm') }), fromMetric(rv.bottom != null ? rv.bottom : (setup.tillerBottom || ''), 'mm'))}</div>`;
         } else if (st === 'nock') {
@@ -1215,7 +1215,7 @@
             const diff = Math.round((top - bot) * 10) / 10, vs = fmtLen(diff, 'mm', true);
             if (!tillerAdjustable(b)) tuneCtx.result = { top, bottom: bot, ok: true, msg: tt('tillerSaved', { v: vs }) };
             else {
-                const c = rangeCheck(diff, [0, isIn() ? 3.2 : 3]), d = fmtDelta(c.d);
+                const c = rangeCheck(diff, [-6.4, 6.4]), d = fmtDelta(c.d);
                 tuneCtx.result = { top, bottom: bot, ok: !c.dir, warn: true, msg: !c.dir ? tt('tillerOk', { v: vs }) : tt(c.dir === 'down' ? 'tillerHigh' : 'tillerLow', { v: vs, d }) };
             }
             logTune('tiller', `${fmtLen(top, 'mm')} / ${fmtLen(bot, 'mm')} (${vs})`, tuneCtx.result.ok, { tillerTop: top, tillerBottom: bot });
