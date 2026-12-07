@@ -1094,7 +1094,19 @@
     function logTune(step, txt, ok, setupPatch) {
         updateBow(tuneCtx.bowId, b => { b.tuning = b.tuning || []; b.tuning.push({ t: Date.now(), step, txt, ok }); b.setup = Object.assign(b.setup || {}, setupPatch || {}); });
     }
-    function tInput(id, label, val) { return `<div class="gear-input-group"><label class="gear-label">${label}</label><input type="number" inputmode="decimal" id="${id}" class="gear-input" style="font-size:18px; font-weight:800;" value="${esc(val == null ? '' : val)}" oninput="tuneCtx.result=null; tuneCtx.err=''; renderTuneFooter(); document.getElementById('tune-result').innerHTML='';"></div>`; }
+    function tInput(id, label, val) {
+        const inch = isIn(), shown = inch && val !== '' && val != null ? frac(val).replace('"', '') : (val == null ? '' : val);
+        const typeAttr = inch ? 'type="text" autocomplete="off" placeholder="7 5/8"' : 'type="number" inputmode="decimal"';
+        return `<div class="gear-input-group"><label class="gear-label">${label}</label><input ${typeAttr} id="${id}" class="gear-input" style="font-size:18px; font-weight:800;" value="${esc(shown)}" oninput="tuneCtx.result=null; tuneCtx.err=''; renderTuneFooter(); document.getElementById('tune-result').innerHTML='';"></div>`;
+    }
+    function readLen(id) {
+        const raw = String(document.getElementById(id).value || '').trim().replace(/["״]/g, '').replace(',', '.');
+        if (!raw) return null;
+        if (!isIn()) return num(raw);
+        const m = raw.match(/^(-?)(?:(\d+(?:\.\d+)?)(?:\s+|-))?(\d+)\s*\/\s*(\d+)$/);
+        if (m) { const d = +m[4]; if (!d) return null; const v = (m[2] ? +m[2] : 0) + (+m[3]) / d; return m[1] ? -v : v; }
+        return /^-?\d+(\.\d+)?$/.test(raw) ? parseFloat(raw) : null;
+    }
     function renderTune() {
         const b = tuneBow(), steps = tuneSteps(b), st = steps[tuneCtx.idx], total = steps.length - 1;
         const titles = { gear: tt('gearCheck'), brace: tt('brace'), recheck: tt('recheck'), align: tt('align'), tiller: tt('tiller'), nock: tt('nockPt'), done: tt('done') };
@@ -1184,7 +1196,7 @@
         const b = tuneBow(), st = tuneSteps(b)[tuneCtx.idx];
         tuneCtx.err = ''; tuneCtx.result = null;
         if (st === 'brace' || st === 'recheck') {
-            const raw = num(document.getElementById('t-brace').value), v = raw == null ? null : toMetric(raw, 'cm');
+            const raw = readLen('t-brace'), v = raw == null ? null : toMetric(raw, 'cm');
             if (v == null) { tuneCtx.err = tt('fillAll'); return renderTune(); }
             const r = braceRange(b), c = rangeCheck(v, r);
             tuneCtx.result = { v, ok: !c.dir, dir: c.dir, warn: true, msg: !c.dir ? tt('braceOk', { v: fmtLen(v, 'cm') }) : tt(c.dir === 'up' ? 'braceLow' : 'braceHigh', { d: fmtDelta(c.d * 10) }) };
@@ -1198,17 +1210,17 @@
             tuneCtx.result = { ok, warn: true, fix: fixes, msg: ok ? tt('alignOk') : fixes.map(f => tt('moveTip', { limb: tt(f.limb === 'top' ? 'topW' : 'bottomW'), dir: tt(f.dir === 'right' ? 'rightW' : 'leftW') })).join('<br>') };
             logTune('align', ok ? tt('centered') : fixes.map(f => (f.limb === 'top' ? '↑' : '↓') + (f.dir === 'right' ? '→' : '←')).join(' '), ok, { alignOk: ok });
         } else if (st === 'tiller') {
-            const tr = num(document.getElementById('t-ttop').value), br = num(document.getElementById('t-tbot').value), top = tr == null ? null : toMetric(tr, 'mm'), bot = br == null ? null : toMetric(br, 'mm');
+            const tr = readLen('t-ttop'), br = readLen('t-tbot'), top = tr == null ? null : toMetric(tr, 'mm'), bot = br == null ? null : toMetric(br, 'mm');
             if (top == null || bot == null) { tuneCtx.err = tt('fillAll'); return renderTune(); }
             const diff = Math.round((top - bot) * 10) / 10, vs = fmtLen(diff, 'mm', true);
             if (!tillerAdjustable(b)) tuneCtx.result = { top, bottom: bot, ok: true, msg: tt('tillerSaved', { v: vs }) };
             else {
-                const c = rangeCheck(diff, [0, 3]), d = fmtDelta(c.d);
+                const c = rangeCheck(diff, [0, isIn() ? 3.2 : 3]), d = fmtDelta(c.d);
                 tuneCtx.result = { top, bottom: bot, ok: !c.dir, warn: true, msg: !c.dir ? tt('tillerOk', { v: vs }) : tt(c.dir === 'down' ? 'tillerHigh' : 'tillerLow', { v: vs, d }) };
             }
             logTune('tiller', `${fmtLen(top, 'mm')} / ${fmtLen(bot, 'mm')} (${vs})`, tuneCtx.result.ok, { tillerTop: top, tillerBottom: bot });
         } else if (st === 'nock') {
-            const raw = num(document.getElementById('t-nock').value), v = raw == null ? null : toMetric(raw, 'mm');
+            const raw = readLen('t-nock'), v = raw == null ? null : toMetric(raw, 'mm');
             if (v == null) { tuneCtx.err = tt('fillAll'); return renderTune(); }
             const c = rangeCheck(v, nockRange(b)), d = fmtDelta(c.d);
             tuneCtx.result = { v, ok: !c.dir, dir: c.dir, msg: !c.dir ? tt('nockOk', { v: fmtLen(v, 'mm') }) : tt(c.dir === 'up' ? 'nockLow' : 'nockHigh', { d }) };
