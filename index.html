@@ -221,6 +221,12 @@
             <button class="next-btn" style="font-size:15px; padding:14px;" onclick="addBow()" id="l-add-bow"></button>
         </div>
     </div>
+    <div id="ui-dialog" class="modal-overlay">
+        <div style="background:var(--card); border:1px solid #333; border-radius:16px; padding:20px; width:100%; max-width:360px;">
+            <div id="ui-dialog-msg" dir="auto" style="font-size:16px; font-weight:700; line-height:1.5; margin-bottom:18px;"></div>
+            <div id="ui-dialog-btns" class="tune-btn-row"></div>
+        </div>
+    </div>
     <div id="bow-screen" class="screen">
         <header><button onclick="bowBack()" style="background:none; border:none; color:var(--gray); font-size:22px;">←</button><div class="header-center"><div id="bow-title" class="stat-label" style="color:#fff;"></div></div><button id="bow-save-btn" onclick="bowSave()" style="background:none; border:none; color:var(--accent); font-weight:bold;"></button></header>
         <div id="bow-form" class="scroll-body"></div>
@@ -1033,16 +1039,33 @@
     }
     function bowSave() {
         const b = curBow();
-        if (!String(b.name || '').trim()) { alert(tt('nameNeeded')); return; }
+        if (!String(b.name || '').trim()) { uiDialog(tt('nameNeeded')); return; }
         if (!bowEdit.id) {
             const bows = loadBows(); bows.push(b); saveBows(bows);
             bowEdit = { id: b.id, draft: null };
-            if (confirm(tt('startTuning'))) { startTuning(b.id); return; }
+            uiDialog(tt('startTuning'), () => startTuning(b.id), () => showGearScreen());
+            return;
         }
         showGearScreen();
     }
-    function bowBack() { if (bowEdit.id && !String((curBow() || {}).name || '').trim()) { alert(tt('nameNeeded')); return; } showGearScreen(); }
-    function deleteBow() { if (!confirm(tt('delConfirm'))) return; saveBows(loadBows().filter(b => b.id !== bowEdit.id)); showGearScreen(); }
+    function bowBack() { if (bowEdit.id && !String((curBow() || {}).name || '').trim()) { uiDialog(tt('nameNeeded')); return; } showGearScreen(); }
+    function deleteBow() { const id = bowEdit.id; uiDialog(tt('delConfirm'), () => { saveBows(loadBows().filter(b => b.id !== id)); showGearScreen(); }, () => {}, true); }
+    // In-app dialog (pop-ups are blocked in some previews)
+    let uiDlg = null;
+    function uiDialog(msg, onYes, onNo, danger) {
+        uiDlg = { onYes, onNo };
+        const ask = typeof onYes === 'function';
+        document.getElementById('ui-dialog-msg').innerText = msg;
+        document.getElementById('ui-dialog-btns').innerHTML = ask
+            ? `<button class="sec-btn" style="margin-top:0;" onclick="uiDialogClose(false)">${tt('no')}</button><button class="next-btn" style="margin-top:0; font-size:16px; padding:15px;${danger ? ' background:var(--red); color:#fff;' : ''}" onclick="uiDialogClose(true)">${tt('yes')}</button>`
+            : `<button class="next-btn" style="margin-top:0; font-size:16px; padding:15px; grid-column:1 / -1;" onclick="uiDialogClose(false)">OK</button>`;
+        document.getElementById('ui-dialog').style.display = 'flex';
+    }
+    function uiDialogClose(yes) {
+        document.getElementById('ui-dialog').style.display = 'none';
+        const d = uiDlg; uiDlg = null; if (!d) return;
+        if (yes && d.onYes) d.onYes(); else if (!yes && d.onNo) d.onNo();
+    }
     // ---- Tuning ----
     let tuneCtx = null;
     function tuneSteps(b) {
@@ -1055,8 +1078,8 @@
     function tuneBow() { return getBow(tuneCtx.bowId); }
     function tuneExit() {
         const st = tuneSteps(tuneBow())[tuneCtx.idx];
-        if (st !== 'done' && !confirm(tt('exitTune'))) return;
-        openBow(tuneCtx.bowId);
+        if (st === 'done') { openBow(tuneCtx.bowId); return; }
+        uiDialog(tt('exitTune'), () => openBow(tuneCtx.bowId), () => {});
     }
     function missingFields(b) {
         const p = getProfile(), m = [];
