@@ -105,6 +105,30 @@
         .hit-count { font-size: 9px; margin-bottom: 4px; color: var(--text); font-weight: bold; }
         .ins-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: center; }
         .ins-val { font-size: 17px; font-weight: 900; margin-top: 3px; }
+        .scroll-body { flex-grow: 1; overflow-y: auto; padding: 15px 0 40px; display: flex; flex-direction: column; gap: 8px; }
+        .bow-card { background: var(--card); border: 1px solid #222; border-radius: 12px; padding: 14px 15px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+        .bow-card-name { font-size: 15px; font-weight: 800; }
+        .bow-card-sub { font-size: 11px; color: var(--gray); margin-top: 3px; }
+        .seg { display: grid; gap: 6px; grid-auto-flow: column; grid-auto-columns: 1fr; }
+        .seg-btn { background: #111; border: 1px solid #333; color: #bbb; padding: 11px 6px; border-radius: 8px; font-size: 13px; font-weight: 800; cursor: pointer; }
+        .seg-btn.on { background: var(--accent); color: #000; border-color: var(--accent); }
+        .tune-progress { display: flex; gap: 4px; padding-top: 10px; }
+        .tune-progress div { flex: 1; height: 4px; border-radius: 2px; background: #333; }
+        .tune-progress div.done { background: var(--accent); }
+        .tune-progress div.cur { background: #fff; }
+        .tune-card { background: var(--card); border: 1px solid #222; border-radius: 12px; padding: 14px 15px; }
+        .tune-instr { font-size: 14px; line-height: 1.5; color: #ddd; }
+        .tune-range { font-size: 12px; color: var(--gray); margin-top: 8px; }
+        .tune-result { border-radius: 12px; padding: 12px 15px; font-size: 14px; font-weight: 700; line-height: 1.5; }
+        .tune-result.ok { background: rgba(76,217,100,0.12); border: 1px solid var(--green); color: var(--green); }
+        .tune-result.fix { background: rgba(255,204,0,0.1); border: 1px solid var(--yellow); color: var(--yellow); }
+        .tune-warn { background: rgba(255,59,48,0.12); border: 1px solid var(--red); color: #ff8a80; border-radius: 10px; padding: 10px 12px; font-size: 13px; font-weight: 700; }
+        .tune-err { color: #ff8a80; font-size: 12px; font-weight: 700; }
+        .tune-pic { display: block; width: 100%; max-width: 280px; margin: 4px auto 0; }
+        .tune-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .tune-btn-row .next-btn { font-size: 16px; padding: 15px; }
+        .sec-btn { background: #222; color: #fff; border: 1px solid #444; width: 100%; padding: 15px; border-radius: 12px; font-size: 16px; font-weight: 900; margin-top: 15px; }
+        .hist-line { display: flex; justify-content: space-between; font-size: 12px; color: #ccc; padding: 7px 0; border-bottom: 1px solid #1e1e1e; }
     </style>
 </head>
 <body>
@@ -186,13 +210,26 @@
                     <input type="text" id="g-owner-name" class="gear-input" placeholder="Your Name">
                 </div>
             </div>   
+            <div class="gear-grid">
+                <div class="gear-input-group"><label class="gear-label" id="l-hand"></label><select id="g-hand" class="gear-input"><option value=""></option><option value="R" id="l-hand-r"></option><option value="L" id="l-hand-l"></option></select></div>
+                <div class="gear-input-group"><label class="gear-label" id="l-drawlen"></label><input type="number" inputmode="decimal" id="g-drawlen" class="gear-input"></div>
+            </div>
             <div class="gear-section-title">Language / שפה</div>
             <div class="gear-grid" style="grid-template-columns: 1fr;"><select id="lang-select" class="gear-input" onchange="toggleLang(this.value)"><option value="en">English</option><option value="he">עברית</option></select></div>
-            <div class="gear-section-title" id="l-riser-title"></div><div class="gear-grid"><div class="gear-input-group"><label id="l-r-make" class="gear-label"></label><input type="text" id="g-r-make" class="gear-input"></div><div class="gear-input-group"><label id="l-r-len" class="gear-label"></label><input type="text" id="g-r-len" class="gear-input"></div></div>
-            <div class="gear-section-title" id="l-limb-title"></div><div class="gear-grid"><div class="gear-input-group"><label id="l-l-make" class="gear-label"></label><input type="text" id="g-l-make" class="gear-input"></div><div class="gear-input-group"><label id="l-l-len" class="gear-label"></label><input type="text" id="g-l-len" class="gear-input"></div><div class="gear-input-group"><label id="l-l-weight" class="gear-label"></label><input type="text" id="g-l-weight" class="gear-input"></div></div>
-            <div class="gear-section-title" id="l-arrow-title"></div><div class="gear-grid"><div class="gear-input-group"><label id="l-a-make" class="gear-label"></label><input type="text" id="g-a-make" class="gear-input"></div><div class="gear-input-group"><label id="l-a-spine" class="gear-label"></label><input type="text" id="g-a-spine" class="gear-input"></div><div class="gear-input-group"><label id="l-a-len" class="gear-label"></label><input type="text" id="g-a-len" class="gear-input"></div><div class="gear-input-group"><label id="l-a-point" class="gear-label"></label><input type="text" id="g-a-point" class="gear-input"></div><div class="gear-input-group"><label id="l-a-nock" class="gear-label"></label><input type="text" id="g-a-nock" class="gear-input"></div><div class="gear-input-group"><label id="l-a-vanes" class="gear-label"></label><input type="text" id="g-a-vanes" class="gear-input"></div></div>
-            <div class="gear-section-title" id="l-crawl-title"></div><div class="crawl-grid" id="crawl-inputs"></div>
+            <div class="gear-section-title" id="l-bows-title"></div>
+            <div id="bow-cards" style="display:flex; flex-direction:column; gap:8px;"></div>
+            <button class="next-btn" style="font-size:15px; padding:14px;" onclick="addBow()" id="l-add-bow"></button>
         </div>
+    </div>
+    <div id="bow-screen" class="screen">
+        <header><button onclick="bowBack()" style="background:none; border:none; color:var(--gray); font-size:22px;">←</button><div class="header-center"><div id="bow-title" class="stat-label" style="color:#fff;"></div></div><button id="bow-save-btn" onclick="bowSave()" style="background:none; border:none; color:var(--accent); font-weight:bold;"></button></header>
+        <div id="bow-form" class="scroll-body"></div>
+    </div>
+    <div id="tune-screen" class="screen">
+        <header><button onclick="tuneExit()" style="background:none; border:none; color:var(--gray); font-size:22px;">←</button><div class="header-center"><div id="tune-title" class="stat-label" style="color:#fff;"></div></div><div style="min-width:30px;"></div></header>
+        <div id="tune-progress" class="tune-progress"></div>
+        <div id="tune-body" class="scroll-body"></div>
+        <div id="tune-footer" style="padding-bottom:20px;"></div>
     </div>
 </div>
 <script>
@@ -316,7 +353,10 @@
         const ids = ['l-tagline', 'l-gear-link', 'l-avg', 'l-total', 'l-clear', 'l-setup-title', 'l-save', 'l-riser-title', 'l-r-make', 'l-r-len', 'l-limb-title', 'l-l-make', 'l-l-len', 'l-l-weight', 'l-arrow-title', 'l-a-make', 'l-a-spine', 'l-a-len', 'l-a-point', 'l-a-nock', 'l-a-vanes', 'l-crawl-title', 'l-import'];
         const keys = ['tagline', 'gear', 'avg', 'total', 'clear', 'setup', 'save', 'riser', 'riserMake', 'riserLen', 'limbs', 'limbMake', 'limbLen', 'limbWeight', 'arrows', 'arrMake', 'arrSpine', 'arrLen', 'point', 'nock', 'vanes', 'crawls', 'importBtn'];
         ids.forEach((id, i) => { if(document.getElementById(id)) document.getElementById(id).innerText = t[keys[i]]; });
+        [['l-hand','hand'],['l-hand-r','handR'],['l-hand-l','handL'],['l-drawlen','drawLen'],['l-bows-title','myBows'],['l-add-bow','addBow']].forEach(([id,k]) => { const el = document.getElementById(id); if (el) el.innerText = tt(k); });
         renderMainMenu(); localStorage.setItem('archer_lang', lang);
+        if (document.getElementById('gear-screen').classList.contains('active-screen')) renderBowCards();
+        if (document.getElementById('bow-screen').classList.contains('active-screen')) renderBowForm();
     }
     function renderMainMenu() {
         const menu = document.getElementById('main-menu'); menu.innerHTML = '';
@@ -821,21 +861,393 @@
     function showGearScreen() {
         const g = JSON.parse(localStorage.getItem('archer_gear') || "{}");
         document.getElementById('g-owner-name').value = g.ownerName || ""; document.getElementById('lang-select').value = state.lang;
-        ['r_make', 'r_len', 'l_make', 'l_len', 'l_weight', 'a_make', 'a_spine', 'a_len', 'a_point', 'a_nock', 'a_vanes'].forEach(k => { if(document.getElementById(`g-${k.replace('_','-')}`)) document.getElementById(`g-${k.replace('_','-')}`).value = g[k] || ""; });
-        for(let d=5; d<=50; d+=5) { if(document.getElementById(`c-${d}`)) document.getElementById(`c-${d}`).value = (g.crawls && g.crawls[d]) ? g.crawls[d] : ""; }
+        document.getElementById('g-hand').value = g.hand || ""; document.getElementById('g-drawlen').value = g.drawLen || "";
+        renderBowCards();
         showScreen('gear-screen');
     }
     function saveGear() {
-        const crawls = {}; for(let d=5; d<=50; d+=5) { const el = document.getElementById(`c-${d}`); if(el) crawls[d] = el.value; }
-        const gear = { ownerName: document.getElementById('g-owner-name')?.value || "", r_make: document.getElementById('g-r-make')?.value || "", r_len: document.getElementById('g-r-len')?.value || "", l_make: document.getElementById('g-l-make')?.value || "", l_len: document.getElementById('g-l-len')?.value || "", l_weight: document.getElementById('g-l-weight')?.value || "", a_make: document.getElementById('g-a-make')?.value || "", a_spine: document.getElementById('g-a-spine')?.value || "", a_len: document.getElementById('g-a-len')?.value || "", a_point: document.getElementById('g-a-point')?.value || "", a_nock: document.getElementById('g-a-nock')?.value || "", a_vanes: document.getElementById('g-a-vanes')?.value || "", crawls: crawls };
-        localStorage.setItem('archer_gear', JSON.stringify(gear)); state.gear = gear; showScreen('home');
+        const g = getProfile();
+        g.ownerName = document.getElementById('g-owner-name')?.value || "";
+        g.hand = document.getElementById('g-hand')?.value || "";
+        g.drawLen = document.getElementById('g-drawlen')?.value || "";
+        localStorage.setItem('archer_gear', JSON.stringify(g)); state.gear = g; showScreen('home');
+    }
+    // ===== Bows + tuning =====
+    const TT = {
+        en: {
+            hand: "Hand", handR: "Right-handed", handL: "Left-handed", drawLen: "Draw length (in)", myBows: "My bows", addBow: "+ ADD BOW",
+            newBow: "NEW BOW", bow: "BOW", save: "SAVE", noBows: "No bows yet. Add your first bow.",
+            bowName: "Bow name", style: "Style", barebow: "Barebow", trad: "Traditional",
+            riser: "Riser", riserMake: "Riser make", riserLen: "Riser length (in)", limbs: "Limbs", limbMake: "Limb make", limbSize: "Limb length", limbS: "Short", limbM: "Medium", limbL: "Long", labelWeight: "Label weight (lb)", bowLenCalc: "Bow length",
+            bowDetails: "Bow", tradType: "Bow type", longbow: "Longbow", flatbow: "Flatbow", tradRecurve: "Recurve", bowMake: "Bow make", bowLen: "Bow length (in)", bowWeight: "Draw weight (lb)", takedown: "Takedown", tillerBolts: "Tiller bolts", yes: "Yes", no: "No",
+            arrows: "Arrows", arrMake: "Arrow make", material: "Material", carbon: "Carbon", aluminum: "Aluminum", wood: "Wood", spine: "Spine", arrLen: "Arrow length (in)", point: "Point weight (gr)", nock: "Nock", fletch: "Vanes / feathers",
+            crawls: "Barebow crawls", tuneBow: "TUNE THIS BOW", tuneHist: "Tuning history", noHist: "No tuning yet", deleteBow: "Delete bow", delConfirm: "Delete this bow and its tuning history?",
+            startTuning: "Bow saved. Start tuning now?", nameNeeded: "Enter a bow name first",
+            stepOf: "Step {a} of {b}", gearCheck: "Gear check", gearOk: "Your gear is complete. Confirm it to start tuning.", gearMissing: "Fill in the missing details to continue. They save to your bow automatically.", profile: "Archer", edit: "EDIT", confirm: "CONFIRM",
+            brace: "Brace height", recheck: "Re-check brace height", align: "Limb alignment", tiller: "Tiller", nockPt: "Nocking point", done: "Setup done",
+            check: "CHECK", nextStep: "NEXT STEP", finish: "FINISH", fillAll: "Fill in all fields first",
+            braceInstr: "Use a bow square. Measure from the pivot point (deepest point of the grip) straight to the string.", braceInput: "Brace height (cm)", range: "Typical range for this bow: {r}",
+            braceRecheckInstr: "Tiller changes move the brace height. Measure it again.",
+            braceOk: "Brace height {v} cm is in range ✓", braceLow: "Brace height too low. Raise it by about {d} mm.", braceHigh: "Brace height too high. Lower it by about {d} mm.",
+            unstring: "⚠️ Unstring the bow before making any adjustment.",
+            alignInstr: "Check that the string runs down the center of both limbs. Use alignment gauges or sight down the string.", topLimb: "Top limb", bottomLimb: "Bottom limb", centered: "Centered", strLeft: "String left", strRight: "String right",
+            alignOk: "Both limbs aligned ✓", moveTip: "Move the {limb} tip to the {dir}.", topW: "top limb", bottomW: "bottom limb", leftW: "left", rightW: "right",
+            tillerInstr: "Measure from where each limb meets the riser, straight to the string. Top and bottom.", tillerTop: "Top (mm)", tillerBottom: "Bottom (mm)", tillerTarget: "Target tiller: {r}", tillerIs: "Tiller: {v} mm",
+            tillerOk: "Tiller {v} mm is on target ✓", tillerHigh: "Tiller {v} mm. Reduce it by about {d} mm: make the top limb stronger or the bottom limb weaker.", tillerLow: "Tiller {v} mm. Increase it by about {d} mm: make the top limb weaker or the bottom limb stronger.", tillerSaved: "Tiller {v} mm saved ✓ (not adjustable on this bow)",
+            nockInstr: "Use a bow square on the arrow rest. Measure from the arrow rest line up to the bottom of the top nocking point locator.", nockInput: "Nocking point (mm)", startRange: "Starting range: {r}. Fine-tuned later with bare shafts.",
+            nockOk: "Nocking point {v} mm is in range ✓", nockLow: "Nocking point too low. Raise it by about {d} mm.", nockHigh: "Nocking point too high. Lower it by about {d} mm.",
+            doneMsg: "Setup phase complete. Your values are saved to this bow.", backToBow: "BACK TO BOW", exitTune: "Leave tuning? Your checks so far are saved.",
+            stepNames: { brace: "Brace", recheck: "Brace re-check", align: "Alignment", tiller: "Tiller", nock: "Nocking point" }
+        },
+        he: {
+            hand: "יד", handR: "ימני", handL: "שמאלי", drawLen: "אורך משיכה (אינץ׳)", myBows: "הקשתות שלי", addBow: "+ הוסף קשת",
+            newBow: "קשת חדשה", bow: "קשת", save: "שמור", noBows: "אין עדיין קשתות. הוסף את הקשת הראשונה.",
+            bowName: "שם הקשת", style: "סגנון", barebow: "ברבו", trad: "מסורתי",
+            riser: "רייזר", riserMake: "יצרן רייזר", riserLen: "אורך רייזר (אינץ׳)", limbs: "כנפיים", limbMake: "יצרן כנפיים", limbSize: "אורך כנפיים", limbS: "קצרות", limbM: "בינוניות", limbL: "ארוכות", labelWeight: "כח על התווית (ליב׳)", bowLenCalc: "אורך קשת",
+            bowDetails: "קשת", tradType: "סוג קשת", longbow: "לונגבו", flatbow: "פלטבו", tradRecurve: "רקרב", bowMake: "יצרן קשת", bowLen: "אורך קשת (אינץ׳)", bowWeight: "כח משיכה (ליב׳)", takedown: "מתפרקת", tillerBolts: "ברגי טילר", yes: "כן", no: "לא",
+            arrows: "חצים", arrMake: "יצרן חץ", material: "חומר", carbon: "קרבון", aluminum: "אלומיניום", wood: "עץ", spine: "ספיין", arrLen: "אורך חץ (אינץ׳)", point: "משקל פוינט (גריין)", nock: "נוק", fletch: "כנפונים / נוצות",
+            crawls: "Crawls", tuneBow: "כוונון הקשת", tuneHist: "היסטוריית כוונון", noHist: "עדיין אין כוונונים", deleteBow: "מחק קשת", delConfirm: "למחוק את הקשת ואת היסטוריית הכוונון שלה?",
+            startTuning: "הקשת נשמרה. להתחיל כוונון עכשיו?", nameNeeded: "הכנס שם לקשת קודם",
+            stepOf: "שלב {a} מתוך {b}", gearCheck: "בדיקת ציוד", gearOk: "הציוד שלך מלא. אשר כדי להתחיל כוונון.", gearMissing: "מלא את הפרטים החסרים כדי להמשיך. הם נשמרים לקשת אוטומטית.", profile: "קשת (ארצ׳ר)", edit: "ערוך", confirm: "אשר",
+            brace: "גובה מיתר", recheck: "בדיקה חוזרת של גובה מיתר", align: "יישור כנפיים", tiller: "טילר", nockPt: "נקודת נוק", done: "ההכנה הושלמה",
+            check: "בדוק", nextStep: "שלב הבא", finish: "סיום", fillAll: "מלא את כל השדות קודם",
+            braceInstr: "השתמש בבאו סקוור. מדוד מנקודת הציר (הנקודה העמוקה בידית) ישר אל המיתר.", braceInput: "גובה מיתר (ס״מ)", range: "טווח מקובל לקשת הזו: {r}",
+            braceRecheckInstr: "שינוי טילר מזיז את גובה המיתר. מדוד שוב.",
+            braceOk: "גובה מיתר {v} ס״מ בטווח ✓", braceLow: "גובה המיתר נמוך מדי. הגבה אותו בכ-{d} מ״מ.", braceHigh: "גובה המיתר גבוה מדי. הנמך אותו בכ-{d} מ״מ.",
+            unstring: "⚠️ הורד את המיתר מהקשת לפני כל שינוי.",
+            alignInstr: "בדוק שהמיתר עובר במרכז שתי הכנפיים. השתמש במדי יישור או הסתכל לאורך המיתר.", topLimb: "כנף עליונה", bottomLimb: "כנף תחתונה", centered: "במרכז", strLeft: "מיתר שמאלה", strRight: "מיתר ימינה",
+            alignOk: "שתי הכנפיים מיושרות ✓", moveTip: "הזז את קצה ה{limb} {dir}.", topW: "כנף העליונה", bottomW: "כנף התחתונה", leftW: "שמאלה", rightW: "ימינה",
+            tillerInstr: "מדוד מהמקום שבו כל כנף נכנסת לרייזר, ישר אל המיתר. למעלה ולמטה.", tillerTop: "עליון (מ״מ)", tillerBottom: "תחתון (מ״מ)", tillerTarget: "טילר יעד: {r}", tillerIs: "טילר: {v} מ״מ",
+            tillerOk: "טילר {v} מ״מ ביעד ✓", tillerHigh: "טילר {v} מ״מ. הקטן אותו בכ-{d} מ״מ: חזק את הכנף העליונה או החלש את התחתונה.", tillerLow: "טילר {v} מ״מ. הגדל אותו בכ-{d} מ״מ: החלש את הכנף העליונה או חזק את התחתונה.", tillerSaved: "טילר {v} מ״מ נשמר ✓ (לא ניתן לכוונון בקשת הזו)",
+            nockInstr: "הנח באו סקוור על משענת החץ. מדוד מקו המשענת עד לתחתית מחוון נקודת הנוק העליון.", nockInput: "נקודת נוק (מ״מ)", startRange: "טווח התחלתי: {r}. כוונון עדין בהמשך עם חצים ללא נוצות.",
+            nockOk: "נקודת הנוק {v} מ״מ בטווח ✓", nockLow: "נקודת הנוק נמוכה מדי. הגבה אותה בכ-{d} מ״מ.", nockHigh: "נקודת הנוק גבוהה מדי. הנמך אותה בכ-{d} מ״מ.",
+            doneMsg: "שלב ההכנה הושלם. הערכים נשמרו בקשת.", backToBow: "חזרה לקשת", exitTune: "לצאת מהכוונון? הבדיקות עד עכשיו נשמרו.",
+            stepNames: { brace: "גובה מיתר", recheck: "בדיקה חוזרת", align: "יישור", tiller: "טילר", nock: "נקודת נוק" }
+        }
+    };
+    function tt(k, vars) { let s = (TT[state.lang] || TT.en)[k]; if (s === undefined) s = TT.en[k]; if (typeof s === 'string' && vars) Object.keys(vars).forEach(v => { s = s.split('{' + v + '}').join(vars[v]); }); return s; }
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+    function num(v) { const n = parseFloat(String(v == null ? '' : v).replace(',', '.')); return isNaN(n) ? null : n; }
+    function getProfile() { try { return JSON.parse(localStorage.getItem('archer_gear') || '{}'); } catch (e) { return {}; } }
+    function setProfile(k, v) { const g = getProfile(); g[k] = v; localStorage.setItem('archer_gear', JSON.stringify(g)); state.gear = g; }
+    function loadBows() { try { return JSON.parse(localStorage.getItem('archer_bows') || '[]'); } catch (e) { return []; } }
+    function saveBows(b) { localStorage.setItem('archer_bows', JSON.stringify(b)); }
+    function getBow(id) { return loadBows().find(b => b.id === id); }
+    function updateBow(id, fn) { const bows = loadBows(), b = bows.find(x => x.id === id); if (!b) return null; fn(b); saveBows(bows); return b; }
+    function blankBow() { return { id: Date.now(), name: '', style: 'barebow', r_make: '', r_len: '', l_make: '', l_size: '', l_weight: '', tradType: '', bowMake: '', bowLen: '', takedown: '', tillerBolts: '', a_make: '', a_material: '', a_spine: '', a_len: '', a_point: '', a_nock: '', a_vanes: '', crawls: {}, setup: {}, tuning: [] }; }
+    function migrateGear() {
+        if (localStorage.getItem('archer_bows') !== null) return;
+        const g = getProfile(), keys = ['r_make', 'r_len', 'l_make', 'l_len', 'l_weight', 'a_make', 'a_spine', 'a_len', 'a_point', 'a_nock', 'a_vanes'];
+        const has = keys.some(k => g[k]) || (g.crawls && Object.values(g.crawls).some(v => v));
+        if (!has) { saveBows([]); return; }
+        const lz = String(g.l_len || '').toLowerCase().trim();
+        const size = /long|^l$|ארוכ/.test(lz) ? 'L' : /med|^m$|בינונ/.test(lz) ? 'M' : /short|^s$|קצר/.test(lz) ? 'S' : '';
+        const b = blankBow();
+        Object.assign(b, { name: g.r_make || 'My bow', r_make: g.r_make || '', r_len: num(g.r_len) != null ? String(num(g.r_len)) : '', l_make: g.l_make || '', l_size: size, l_weight: num(g.l_weight) != null ? String(num(g.l_weight)) : '', a_make: g.a_make || '', a_spine: g.a_spine || '', a_len: num(g.a_len) != null ? String(num(g.a_len)) : '', a_point: num(g.a_point) != null ? String(num(g.a_point)) : '', a_nock: g.a_nock || '', a_vanes: g.a_vanes || '', crawls: g.crawls || {} });
+        saveBows([b]);
+    }
+    function bowLength(b) {
+        if (b.style === 'trad') return num(b.bowLen);
+        const r = num(b.r_len), add = { S: 41, M: 43, L: 45 }[b.l_size];
+        return (r != null && add) ? r + add : null;
+    }
+    function bowSummary(b) {
+        const bl = bowLength(b), w = b.style === 'trad' ? b.l_weight : b.l_weight;
+        const parts = [b.style === 'trad' ? (tt(b.tradType === 'longbow' ? 'longbow' : b.tradType === 'flatbow' ? 'flatbow' : b.tradType === 'recurve' ? 'tradRecurve' : 'trad')) : tt('barebow')];
+        if (bl) parts.push(bl + '"'); if (w) parts.push(w + '#');
+        return parts.join(' · ');
+    }
+    // ---- Gear: bow cards ----
+    function renderBowCards() {
+        const box = document.getElementById('bow-cards'); if (!box) return;
+        const bows = loadBows();
+        box.innerHTML = bows.length ? '' : `<div style="color:var(--gray); font-size:13px; padding:6px 0;">${tt('noBows')}</div>`;
+        bows.forEach(b => {
+            box.insertAdjacentHTML('beforeend', `<div class="bow-card" onclick="openBow(${b.id})"><div><div class="bow-card-name">${esc(b.name || tt('bow'))}</div><div class="bow-card-sub">${esc(bowSummary(b))}</div></div><span style="color:var(--gray); font-size:20px;">›</span></div>`);
+        });
+    }
+    let bowEdit = { id: null, draft: null };
+    function addBow() { bowEdit = { id: null, draft: blankBow() }; renderBowForm(); showScreen('bow-screen'); }
+    function openBow(id) { bowEdit = { id: id, draft: null }; renderBowForm(); showScreen('bow-screen'); }
+    function curBow() { return bowEdit.id ? getBow(bowEdit.id) : bowEdit.draft; }
+    function setBowField(k, v, rerender) {
+        if (bowEdit.id) updateBow(bowEdit.id, b => { b[k] = v; }); else bowEdit.draft[k] = v;
+        if (rerender) renderBowForm();
+        else if (k === 'r_len' || k === 'l_size' || k === 'name') { const el = document.getElementById('bow-len-readout'); if (el) el.innerText = bowLength(curBow()) ? bowLength(curBow()) + '"' : '–'; }
+    }
+    function setCrawl(d, v) { const b = curBow(); const c = Object.assign({}, b.crawls || {}); c[d] = v; setBowField('crawls', c); }
+    function fieldHtml(label, key, val, type, onch) {
+        const t = type || 'text', im = t === 'number' ? ' inputmode="decimal"' : '';
+        return `<div class="gear-input-group"><label class="gear-label">${label}</label><input type="${t}"${im} class="gear-input" value="${esc(val)}" oninput="${onch || `setBowField('${key}', this.value)`}"></div>`;
+    }
+    function segHtml(options, cur, onclickFn) {
+        return `<div class="seg">${options.map(([v, label]) => `<button class="seg-btn${cur === v ? ' on' : ''}" onclick="${onclickFn}('${v}')">${label}</button>`).join('')}</div>`;
+    }
+    function selectHtml(label, key, val, options) {
+        return `<div class="gear-input-group"><label class="gear-label">${label}</label><select class="gear-input" onchange="setBowField('${key}', this.value, true)"><option value=""></option>${options.map(([v, l]) => `<option value="${v}"${val === v ? ' selected' : ''}>${l}</option>`).join('')}</select></div>`;
+    }
+    function renderBowForm() {
+        const b = curBow(); if (!b) return;
+        document.getElementById('bow-title').innerText = bowEdit.id ? (b.name || tt('bow')) : tt('newBow');
+        document.getElementById('bow-save-btn').innerText = tt('save');
+        const yn = [['yes', tt('yes')], ['no', tt('no')]];
+        let h = `<div class="gear-grid" style="grid-template-columns:1fr;">${fieldHtml(tt('bowName'), 'name', b.name)}</div>`;
+        h += `<div class="gear-section-title">${tt('style')}</div>${segHtml([['barebow', tt('barebow')], ['trad', tt('trad')]], b.style, 'setBowStyle')}`;
+        if (b.style === 'trad') {
+            h += `<div class="gear-section-title">${tt('bowDetails')}</div><div class="gear-grid">`;
+            h += selectHtml(tt('tradType'), 'tradType', b.tradType, [['longbow', tt('longbow')], ['flatbow', tt('flatbow')], ['recurve', tt('tradRecurve')]]);
+            h += fieldHtml(tt('bowMake'), 'bowMake', b.bowMake);
+            h += fieldHtml(tt('bowLen'), 'bowLen', b.bowLen, 'number');
+            h += fieldHtml(tt('bowWeight'), 'l_weight', b.l_weight, 'number');
+            h += selectHtml(tt('takedown'), 'takedown', b.takedown, yn);
+            if (b.takedown === 'yes') h += selectHtml(tt('tillerBolts'), 'tillerBolts', b.tillerBolts, yn);
+            h += `</div>`;
+        } else {
+            h += `<div class="gear-section-title">${tt('riser')}</div><div class="gear-grid">${fieldHtml(tt('riserMake'), 'r_make', b.r_make)}${fieldHtml(tt('riserLen'), 'r_len', b.r_len, 'number')}</div>`;
+            h += `<div class="gear-section-title">${tt('limbs')}</div><div class="gear-grid">${fieldHtml(tt('limbMake'), 'l_make', b.l_make)}`;
+            h += selectHtml(tt('limbSize'), 'l_size', b.l_size, [['S', tt('limbS')], ['M', tt('limbM')], ['L', tt('limbL')]]);
+            h += fieldHtml(tt('labelWeight'), 'l_weight', b.l_weight, 'number');
+            h += `<div class="gear-input-group"><label class="gear-label">${tt('bowLenCalc')}</label><div id="bow-len-readout" class="gear-input" style="color:var(--accent); font-weight:800;">${bowLength(b) ? bowLength(b) + '"' : '–'}</div></div></div>`;
+        }
+        h += `<div class="gear-section-title">${tt('arrows')}</div><div class="gear-grid">${fieldHtml(tt('arrMake'), 'a_make', b.a_make)}`;
+        h += selectHtml(tt('material'), 'a_material', b.a_material, [['carbon', tt('carbon')], ['aluminum', tt('aluminum')], ['wood', tt('wood')]]);
+        h += fieldHtml(tt('spine'), 'a_spine', b.a_spine) + fieldHtml(tt('arrLen'), 'a_len', b.a_len, 'number') + fieldHtml(tt('point'), 'a_point', b.a_point, 'number') + fieldHtml(tt('nock'), 'a_nock', b.a_nock) + fieldHtml(tt('fletch'), 'a_vanes', b.a_vanes) + `</div>`;
+        if (b.style !== 'trad') {
+            h += `<div class="gear-section-title">${tt('crawls')}</div><div class="crawl-grid">`;
+            for (let d = 5; d <= 50; d += 5) h += `<div class="crawl-item"><div class="crawl-dist">${d}m</div><input type="text" class="crawl-val" value="${esc((b.crawls || {})[d] || '')}" oninput="setCrawl(${d}, this.value)"></div>`;
+            h += `</div>`;
+        }
+        if (bowEdit.id) {
+            h += `<button class="next-btn" onclick="startTuning(${b.id})">${tt('tuneBow')}</button>`;
+            h += `<div class="gear-section-title">${tt('tuneHist')}</div><div class="tune-card">${tuneHistHtml(b)}</div>`;
+            h += `<button onclick="deleteBow()" style="background:none; border:none; color:var(--red); font-weight:800; font-size:13px; margin-top:20px;">${tt('deleteBow')}</button>`;
+        }
+        document.getElementById('bow-form').innerHTML = h;
+        document.getElementById('bow-form').dir = state.lang === 'he' ? 'rtl' : 'ltr';
+    }
+    function setBowStyle(v) { setBowField('style', v, true); }
+    function tuneHistHtml(b) {
+        const list = (b.tuning || []).slice().reverse().slice(0, 30);
+        if (!list.length) return `<div style="color:var(--gray); font-size:12px;">${tt('noHist')}</div>`;
+        return list.map(e => `<div class="hist-line"><span>${new Date(e.t).toLocaleDateString()} · ${esc(tt('stepNames')[e.step] || e.step)}</span><span dir="ltr">${esc(e.txt)} ${e.ok ? '✓' : '✗'}</span></div>`).join('');
+    }
+    function bowSave() {
+        const b = curBow();
+        if (!String(b.name || '').trim()) { alert(tt('nameNeeded')); return; }
+        if (!bowEdit.id) {
+            const bows = loadBows(); bows.push(b); saveBows(bows);
+            bowEdit = { id: b.id, draft: null };
+            if (confirm(tt('startTuning'))) { startTuning(b.id); return; }
+        }
+        showGearScreen();
+    }
+    function bowBack() { if (bowEdit.id && !String((curBow() || {}).name || '').trim()) { alert(tt('nameNeeded')); return; } showGearScreen(); }
+    function deleteBow() { if (!confirm(tt('delConfirm'))) return; saveBows(loadBows().filter(b => b.id !== bowEdit.id)); showGearScreen(); }
+    // ---- Tuning ----
+    let tuneCtx = null;
+    function tuneSteps(b) {
+        const s = ['gear', 'brace'];
+        if (b.style !== 'trad' || b.takedown === 'yes') s.push('align');
+        s.push('tiller', 'recheck', 'nock', 'done');
+        return s;
+    }
+    function startTuning(id) { tuneCtx = { bowId: id, idx: 0, result: null, err: '', align: { top: '', bottom: '' } }; renderTune(); showScreen('tune-screen'); }
+    function tuneBow() { return getBow(tuneCtx.bowId); }
+    function tuneExit() {
+        const st = tuneSteps(tuneBow())[tuneCtx.idx];
+        if (st !== 'done' && !confirm(tt('exitTune'))) return;
+        openBow(tuneCtx.bowId);
+    }
+    function missingFields(b) {
+        const p = getProfile(), m = [];
+        if (!p.hand) m.push(['p', 'hand']); if (!num(p.drawLen)) m.push(['p', 'drawLen']);
+        const need = b.style === 'trad' ? ['tradType', 'bowLen', 'l_weight', 'takedown'] : ['r_len', 'l_size', 'l_weight'];
+        if (b.style === 'trad' && b.takedown === 'yes') need.push('tillerBolts');
+        need.push('a_material', 'a_spine', 'a_len', 'a_point');
+        need.forEach(k => { if (!String(b[k] || '').trim()) m.push(['b', k]); });
+        return m;
+    }
+    function braceRange(b) {
+        const bl = bowLength(b) || 70;
+        if (b.style === 'trad' && (b.tradType === 'longbow' || b.tradType === 'flatbow')) return [17.8, 21.0];
+        if (bl <= 64) return [19.1, 21.6];
+        if (bl <= 68) return [20.3, 22.9];
+        return [22.2, 24.1];
+    }
+    function nockRange(b) { return b.style === 'trad' ? [10, 20] : [5, 15]; }
+    function tillerAdjustable(b) { return b.style !== 'trad' || (b.takedown === 'yes' && b.tillerBolts === 'yes'); }
+    function cmIn(cm) { return (cm / 2.54).toFixed(2).replace(/0$/, '') + '"'; }
+    function logTune(step, txt, ok, setupPatch) {
+        updateBow(tuneCtx.bowId, b => { b.tuning = b.tuning || []; b.tuning.push({ t: Date.now(), step, txt, ok }); b.setup = Object.assign(b.setup || {}, setupPatch || {}); });
+    }
+    function tInput(id, label, val) { return `<div class="gear-input-group"><label class="gear-label">${label}</label><input type="number" inputmode="decimal" id="${id}" class="gear-input" style="font-size:18px; font-weight:800;" value="${esc(val == null ? '' : val)}" oninput="tuneCtx.result=null; tuneCtx.err=''; renderTuneFooter(); document.getElementById('tune-result').innerHTML='';"></div>`; }
+    function renderTune() {
+        const b = tuneBow(), steps = tuneSteps(b), st = steps[tuneCtx.idx], total = steps.length - 1;
+        const titles = { gear: tt('gearCheck'), brace: tt('brace'), recheck: tt('recheck'), align: tt('align'), tiller: tt('tiller'), nock: tt('nockPt'), done: tt('done') };
+        document.getElementById('tune-title').innerText = st === 'done' ? titles.done : tt('stepOf', { a: tuneCtx.idx + 1, b: total }) + ' · ' + titles[st];
+        document.getElementById('tune-progress').innerHTML = steps.slice(0, total).map((s, i) => `<div class="${i < tuneCtx.idx ? 'done' : i === tuneCtx.idx ? 'cur' : ''}"></div>`).join('');
+        const setup = b.setup || {};
+        let h = '';
+        if (st === 'gear') {
+            const miss = missingFields(b);
+            h += `<div class="tune-card"><div class="bow-card-name">${esc(b.name)}</div><div class="bow-card-sub">${esc(bowSummary(b))}</div></div>`;
+            if (!miss.length) h += `<div class="tune-instr" style="padding:4px 2px;">${tt('gearOk')}</div>`;
+            else {
+                h += `<div class="tune-instr" style="padding:4px 2px;">${tt('gearMissing')}</div><div class="gear-grid">`;
+                const labels = { hand: tt('hand'), drawLen: tt('drawLen'), tradType: tt('tradType'), bowLen: tt('bowLen'), l_weight: b.style === 'trad' ? tt('bowWeight') : tt('labelWeight'), takedown: tt('takedown'), tillerBolts: tt('tillerBolts'), r_len: tt('riserLen'), l_size: tt('limbSize'), a_material: tt('material'), a_spine: tt('spine'), a_len: tt('arrLen'), a_point: tt('point') };
+                const opts = { hand: [['R', tt('handR')], ['L', tt('handL')]], tradType: [['longbow', tt('longbow')], ['flatbow', tt('flatbow')], ['recurve', tt('tradRecurve')]], takedown: [['yes', tt('yes')], ['no', tt('no')]], tillerBolts: [['yes', tt('yes')], ['no', tt('no')]], l_size: [['S', tt('limbS')], ['M', tt('limbM')], ['L', tt('limbL')]], a_material: [['carbon', tt('carbon')], ['aluminum', tt('aluminum')], ['wood', tt('wood')]] };
+                miss.forEach(([src, k]) => {
+                    const fn = src === 'p' ? `tuneSetProfile('${k}', this.value)` : `tuneSetBow('${k}', this.value)`;
+                    if (opts[k]) h += `<div class="gear-input-group"><label class="gear-label">${labels[k]}</label><select class="gear-input" onchange="${fn}"><option value=""></option>${opts[k].map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></div>`;
+                    else { const isNum = k !== 'a_spine'; h += `<div class="gear-input-group"><label class="gear-label">${labels[k]}</label><input type="${isNum ? 'number' : 'text'}"${isNum ? ' inputmode="decimal"' : ''} class="gear-input" onchange="${fn}"></div>`; }
+                });
+                h += `</div>`;
+            }
+        } else if (st === 'brace' || st === 'recheck') {
+            const r = braceRange(b);
+            h += `<div class="tune-card"><div class="tune-instr">${st === 'recheck' ? tt('braceRecheckInstr') + ' ' : ''}${tt('braceInstr')}</div>${picBrace(tuneCtx.result && tuneCtx.result.dir)}<div class="tune-range">${tt('range', { r: `${r[0]}–${r[1]} cm (${cmIn(r[0])}–${cmIn(r[1])})` })}</div></div>`;
+            h += `<div class="gear-grid" style="grid-template-columns:1fr;">${tInput('t-brace', tt('braceInput'), tuneCtx.result ? tuneCtx.result.v : (setup.brace || ''))}</div>`;
+        } else if (st === 'align') {
+            h += `<div class="tune-card"><div class="tune-instr">${tt('alignInstr')}</div>${picAlign(tuneCtx.result && !tuneCtx.result.ok ? tuneCtx.result.fix : null)}</div>`;
+            [['top', tt('topLimb')], ['bottom', tt('bottomLimb')]].forEach(([k, label]) => {
+                h += `<div class="gear-label" style="margin-top:6px;">${label}</div><div class="seg">${[['L', tt('strLeft')], ['C', tt('centered')], ['R', tt('strRight')]].map(([v, l]) => `<button class="seg-btn${tuneCtx.align[k] === v ? ' on' : ''}" onclick="setAlign('${k}','${v}')">${l}</button>`).join('')}</div>`;
+            });
+        } else if (st === 'tiller') {
+            const adj = tillerAdjustable(b);
+            h += `<div class="tune-card"><div class="tune-instr">${tt('tillerInstr')}</div>${picTiller()}${adj ? `<div class="tune-range">${tt('tillerTarget', { r: '0 – +3 mm' })}</div>` : ''}</div>`;
+            const rv = tuneCtx.result || {};
+            h += `<div class="gear-grid">${tInput('t-ttop', tt('tillerTop'), rv.top != null ? rv.top : (setup.tillerTop || ''))}${tInput('t-tbot', tt('tillerBottom'), rv.bottom != null ? rv.bottom : (setup.tillerBottom || ''))}</div>`;
+        } else if (st === 'nock') {
+            const r = nockRange(b);
+            h += `<div class="tune-card"><div class="tune-instr">${tt('nockInstr')}</div>${picNock(tuneCtx.result && tuneCtx.result.dir)}<div class="tune-range">${tt('startRange', { r: `${r[0]}–${r[1]} mm` })}</div></div>`;
+            h += `<div class="gear-grid" style="grid-template-columns:1fr;">${tInput('t-nock', tt('nockInput'), tuneCtx.result ? tuneCtx.result.v : (setup.nock || ''))}</div>`;
+        } else if (st === 'done') {
+            const s = getBow(tuneCtx.bowId).setup || {};
+            h += `<div class="tune-result ok">${tt('doneMsg')}</div><div class="tune-card">`;
+            if (s.brace) h += `<div class="hist-line"><span>${tt('brace')}</span><span dir="ltr">${s.brace} cm</span></div>`;
+            if (s.tillerTop != null && s.tillerTop !== '') h += `<div class="hist-line"><span>${tt('tiller')}</span><span dir="ltr">${s.tillerTop} / ${s.tillerBottom} mm (${fmtSigned(s.tillerTop - s.tillerBottom)})</span></div>`;
+            if (s.nock) h += `<div class="hist-line"><span>${tt('nockPt')}</span><span dir="ltr">${s.nock} mm</span></div>`;
+            h += `</div>`;
+        }
+        h += `<div id="tune-result">${resultHtml()}</div>`;
+        document.getElementById('tune-body').innerHTML = h;
+        document.getElementById('tune-body').dir = state.lang === 'he' ? 'rtl' : 'ltr';
+        renderTuneFooter();
+    }
+    function fmtSigned(v) { const r = Math.round(v * 10) / 10; return (r > 0 ? '+' : '') + r + ' mm'; }
+    function resultHtml() {
+        let h = '';
+        if (tuneCtx.err) h += `<div class="tune-err">${tuneCtx.err}</div>`;
+        const r = tuneCtx.result; if (!r) return h;
+        h += `<div class="tune-result ${r.ok ? 'ok' : 'fix'}">${r.msg}</div>`;
+        if (!r.ok && r.warn) h += `<div class="tune-warn" style="margin-top:8px;">${tt('unstring')}</div>`;
+        return h;
+    }
+    function renderTuneFooter() {
+        const b = tuneBow(), steps = tuneSteps(b), st = steps[tuneCtx.idx], f = document.getElementById('tune-footer');
+        if (st === 'done') { f.innerHTML = `<button class="next-btn" onclick="openBow(${tuneCtx.bowId})">${tt('backToBow')}</button>`; return; }
+        if (st === 'gear') {
+            const ok = !missingFields(b).length;
+            f.innerHTML = `<div class="tune-btn-row"><button class="sec-btn" style="margin-top:15px;" onclick="openBow(${tuneCtx.bowId})">${tt('edit')}</button><button class="next-btn" onclick="tuneNext()"${ok ? '' : ' disabled'}>${tt('confirm')}</button></div>`;
+            return;
+        }
+        const ok = tuneCtx.result && tuneCtx.result.ok;
+        f.innerHTML = `<div class="tune-btn-row"><button class="sec-btn" onclick="tuneCheck()">${tt('check')}</button><button class="next-btn" onclick="tuneNext()"${ok ? '' : ' disabled'}>${tt('nextStep')}</button></div>`;
+    }
+    function tuneSetProfile(k, v) { setProfile(k, v); renderTuneFooter(); }
+    function tuneSetBow(k, v) { updateBow(tuneCtx.bowId, b => { b[k] = v; }); if (k === 'takedown' || k === 'tradType') renderTune(); else renderTuneFooter(); }
+    function setAlign(k, v) { tuneCtx.align[k] = v; tuneCtx.result = null; tuneCtx.err = ''; renderTune(); }
+    function tuneNext() {
+        const b = tuneBow(), steps = tuneSteps(b);
+        if (steps[tuneCtx.idx] === 'gear' && missingFields(b).length) return;
+        tuneCtx.idx = Math.min(tuneCtx.idx + 1, steps.length - 1); tuneCtx.result = null; tuneCtx.err = '';
+        renderTune(); document.getElementById('tune-body').scrollTop = 0;
+    }
+    function rangeCheck(v, r, unit) { if (v < r[0]) return { dir: 'up', d: (r[0] + r[1]) / 2 - v }; if (v > r[1]) return { dir: 'down', d: v - (r[0] + r[1]) / 2 }; return { dir: null, d: 0 }; }
+    function tuneCheck() {
+        const b = tuneBow(), st = tuneSteps(b)[tuneCtx.idx];
+        tuneCtx.err = ''; tuneCtx.result = null;
+        if (st === 'brace' || st === 'recheck') {
+            const v = num(document.getElementById('t-brace').value);
+            if (v == null) { tuneCtx.err = tt('fillAll'); return renderTune(); }
+            const r = braceRange(b), c = rangeCheck(v, r), mm = Math.max(1, Math.round(c.d * 10));
+            tuneCtx.result = { v, ok: !c.dir, dir: c.dir, warn: true, msg: !c.dir ? tt('braceOk', { v }) : tt(c.dir === 'up' ? 'braceLow' : 'braceHigh', { d: mm }) };
+            logTune(st, v + ' cm', !c.dir, { brace: v });
+        } else if (st === 'align') {
+            const a = tuneCtx.align;
+            if (!a.top || !a.bottom) { tuneCtx.err = tt('fillAll'); return renderTune(); }
+            const fixes = [];
+            [['top', a.top], ['bottom', a.bottom]].forEach(([limb, pos]) => { if (pos !== 'C') fixes.push({ limb, dir: pos === 'R' ? 'right' : 'left' }); });
+            const ok = !fixes.length;
+            tuneCtx.result = { ok, warn: true, fix: fixes, msg: ok ? tt('alignOk') : fixes.map(f => tt('moveTip', { limb: tt(f.limb === 'top' ? 'topW' : 'bottomW'), dir: tt(f.dir === 'right' ? 'rightW' : 'leftW') })).join('<br>') };
+            logTune('align', ok ? tt('centered') : fixes.map(f => (f.limb === 'top' ? '↑' : '↓') + (f.dir === 'right' ? '→' : '←')).join(' '), ok, { alignOk: ok });
+        } else if (st === 'tiller') {
+            const top = num(document.getElementById('t-ttop').value), bot = num(document.getElementById('t-tbot').value);
+            if (top == null || bot == null) { tuneCtx.err = tt('fillAll'); return renderTune(); }
+            const diff = Math.round((top - bot) * 10) / 10, vs = fmtSigned(diff).replace(' mm', '');
+            if (!tillerAdjustable(b)) tuneCtx.result = { top, bottom: bot, ok: true, msg: tt('tillerSaved', { v: vs }) };
+            else {
+                const c = rangeCheck(diff, [0, 3]), d = Math.max(1, Math.round(c.d));
+                tuneCtx.result = { top, bottom: bot, ok: !c.dir, warn: true, msg: !c.dir ? tt('tillerOk', { v: vs }) : tt(c.dir === 'down' ? 'tillerHigh' : 'tillerLow', { v: vs, d }) };
+            }
+            logTune('tiller', `${top}/${bot} (${vs})`, tuneCtx.result.ok, { tillerTop: top, tillerBottom: bot });
+        } else if (st === 'nock') {
+            const v = num(document.getElementById('t-nock').value);
+            if (v == null) { tuneCtx.err = tt('fillAll'); return renderTune(); }
+            const c = rangeCheck(v, nockRange(b)), d = Math.max(1, Math.round(c.d));
+            tuneCtx.result = { v, ok: !c.dir, dir: c.dir, msg: !c.dir ? tt('nockOk', { v }) : tt(c.dir === 'up' ? 'nockLow' : 'nockHigh', { d }) };
+            logTune('nock', v + ' mm', !c.dir, { nock: v });
+        }
+        renderTune();
+    }
+    // ---- Pictures ----
+    const P_ARROW = '<defs><marker id="pa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FFD700"/></marker></defs>';
+    function picBrace(dir) {
+        const gx = dir === 'up' ? 150 : dir === 'down' ? 175 : 165;
+        let s = `<svg class="tune-pic" viewBox="0 0 280 200">${P_ARROW}`;
+        s += `<path d="M60 10 C90 40 95 70 80 85 L80 115 C95 130 90 160 60 190" stroke="#888" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+        s += `<line x1="220" y1="10" x2="220" y2="190" stroke="#fff" stroke-width="2"/>`;
+        s += `<circle cx="86" cy="100" r="4" fill="#fff"/><text x="40" y="104" fill="#bbb" font-size="11" font-family="sans-serif">pivot</text>`;
+        s += `<line x1="92" y1="100" x2="214" y2="100" stroke="#FFD700" stroke-width="2" stroke-dasharray="5 4" marker-start="url(#pa)" marker-end="url(#pa)"/>`;
+        if (dir) s += `<line x1="${dir === 'up' ? 200 : 236}" y1="140" x2="${dir === 'up' ? 236 : 200}" y2="140" stroke="#FFD700" stroke-width="3" marker-end="url(#pa)"/><text x="186" y="165" fill="#FFD700" font-size="12" font-weight="bold" font-family="sans-serif">${dir === 'up' ? '+' : '−'}</text>`;
+        return s + `</svg>`;
+    }
+    function picAlign(fixes) {
+        let s = `<svg class="tune-pic" viewBox="0 0 280 210">${P_ARROW}`;
+        const limb = (y1, y2, off, flip) => `<path d="M${140 - 18} ${y1} L${140 + 18} ${y1} L${140 + 6 + off} ${y2} L${140 - 6 + off} ${y2} Z" fill="#333" stroke="#888"/><line x1="${140 + off}" y1="${y1}" x2="${140 + off}" y2="${y2}" stroke="#666" stroke-dasharray="3 3"/>`;
+        const f = fixes || [], topFix = f.find(x => x.limb === 'top'), botFix = f.find(x => x.limb === 'bottom');
+        const tOff = topFix ? (topFix.dir === 'right' ? -14 : 14) : 0, bOff = botFix ? (botFix.dir === 'right' ? -14 : 14) : 0;
+        s += `<rect x="126" y="90" width="28" height="30" rx="4" fill="#555"/>`;
+        s += limb(90, 10, tOff) + limb(120, 200, bOff);
+        s += `<line x1="140" y1="6" x2="140" y2="204" stroke="#fff" stroke-width="2"/>`;
+        if (topFix) s += `<line x1="${140 + tOff + (topFix.dir === 'right' ? 8 : -8)}" y1="22" x2="${140 + tOff + (topFix.dir === 'right' ? 44 : -44)}" y2="22" stroke="#FFD700" stroke-width="3" marker-end="url(#pa)"/>`;
+        if (botFix) s += `<line x1="${140 + bOff + (botFix.dir === 'right' ? 8 : -8)}" y1="188" x2="${140 + bOff + (botFix.dir === 'right' ? 44 : -44)}" y2="188" stroke="#FFD700" stroke-width="3" marker-end="url(#pa)"/>`;
+        return s + `</svg>`;
+    }
+    function picTiller() {
+        let s = `<svg class="tune-pic" viewBox="0 0 280 210">${P_ARROW}`;
+        s += `<path d="M70 70 L70 140" stroke="#888" stroke-width="12" stroke-linecap="round"/>`;
+        s += `<path d="M70 70 C80 40 110 20 150 8" stroke="#666" stroke-width="6" fill="none"/><path d="M70 140 C80 170 110 190 150 202" stroke="#666" stroke-width="6" fill="none"/>`;
+        s += `<line x1="150" y1="8" x2="150" y2="202" stroke="#fff" stroke-width="2"/>`;
+        s += `<line x1="76" y1="70" x2="144" y2="70" stroke="#FFD700" stroke-width="2" stroke-dasharray="5 4" marker-start="url(#pa)" marker-end="url(#pa)"/><line x1="76" y1="140" x2="144" y2="140" stroke="#FFD700" stroke-width="2" stroke-dasharray="5 4" marker-start="url(#pa)" marker-end="url(#pa)"/>`;
+        s += `<text x="162" y="74" fill="#FFD700" font-size="12" font-weight="bold" font-family="sans-serif">${state.lang === 'he' ? 'עליון' : 'TOP'}</text><text x="162" y="144" fill="#FFD700" font-size="12" font-weight="bold" font-family="sans-serif">${state.lang === 'he' ? 'תחתון' : 'BOTTOM'}</text>`;
+        return s + `</svg>`;
+    }
+    function picNock(dir) {
+        let s = `<svg class="tune-pic" viewBox="0 0 280 200">${P_ARROW}`;
+        s += `<line x1="140" y1="5" x2="140" y2="195" stroke="#fff" stroke-width="2"/>`;
+        s += `<line x1="20" y1="130" x2="260" y2="130" stroke="#888" stroke-width="3"/><text x="20" y="150" fill="#bbb" font-size="11" font-family="sans-serif">${state.lang === 'he' ? 'קו משענת (באו סקוור)' : 'rest line (bow square)'}</text>`;
+        s += `<rect x="40" y="108" width="94" height="9" rx="3" fill="#555"/><rect x="131" y="104" width="18" height="16" rx="3" fill="#aaa"/>`;
+        s += `<rect x="134" y="96" width="12" height="8" rx="2" fill="#FFD700"/>`;
+        s += `<line x1="175" y1="128" x2="175" y2="100" stroke="#FFD700" stroke-width="2" stroke-dasharray="4 3" marker-start="url(#pa)" marker-end="url(#pa)"/>`;
+        if (dir) s += `<line x1="210" y1="${dir === 'up' ? 120 : 70}" x2="210" y2="${dir === 'up' ? 70 : 120}" stroke="#FFD700" stroke-width="3" marker-end="url(#pa)"/>`;
+        return s + `</svg>`;
     }
     function clearHistory() { if(confirm(i18n[state.lang].wipe)) { localStorage.removeItem(state.mode); showHistory(state.mode); } }
     window.onload = () => { 
-        toggleLang(localStorage.getItem('archer_lang') || 'en'); 
+        migrateGear();
+        toggleLang(localStorage.getItem('archer_lang') || 'en');
         state.gear = JSON.parse(localStorage.getItem('archer_gear') || '{"ownerName":""}');
-        const cC = document.getElementById('crawl-inputs');
-        if (cC) { cC.innerHTML = ''; for(let d=5; d<=50; d+=5) cC.innerHTML += `<div class="crawl-item"><div class="crawl-dist">${d}m</div><input type="text" id="c-${d}" class="crawl-val"></div>`; }
         if (document.getElementById('g-owner-name')) document.getElementById('g-owner-name').value = state.gear.ownerName;
         const sm = location.hash.match(/^#s=([A-Za-z0-9_-]+)/);
         if (sm) {
