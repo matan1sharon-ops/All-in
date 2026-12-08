@@ -927,7 +927,7 @@
             bsShoot: "Shoot the 3 fletched arrows, then the 3 bare shafts.", bsFace: "Target face", bsManual: "Manual", faceSize: "Face size", bsTapFl: "Tap where the 3 fletched arrows hit ({n}/3)", bsTapBare: "Now tap where the 3 bare shafts hit ({n}/3)", bsTapDone: "All 6 marked. Press Check.", undo: "Undo", clear: "Clear",
             bsWhere: "Where did the bare shafts land compared to the fletched group?", leftW2: "Left", rightW2: "Right", highW: "High", lowW: "Low", bsGap: "Gap ({u})", bsTogether: "Groups together", crawlUsed: "Crawl used (optional)",
             bsOk: "Bare shafts group with the fletched arrows ✓", bsGapIs: "Bare shafts are {x} {lr} and {y} {hl} of the fletched group.", bsGapIsX: "Bare shafts are {x} {lr} of the fletched group.", bsGapIsY: "Bare shafts are {y} {hl} of the fletched group.",
-            bsStiff: "Arrow is acting stiff: add point weight, or increase draw weight.", bsWeak: "Arrow is acting weak: use a lighter point, or decrease draw weight.", bsNockDown: "Lower the nocking point.", bsNockUp: "Raise the nocking point.", bsRound: "Make one change, then shoot another round.", bsTol: "Counts as together within {t}.", bsNeedTaps: "Mark all 6 arrows first",
+            bsStiff: "Arrow is acting stiff: add point weight, or increase draw weight.", bsWeak: "Arrow is acting weak: use a lighter point, or decrease draw weight.", bsNockDown: "Lower the nocking point.", bsNockUp: "Raise the nocking point.", bsRound: "Make one change, then shoot another round.", bsTol: "Counts as together within {t}.", bsNeedTaps: "Mark all 6 arrows first", bsUD: "Up / down", bsLR: "Left / right", bsUDgap: "Bare shafts {y} {hl}.", bsLRgap: "Bare shafts {x} {lr}.", bsOneThing: "Change one thing at a time. Start with the nocking point.",
             stepNames: { bare18: "Bare shaft 18 m", bare30: "Bare shaft 30 m", nockTune: "Nock tuning", brace: "Brace", recheck: "Brace re-check", align: "Alignment", tiller: "Tiller", nock: "Nocking point", rest: "Rest", center: "Center shot", plunger: "Plunger" }
         },
         he: {
@@ -970,7 +970,7 @@
             bsShoot: "ירה את 3 החצים עם הנוצות, ואז את 3 החצים בלי נוצות.", bsFace: "פני מטרה", bsManual: "ידני", faceSize: "גודל פני מטרה", bsTapFl: "סמן איפה פגעו 3 החצים עם הנוצות ({n}/3)", bsTapBare: "עכשיו סמן איפה פגעו 3 החצים ללא נוצות ({n}/3)", bsTapDone: "כל 6 החצים סומנו. לחץ בדוק.", undo: "בטל", clear: "נקה",
             bsWhere: "איפה נחתו החצים ללא נוצות ביחס לקבוצה עם הנוצות?", leftW2: "שמאלה", rightW2: "ימינה", highW: "גבוה", lowW: "נמוך", bsGap: "מרחק ({u})", bsTogether: "הקבוצות ביחד", crawlUsed: "Crawl בשימוש (לא חובה)",
             bsOk: "החצים ללא נוצות בקבוצה עם החצים עם הנוצות ✓", bsGapIs: "החצים ללא נוצות {x} {lr} ו-{y} {hl} מהקבוצה עם הנוצות.", bsGapIsX: "החצים ללא נוצות {x} {lr} מהקבוצה עם הנוצות.", bsGapIsY: "החצים ללא נוצות {y} {hl} מהקבוצה עם הנוצות.",
-            bsStiff: "החץ מתנהג קשיח: הוסף משקל פוינט, או הגדל את כח הקשת.", bsWeak: "החץ מתנהג חלש: פוינט קל יותר, או הקטן את כח הקשת.", bsNockDown: "הנמך את נקודת הנוק.", bsNockUp: "הגבה את נקודת הנוק.", bsRound: "עשה שינוי אחד, ואז ירה עוד סבב.", bsTol: "נחשב ביחד בטווח {t}.", bsNeedTaps: "סמן קודם את כל 6 החצים",
+            bsStiff: "החץ מתנהג קשיח: הוסף משקל פוינט, או הגדל את כח הקשת.", bsWeak: "החץ מתנהג חלש: פוינט קל יותר, או הקטן את כח הקשת.", bsNockDown: "הנמך את נקודת הנוק.", bsNockUp: "הגבה את נקודת הנוק.", bsRound: "עשה שינוי אחד, ואז ירה עוד סבב.", bsTol: "נחשב ביחד בטווח {t}.", bsNeedTaps: "סמן קודם את כל 6 החצים", bsUD: "למעלה / למטה", bsLR: "שמאלה / ימינה", bsUDgap: "החצים ללא נוצות {y} {hl}.", bsLRgap: "החצים ללא נוצות {x} {lr}.", bsOneThing: "שנה דבר אחד בכל פעם. התחל בנקודת הנוק.",
             stepNames: { bare18: "בר שאפט 18 מ׳", bare30: "בר שאפט 30 מ׳", nockTune: "כוונון נוקים", brace: "גובה מיתר", recheck: "בדיקה חוזרת", align: "יישור", tiller: "טילר", nock: "נקודת נוק", rest: "משענת", center: "סנטר שוט", plunger: "פלאנג׳ר" }
         }
     };
@@ -1389,7 +1389,8 @@
         let h = '';
         if (tuneCtx.err) h += `<div class="tune-err">${tuneCtx.err}</div>`;
         const r = tuneCtx.result; if (!r) return h;
-        h += `<div class="tune-result ${r.ok ? 'ok' : 'fix'}">${r.msg}</div>`;
+        if (r.parts) h += r.parts.map(p => `<div class="tune-result fix" style="margin-bottom:8px;"><div style="font-size:11px; letter-spacing:1px; text-transform:uppercase; margin-bottom:4px;">${p.title}</div>${p.text}</div>`).join('') + (r.note ? `<div class="tune-card" style="font-size:13px; font-weight:700;">ℹ️ ${r.note}</div>` : '');
+        else h += `<div class="tune-result ${r.ok ? 'ok' : 'fix'}">${r.msg}</div>`;
         if (!r.ok && r.warn) h += `<div class="tune-warn" style="margin-top:8px;">${tt('unstring')}</div>`;
         return h;
     }
@@ -1508,14 +1509,10 @@
             const tol = bsTolCm(st), lh = getProfile().hand === 'L', offX = Math.abs(dx) > tol, offY = Math.abs(dy) > tol, ok = !offX && !offY;
             const lrTxt = dx > 0 ? tt('rightW') : tt('leftW'), hlTxt = dy > 0 ? tt('highW').toLowerCase() : tt('lowW').toLowerCase();
             const x = fmtLen(Math.abs(dx), 'cm'), y = fmtLen(Math.abs(dy), 'cm');
-            const m = [];
-            if (!ok) {
-                m.push(offX && offY ? tt('bsGapIs', { x, lr: lrTxt, y, hl: hlTxt }) : offX ? tt('bsGapIsX', { x, lr: lrTxt }) : tt('bsGapIsY', { y, hl: hlTxt }));
-                if (offX) { const stiff = lh ? dx > 0 : dx < 0; m.push(tt(stiff ? 'bsStiff' : 'bsWeak')); }
-                if (offY) m.push(tt(dy > 0 ? 'bsNockDown' : 'bsNockUp'));
-                m.push(tt('bsRound'));
-            }
-            tuneCtx.result = { ok, warn: offX, msg: ok ? tt('bsOk') : m.join('<br>') };
+            const parts = [];
+            if (offY) parts.push({ title: tt('bsUD'), text: tt('bsUDgap', { y, hl: hlTxt }) + '<br>' + tt(dy > 0 ? 'bsNockDown' : 'bsNockUp') });
+            if (offX) { const stiff = lh ? dx > 0 : dx < 0; parts.push({ title: tt('bsLR'), text: tt('bsLRgap', { x, lr: lrTxt }) + '<br>' + tt(stiff ? 'bsStiff' : 'bsWeak') }); }
+            tuneCtx.result = { ok, warn: offX, msg: ok ? tt('bsOk') : '', parts: ok ? null : parts, note: ok ? '' : tt('bsOneThing') };
             logTune(st, `${dx >= 0 ? '→' : '←'}${x} ${dy >= 0 ? '↑' : '↓'}${y}${bs.crawl ? ' · crawl ' + bs.crawl : ''}`, ok, { [st]: { dx: Math.round(dx * 10) / 10, dy: Math.round(dy * 10) / 10, crawl: bs.crawl || '' } });
         } else if (st === 'nockTune') {
             const nt = b.nockTune || {}; if (!num(nt.count)) { tuneCtx.err = tt('ntCountNeeded'); return renderTune(); }
