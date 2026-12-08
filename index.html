@@ -40,6 +40,9 @@
         .history-btn { background: #1a1a1a; border-radius: 15px; width: 70px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid #333; color: #fff; cursor: pointer; }
         .home-footer { position: absolute; bottom: 40px; left: 0; right: 0; display: flex; justify-content: center; }
         .gear-link { display: flex; align-items: center; gap: 10px; color: var(--gray); background: #111; padding: 12px 25px; border-radius: 30px; border: 1px solid #222; cursor: pointer; }
+        .gear-link.gear-main { color: var(--accent); border: 1px solid var(--accent); padding: 14px 26px; }
+        .gear-main .gear-text { font-size: 13px; }
+        .continue-btn { width: 100%; background: transparent; border: 1px solid var(--accent); color: var(--accent); padding: 14px; border-radius: 12px; font-size: 14px; font-weight: 900; cursor: pointer; text-align: start; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
         .gear-text { font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
         #score-list, #history-list, #detail-list, #gear-list { flex-grow: 1; overflow-y: auto; padding: 15px 0; display: flex; flex-direction: column; gap: 8px; }
         .end-card { background: var(--card); padding: 12px 15px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #222; }
@@ -164,7 +167,7 @@
             <p id="l-tagline" style="color:var(--gray); font-size:12px;"></p>
         </div>
         <div class="menu-list" id="main-menu"></div>
-        <div class="home-footer" style="gap:10px;"><div class="gear-link" onclick="showGearScreen()"><span>⚙️</span><span id="l-gear-link" class="gear-text"></span></div><div class="gear-link" onclick="importSession()"><span>📥</span><span id="l-import" class="gear-text"></span></div></div>
+        <div class="home-footer" style="gap:10px;"><div class="gear-link gear-main" onclick="showGearScreen()"><span>🏹</span><span id="l-gear-link" class="gear-text"></span></div><div class="gear-link" onclick="importSession()"><span>📥</span><span id="l-import" class="gear-text"></span></div></div>
     </div>
     <div id="scoring" class="screen">
         <header>
@@ -362,7 +365,7 @@
         const ids = ['l-tagline', 'l-gear-link', 'l-avg', 'l-total', 'l-clear', 'l-setup-title', 'l-save', 'l-riser-title', 'l-r-make', 'l-r-len', 'l-limb-title', 'l-l-make', 'l-l-len', 'l-l-weight', 'l-arrow-title', 'l-a-make', 'l-a-spine', 'l-a-len', 'l-a-point', 'l-a-nock', 'l-a-vanes', 'l-crawl-title', 'l-import'];
         const keys = ['tagline', 'gear', 'avg', 'total', 'clear', 'setup', 'save', 'riser', 'riserMake', 'riserLen', 'limbs', 'limbMake', 'limbLen', 'limbWeight', 'arrows', 'arrMake', 'arrSpine', 'arrLen', 'point', 'nock', 'vanes', 'crawls', 'importBtn'];
         ids.forEach((id, i) => { if(document.getElementById(id)) document.getElementById(id).innerText = t[keys[i]]; });
-        [['l-hand','hand'],['l-hand-r','handR'],['l-hand-l','handL'],['l-drawlen','drawLen'],['l-bows-title','myBows'],['l-add-bow','addBow']].forEach(([id,k]) => { const el = document.getElementById(id); if (el) el.innerText = tt(k); });
+        [['l-gear-link','gearBowTune'],['l-hand','hand'],['l-hand-r','handR'],['l-hand-l','handL'],['l-drawlen','drawLen'],['l-bows-title','myBows'],['l-add-bow','addBow']].forEach(([id,k]) => { const el = document.getElementById(id); if (el) el.innerText = tt(k); });
         renderMainMenu(); localStorage.setItem('archer_lang', lang);
         if (document.getElementById('gear-screen').classList.contains('active-screen')) renderBowCards();
         if (document.getElementById('bow-screen').classList.contains('active-screen')) renderBowForm();
@@ -371,6 +374,7 @@
         const menu = document.getElementById('main-menu'); menu.innerHTML = '';
         const mNames = i18n[state.lang].modes, rawNames = i18n.en.modes, configs = [[2, 24], [3, 24], [3, 20], [6, 12]];
         rawNames.forEach((name, i) => { menu.insertAdjacentHTML('beforeend', `<div class="menu-row"><button class="menu-btn" onclick="startApp('${name}', ${configs[i][0]}, ${configs[i][1]})">${mNames[i]}</button><button class="history-btn" onclick="showHistory('${name}')">📜</button></div>`); });
+        loadBows().forEach(b => { const pr = tuneProgress(b); if (pr.done > 0 && pr.done < pr.total) menu.insertAdjacentHTML('beforeend', `<button class="continue-btn" dir="${state.lang === 'he' ? 'rtl' : 'ltr'}" onclick="startTuning(${b.id}, true)"><span>▶ ${tt('continueTune')} · ${esc(b.name || tt('bow'))}</span><span style="font-size:11px;">${pr.done}/${pr.total}</span></button>`); });
     }
     async function requestWakeLock() { try { if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); } catch (err) {} }
     function releaseWakeLock() { if (wakeLock !== null) { wakeLock.release().then(() => wakeLock = null); } }
@@ -414,7 +418,7 @@
             else { bar.style.background = 'var(--green)'; txt.style.color = 'var(--green)'; }
         }
     }
-    function showScreen(id) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active-screen')); document.getElementById(id).classList.add('active-screen'); }
+    function showScreen(id) { if (id === 'home') renderMainMenu(); document.querySelectorAll('.screen').forEach(s => s.classList.remove('active-screen')); document.getElementById(id).classList.add('active-screen'); }
     function startApp(mode, arrows, ends) { 
         if (audioCtx.state === 'suspended') audioCtx.resume();
         targetSelectionState = { mode, arrows, ends };
@@ -884,7 +888,7 @@
     // ===== Bows + tuning =====
     const TT = {
         en: {
-            hand: "Hand", handR: "Right-handed", handL: "Left-handed", drawLen: "Draw length (in)", myBows: "My bows", addBow: "+ ADD BOW",
+            gearBowTune: "Gear / Bow tune", hand: "Hand", handR: "Right-handed", handL: "Left-handed", drawLen: "Draw length (in)", myBows: "My bows", addBow: "+ ADD BOW",
             newBow: "NEW BOW", bow: "BOW", save: "SAVE", noBows: "No bows yet. Add your first bow.",
             bowName: "Bow name", style: "Style", barebow: "Barebow", trad: "Traditional",
             riser: "Riser", riserMake: "Riser make", riserLen: "Riser length (in)", limbs: "Limbs", limbMake: "Limb make", limbSize: "Limb length", limbS: "Short", limbM: "Medium", limbL: "Long", labelWeight: "Label weight (lb)", bowLenCalc: "Bow length",
@@ -916,7 +920,7 @@
             stepNames: { brace: "Brace", recheck: "Brace re-check", align: "Alignment", tiller: "Tiller", nock: "Nocking point", rest: "Rest", center: "Center shot", plunger: "Plunger" }
         },
         he: {
-            hand: "יד", handR: "ימני", handL: "שמאלי", drawLen: "אורך משיכה (אינץ׳)", myBows: "הקשתות שלי", addBow: "+ הוסף קשת",
+            gearBowTune: "ציוד / כוונון קשת", hand: "יד", handR: "ימני", handL: "שמאלי", drawLen: "אורך משיכה (אינץ׳)", myBows: "הקשתות שלי", addBow: "+ הוסף קשת",
             newBow: "קשת חדשה", bow: "קשת", save: "שמור", noBows: "אין עדיין קשתות. הוסף את הקשת הראשונה.",
             bowName: "שם הקשת", style: "סגנון", barebow: "ברבו", trad: "מסורתי",
             riser: "רייזר", riserMake: "יצרן רייזר", riserLen: "אורך רייזר (אינץ׳)", limbs: "כנפיים", limbMake: "יצרן כנפיים", limbSize: "אורך כנפיים", limbS: "קצרות", limbM: "בינוניות", limbL: "ארוכות", labelWeight: "כח על התווית (ליב׳)", bowLenCalc: "אורך קשת",
@@ -1054,6 +1058,7 @@
         document.getElementById('bow-form').innerHTML = h;
         document.getElementById('bow-form').dir = state.lang === 'he' ? 'rtl' : 'ltr';
     }
+    function tuneProgress(b) { const steps = tuneSteps(b).filter(x => x !== 'gear' && x !== 'done'), passed = ((b.setup || {}).passed) || {}; return { done: steps.filter(x => passed[x]).length, total: steps.length }; }
     function startOverTuning(id) { uiDialog(tt('startOverQ'), () => { updateBow(id, b => { b.setup = Object.assign(b.setup || {}, { passed: {} }); }); startTuning(id); }, () => {}); }
     function setBowStyle(v) { setBowField('style', v, true); }
     function tuneHistHtml(b) {
