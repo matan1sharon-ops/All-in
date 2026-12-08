@@ -207,7 +207,7 @@
         <div id="detail-list"></div>
     </div>
     <div id="gear-screen" class="screen">
-        <header><button onclick="showScreen('home')" style="background:none; border:none; color:var(--gray); font-size:22px;">←</button><div class="header-center"><div id="l-setup-title" class="stat-label" style="color:#fff;"></div></div><button id="l-save" onclick="saveGear()" style="background:none; border:none; color:var(--accent); font-weight:bold;"></button></header>
+        <header><button onclick="showScreen('home')" id="l-back-gear" style="background:none; border:none; color:#fff; font-weight:bold;">BACK</button><div class="header-center"><div id="l-setup-title" class="stat-label" style="color:#fff;"></div></div><button id="l-save" onclick="saveGear()" style="background:none; border:none; color:var(--accent); font-weight:bold;"></button></header>
         <div id="gear-list" style="padding-bottom: 40px;">
             <div class="gear-section-title">Profile / פרופיל</div>
             <div class="gear-grid" style="grid-template-columns: 1fr;">
@@ -234,11 +234,11 @@
         </div>
     </div>
     <div id="bow-screen" class="screen">
-        <header><button onclick="bowBack()" style="background:none; border:none; color:var(--gray); font-size:22px;">←</button><div class="header-center"><div id="bow-title" class="stat-label" style="color:#fff;"></div></div><button id="bow-save-btn" onclick="bowSave()" style="background:none; border:none; color:var(--accent); font-weight:bold;"></button></header>
+        <header><button onclick="bowBack()" id="l-back-bow" style="background:none; border:none; color:#fff; font-weight:bold;">BACK</button><div class="header-center"><div id="bow-title" class="stat-label" style="color:#fff;"></div></div><button id="bow-save-btn" onclick="bowSave()" style="background:none; border:none; color:var(--accent); font-weight:bold;"></button></header>
         <div id="bow-form" class="scroll-body"></div>
     </div>
     <div id="tune-screen" class="screen">
-        <header><button onclick="tuneExit()" style="background:none; border:none; color:var(--gray); font-size:22px;">←</button><div class="header-center"><div id="tune-title" class="stat-label" style="color:#fff;"></div></div><div style="min-width:30px;"></div></header>
+        <header><button onclick="tuneExit()" id="l-back-tune" style="background:none; border:none; color:#fff; font-weight:bold;">BACK</button><div class="header-center"><div id="tune-title" class="stat-label" style="color:#fff;"></div></div><div style="min-width:30px;"></div></header>
         <div id="tune-progress" class="tune-progress"></div>
         <div id="tune-body" class="scroll-body"></div>
         <div id="tune-footer" style="padding-bottom:20px;"></div>
@@ -365,7 +365,7 @@
         const ids = ['l-tagline', 'l-gear-link', 'l-avg', 'l-total', 'l-clear', 'l-setup-title', 'l-save', 'l-riser-title', 'l-r-make', 'l-r-len', 'l-limb-title', 'l-l-make', 'l-l-len', 'l-l-weight', 'l-arrow-title', 'l-a-make', 'l-a-spine', 'l-a-len', 'l-a-point', 'l-a-nock', 'l-a-vanes', 'l-crawl-title', 'l-import'];
         const keys = ['tagline', 'gear', 'avg', 'total', 'clear', 'setup', 'save', 'riser', 'riserMake', 'riserLen', 'limbs', 'limbMake', 'limbLen', 'limbWeight', 'arrows', 'arrMake', 'arrSpine', 'arrLen', 'point', 'nock', 'vanes', 'crawls', 'importBtn'];
         ids.forEach((id, i) => { if(document.getElementById(id)) document.getElementById(id).innerText = t[keys[i]]; });
-        [['l-gear-link','gearBowTune'],['l-hand','hand'],['l-hand-r','handR'],['l-hand-l','handL'],['l-drawlen','drawLen'],['l-bows-title','myBows'],['l-add-bow','addBow']].forEach(([id,k]) => { const el = document.getElementById(id); if (el) el.innerText = tt(k); });
+        [['l-gear-link','gearBowTune'],['l-back-gear','back'],['l-back-bow','back'],['l-back-tune','back'],['l-hand','hand'],['l-hand-r','handR'],['l-hand-l','handL'],['l-drawlen','drawLen'],['l-bows-title','myBows'],['l-add-bow','addBow']].forEach(([id,k]) => { const el = document.getElementById(id); if (el) el.innerText = tt(k); });
         renderMainMenu(); localStorage.setItem('archer_lang', lang);
         if (document.getElementById('gear-screen').classList.contains('active-screen')) renderBowCards();
         if (document.getElementById('bow-screen').classList.contains('active-screen')) renderBowForm();
@@ -888,7 +888,7 @@
     // ===== Bows + tuning =====
     const TT = {
         en: {
-            gearBowTune: "Gear / Bow tune", hand: "Hand", handR: "Right-handed", handL: "Left-handed", drawLen: "Draw length (in)", myBows: "My bows", addBow: "+ ADD BOW",
+            gearBowTune: "Gear / Bow tune", back: "BACK", hand: "Hand", handR: "Right-handed", handL: "Left-handed", drawLen: "Draw length (in)", myBows: "My bows", addBow: "+ ADD BOW",
             newBow: "NEW BOW", bow: "BOW", save: "SAVE", noBows: "No bows yet. Add your first bow.",
             bowName: "Bow name", style: "Style", barebow: "Barebow", trad: "Traditional",
             riser: "Riser", riserMake: "Riser make", riserLen: "Riser length (in)", limbs: "Limbs", limbMake: "Limb make", limbSize: "Limb length", limbS: "Short", limbM: "Medium", limbL: "Long", labelWeight: "Label weight (lb)", bowLenCalc: "Bow length",
@@ -923,7 +923,7 @@
             stepNames: { brace: "Brace", recheck: "Brace re-check", align: "Alignment", tiller: "Tiller", nock: "Nocking point", rest: "Rest", center: "Center shot", plunger: "Plunger" }
         },
         he: {
-            gearBowTune: "ציוד / כוונון קשת", hand: "יד", handR: "ימני", handL: "שמאלי", drawLen: "אורך משיכה (אינץ׳)", myBows: "הקשתות שלי", addBow: "+ הוסף קשת",
+            gearBowTune: "ציוד / כוונון קשת", back: "חזרה", hand: "יד", handR: "ימני", handL: "שמאלי", drawLen: "אורך משיכה (אינץ׳)", myBows: "הקשתות שלי", addBow: "+ הוסף קשת",
             newBow: "קשת חדשה", bow: "קשת", save: "שמור", noBows: "אין עדיין קשתות. הוסף את הקשת הראשונה.",
             bowName: "שם הקשת", style: "סגנון", barebow: "ברבו", trad: "מסורתי",
             riser: "רייזר", riserMake: "יצרן רייזר", riserLen: "אורך רייזר (אינץ׳)", limbs: "כנפיים", limbMake: "יצרן כנפיים", limbSize: "אורך כנפיים", limbS: "קצרות", limbM: "בינוניות", limbL: "ארוכות", labelWeight: "כח על התווית (ליב׳)", bowLenCalc: "אורך קשת",
