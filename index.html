@@ -27,6 +27,7 @@
         .active-screen { display: flex !important; z-index: 10; }
         header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid #222; min-height: 60px; }
         .header-center { flex: 2; text-align: center; padding: 0 5px; }
+        .screen-title { font-size: 15px; line-height: 1.25; color: #fff; text-transform: uppercase; font-weight: 900; letter-spacing: 0.3px; }
         .header-right { display: flex; gap: 15px; align-items: baseline; text-align: right; }
         .stat-label { font-size: 9px; color: var(--gray); text-transform: uppercase; font-weight: 800; letter-spacing: 0.5px; }
         .stat-val { font-size: 20px; font-weight: 900; }
@@ -234,11 +235,11 @@
         </div>
     </div>
     <div id="bow-screen" class="screen">
-        <header><button onclick="bowBack()" id="l-back-bow" style="background:none; border:none; color:#fff; font-weight:bold;">BACK</button><div class="header-center"><div id="bow-title" class="stat-label" style="color:#fff;"></div></div><button id="bow-save-btn" onclick="bowSave()" style="background:none; border:none; color:var(--accent); font-weight:bold;"></button></header>
+        <header><button onclick="bowBack()" id="l-back-bow" style="background:none; border:none; color:#fff; font-weight:bold;">BACK</button><div class="header-center"><div id="bow-title" class="screen-title" style="color:#fff;"></div></div><button id="bow-save-btn" onclick="bowSave()" style="background:none; border:none; color:var(--accent); font-weight:bold;"></button></header>
         <div id="bow-form" class="scroll-body"></div>
     </div>
     <div id="tune-screen" class="screen">
-        <header><button onclick="tuneExit()" id="l-back-tune" style="background:none; border:none; color:#fff; font-weight:bold;">BACK</button><div class="header-center"><div id="tune-title" class="stat-label" style="color:#fff;"></div></div><div style="min-width:30px;"></div></header>
+        <header><button onclick="tuneExit()" id="l-back-tune" style="background:none; border:none; color:#fff; font-weight:bold;">BACK</button><div class="header-center"><div id="tune-title" class="screen-title" style="color:#fff;"></div></div><div style="min-width:30px;"></div></header>
         <div id="tune-progress" class="tune-progress"></div>
         <div id="tune-body" class="scroll-body"></div>
         <div id="tune-footer" style="padding-bottom:20px;"></div>
