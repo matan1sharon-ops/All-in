@@ -23,6 +23,14 @@
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
         body { background: var(--bg); color: var(--text); font-family: -apple-system, sans-serif; height: 100vh; overflow: hidden; padding-top: env(safe-area-inset-top); }
         .app-container { width: 100%; max-width: 500px; height: 100%; margin: 0 auto; position: relative; direction: ltr; }
+        body.zoomed .home-footer { position: static; margin: 24px 0 30px; flex-wrap: wrap; }
+        body.zoomed .gear-link { padding: 12px 16px; }
+        body.zoomed .gear-text { white-space: nowrap; }
+        body.zoomed #home { overflow-y: auto; }
+        .home-top { display: flex; justify-content: flex-end; align-items: center; gap: 8px; padding-top: 10px; }
+        .flag-btn { background: #111; border: 1px solid #333; border-radius: 10px; font-size: 22px; line-height: 1; padding: 6px 8px; cursor: pointer; opacity: 0.45; }
+        .flag-btn.on { opacity: 1; border-color: var(--accent); }
+        .size-select { background: #111; color: #fff; border: 1px solid #333; border-radius: 10px; padding: 8px 10px; font-size: 14px; font-weight: 800; }
         .screen { display: none; flex-direction: column; height: 100%; padding: 20px; background: var(--bg); position: absolute; width: 100%; top: 0; left: 0; bottom: 0; right: 0; }
         .active-screen { display: flex !important; z-index: 10; }
         header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid #222; min-height: 60px; }
@@ -160,7 +168,8 @@
         <button class="next-btn" style="width:80%; background:#fff;" onclick="confirmTargetMode('face')">SCORING BY FACE</button>
     </div>
     <div id="home" class="screen active-screen">
-        <div style="text-align:center; margin-top:40px;">
+        <div class="home-top"><button class="flag-btn" id="flag-en" onclick="toggleLang('en')" aria-label="English">🇬🇧</button><button class="flag-btn" id="flag-he" onclick="toggleLang('he')" aria-label="עברית">🇮🇱</button><select id="text-size" class="size-select" onchange="setTextSize(this.value)"><option value="1" id="ts-1"></option><option value="1.15" id="ts-2"></option><option value="1.3" id="ts-3"></option></select></div>
+        <div style="text-align:center; margin-top:14px;">
             <div class="logo-badge">
                 <img src="logo.png" style="width: 75%; height: 75%; object-fit: contain;">
             </div>
@@ -221,8 +230,6 @@
                 <div class="gear-input-group"><label class="gear-label" id="l-hand"></label><select id="g-hand" class="gear-input"><option value=""></option><option value="R" id="l-hand-r"></option><option value="L" id="l-hand-l"></option></select></div>
                 <div class="gear-input-group"><label class="gear-label" id="l-drawlen"></label><input type="number" inputmode="decimal" id="g-drawlen" class="gear-input"></div>
             </div>
-            <div class="gear-section-title">Language / שפה</div>
-            <div class="gear-grid" style="grid-template-columns: 1fr;"><select id="lang-select" class="gear-input" onchange="toggleLang(this.value)"><option value="en">English</option><option value="he">עברית</option></select></div>
             <div class="gear-section-title" id="l-bows-title"></div>
             <div id="bow-cards" style="display:flex; flex-direction:column; gap:8px;"></div>
             <button class="next-btn" style="font-size:15px; padding:14px;" onclick="addBow()" id="l-add-bow"></button>
@@ -366,7 +373,8 @@
         const ids = ['l-tagline', 'l-gear-link', 'l-avg', 'l-total', 'l-clear', 'l-setup-title', 'l-save', 'l-riser-title', 'l-r-make', 'l-r-len', 'l-limb-title', 'l-l-make', 'l-l-len', 'l-l-weight', 'l-arrow-title', 'l-a-make', 'l-a-spine', 'l-a-len', 'l-a-point', 'l-a-nock', 'l-a-vanes', 'l-crawl-title', 'l-import'];
         const keys = ['tagline', 'gear', 'avg', 'total', 'clear', 'setup', 'save', 'riser', 'riserMake', 'riserLen', 'limbs', 'limbMake', 'limbLen', 'limbWeight', 'arrows', 'arrMake', 'arrSpine', 'arrLen', 'point', 'nock', 'vanes', 'crawls', 'importBtn'];
         ids.forEach((id, i) => { if(document.getElementById(id)) document.getElementById(id).innerText = t[keys[i]]; });
-        [['l-gear-link','gearBowTune'],['l-back-gear','back'],['l-back-bow','back'],['l-back-tune','back'],['l-hand','hand'],['l-hand-r','handR'],['l-hand-l','handL'],['l-drawlen','drawLen'],['l-bows-title','myBows'],['l-add-bow','addBow']].forEach(([id,k]) => { const el = document.getElementById(id); if (el) el.innerText = tt(k); });
+        ['en','he'].forEach(l => { const f = document.getElementById('flag-' + l); if (f) f.classList.toggle('on', l === lang); });
+        [['ts-1','tsNormal'],['ts-2','tsLarge'],['ts-3','tsXL'],['l-gear-link','gearBowTune'],['l-back-gear','back'],['l-back-bow','back'],['l-back-tune','back'],['l-hand','hand'],['l-hand-r','handR'],['l-hand-l','handL'],['l-drawlen','drawLen'],['l-bows-title','myBows'],['l-add-bow','addBow']].forEach(([id,k]) => { const el = document.getElementById(id); if (el) el.innerText = tt(k); });
         renderMainMenu(); localStorage.setItem('archer_lang', lang);
         if (document.getElementById('gear-screen').classList.contains('active-screen')) renderBowCards();
         if (document.getElementById('bow-screen').classList.contains('active-screen')) renderBowForm();
@@ -874,7 +882,7 @@
     }
     function showGearScreen() {
         const g = JSON.parse(localStorage.getItem('archer_gear') || "{}");
-        document.getElementById('g-owner-name').value = g.ownerName || ""; document.getElementById('lang-select').value = state.lang;
+        document.getElementById('g-owner-name').value = g.ownerName || "";
         document.getElementById('g-hand').value = g.hand || ""; document.getElementById('g-drawlen').value = g.drawLen || "";
         renderBowCards();
         showScreen('gear-screen');
@@ -889,7 +897,7 @@
     // ===== Bows + tuning =====
     const TT = {
         en: {
-            gearBowTune: "Gear / Bow tune", back: "BACK", hand: "Hand", handR: "Right-handed", handL: "Left-handed", drawLen: "Draw length (in)", myBows: "My bows", addBow: "+ ADD BOW",
+            gearBowTune: "Gear / Bow tune", back: "BACK", tsNormal: "Aa  Normal", tsLarge: "Aa  Large", tsXL: "Aa  Extra large", hand: "Hand", handR: "Right-handed", handL: "Left-handed", drawLen: "Draw length (in)", myBows: "My bows", addBow: "+ ADD BOW",
             newBow: "NEW BOW", bow: "BOW", save: "SAVE", noBows: "No bows yet. Add your first bow.",
             bowName: "Bow name", style: "Style", barebow: "Barebow", trad: "Traditional",
             riser: "Riser", riserMake: "Riser make", riserLen: "Riser length (in)", limbs: "Limbs", limbMake: "Limb make", limbSize: "Limb length", limbS: "Short", limbM: "Medium", limbL: "Long", labelWeight: "Label weight (lb)", bowLenCalc: "Bow length",
@@ -936,7 +944,7 @@
             stepNames: { crawls: "Crawl chart", braceFine: "Brace fine tune", walkback: "Walk-back", bare18: "Bare shaft 18 m", bare30: "Bare shaft 30 m", nockTune: "Nock tuning", brace: "Brace", recheck: "Brace re-check", align: "Alignment", tiller: "Tiller", nock: "Nocking point", rest: "Rest", center: "Center shot", plunger: "Plunger" }
         },
         he: {
-            gearBowTune: "ציוד / כוונון קשת", back: "חזרה", hand: "יד", handR: "ימני", handL: "שמאלי", drawLen: "אורך משיכה (אינץ׳)", myBows: "הקשתות שלי", addBow: "+ הוסף קשת",
+            gearBowTune: "ציוד / כוונון קשת", back: "חזרה", tsNormal: "Aa  רגיל", tsLarge: "Aa  גדול", tsXL: "Aa  גדול מאוד", hand: "יד", handR: "ימני", handL: "שמאלי", drawLen: "אורך משיכה (אינץ׳)", myBows: "הקשתות שלי", addBow: "+ הוסף קשת",
             newBow: "קשת חדשה", bow: "קשת", save: "שמור", noBows: "אין עדיין קשתות. הוסף את הקשת הראשונה.",
             bowName: "שם הקשת", style: "סגנון", barebow: "ברבו", trad: "מסורתי",
             riser: "רייזר", riserMake: "יצרן רייזר", riserLen: "אורך רייזר (אינץ׳)", limbs: "כנפיים", limbMake: "יצרן כנפיים", limbSize: "אורך כנפיים", limbS: "קצרות", limbM: "בינוניות", limbL: "ארוכות", labelWeight: "כח על התווית (ליב׳)", bowLenCalc: "אורך קשת",
@@ -983,6 +991,9 @@
             stepNames: { crawls: "טבלת crawls", braceFine: "כוונון גובה מיתר", walkback: "ווק-בק", bare18: "בר שאפט 18 מ׳", bare30: "בר שאפט 30 מ׳", nockTune: "כוונון נוקים", brace: "גובה מיתר", recheck: "בדיקה חוזרת", align: "יישור", tiller: "טילר", nock: "נקודת נוק", rest: "משענת", center: "סנטר שוט", plunger: "פלאנג׳ר" }
         }
     };
+    function fitZoomHeight() { const z = window.__z || 1; document.body.style.height = z === 1 ? '' : (window.innerHeight / z) + 'px'; }
+    window.addEventListener('resize', fitZoomHeight);
+    function setTextSize(v) { const z = [1, 1.15, 1.3].includes(+v) ? +v : 1; document.documentElement.style.zoom = z === 1 ? '' : String(z); document.documentElement.classList.toggle('zoomed', z > 1); document.body.classList.toggle('zoomed', z > 1); window.__z = z; fitZoomHeight(); try { localStorage.setItem('archer_textsize', z); } catch (e) {} const sel = document.getElementById('text-size'); if (sel) sel.value = String(z); }
     function tt(k, vars) { let s = (TT[state.lang] || TT.en)[k]; if (s === undefined) s = TT.en[k]; if (typeof s === 'string' && vars) Object.keys(vars).forEach(v => { s = s.split('{' + v + '}').join(vars[v]); }); return s; }
     function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
     function num(v) { const n = parseFloat(String(v == null ? '' : v).replace(',', '.')); return isNaN(n) ? null : n; }
@@ -1727,6 +1738,7 @@
     function clearHistory() { if(confirm(i18n[state.lang].wipe)) { localStorage.removeItem(state.mode); showHistory(state.mode); } }
     window.onload = () => { 
         migrateGear();
+        setTextSize(localStorage.getItem('archer_textsize') || 1);
         toggleLang(localStorage.getItem('archer_lang') || 'en');
         state.gear = JSON.parse(localStorage.getItem('archer_gear') || '{"ownerName":""}');
         if (document.getElementById('g-owner-name')) document.getElementById('g-owner-name').value = state.gear.ownerName;
