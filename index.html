@@ -897,7 +897,7 @@
     // ===== Bows + tuning =====
     const TT = {
         en: {
-            gearBowTune: "Gear / Bow tune", back: "BACK", tsNormal: "App size: Normal", tsLarge: "App size: Large", tsXL: "App size: Extra large", hand: "Hand", handR: "Right-handed", handL: "Left-handed", drawLen: "Draw length (in)", myBows: "My bows", addBow: "+ ADD BOW",
+            gearBowTune: "Gear / Bow tune", back: "BACK", myTuning: "My tuning", tunedOn: "Tuned on {d}", notTuned: "Not tuned yet", plPosLbl: "Tension position on your plunger's scale (optional)", plPos: "position", nockPositions: "Nock positions", editHint: "You can change any value here after tuning.", tsNormal: "App size: Normal", tsLarge: "App size: Large", tsXL: "App size: Extra large", hand: "Hand", handR: "Right-handed", handL: "Left-handed", drawLen: "Draw length (in)", myBows: "My bows", addBow: "+ ADD BOW",
             newBow: "NEW BOW", bow: "BOW", save: "SAVE", noBows: "No bows yet. Add your first bow.",
             bowName: "Bow name", style: "Style", barebow: "Barebow", trad: "Traditional",
             riser: "Riser", riserMake: "Riser make", riserLen: "Riser length (in)", limbs: "Limbs", limbMake: "Limb make", limbSize: "Limb length", limbS: "Short", limbM: "Medium", limbL: "Long", labelWeight: "Label weight (lb)", bowLenCalc: "Bow length",
@@ -944,7 +944,7 @@
             stepNames: { crawls: "Crawl chart", braceFine: "Brace fine tune", walkback: "Walk-back", bare18: "Bare shaft 18 m", bare30: "Bare shaft 30 m", nockTune: "Nock tuning", brace: "Brace", recheck: "Brace re-check", align: "Alignment", tiller: "Tiller", nock: "Nocking point", rest: "Rest", center: "Center shot", plunger: "Plunger" }
         },
         he: {
-            gearBowTune: "ציוד / כוונון קשת", back: "חזרה", tsNormal: "גודל תצוגה: רגיל", tsLarge: "גודל תצוגה: גדול", tsXL: "גודל תצוגה: גדול מאוד", hand: "יד", handR: "ימני", handL: "שמאלי", drawLen: "אורך משיכה (אינץ׳)", myBows: "הקשתות שלי", addBow: "+ הוסף קשת",
+            gearBowTune: "ציוד / כוונון קשת", back: "חזרה", myTuning: "הכוונון שלי", tunedOn: "כוונן ב-{d}", notTuned: "עדיין לא כוונן", plPosLbl: "מיקום המתח על הסקאלה של הפלאנג׳ר (לא חובה)", plPos: "מיקום", nockPositions: "מיקומי נוקים", editHint: "אפשר לשנות כל ערך כאן אחרי הכוונון.", tsNormal: "גודל תצוגה: רגיל", tsLarge: "גודל תצוגה: גדול", tsXL: "גודל תצוגה: גדול מאוד", hand: "יד", handR: "ימני", handL: "שמאלי", drawLen: "אורך משיכה (אינץ׳)", myBows: "הקשתות שלי", addBow: "+ הוסף קשת",
             newBow: "קשת חדשה", bow: "קשת", save: "שמור", noBows: "אין עדיין קשתות. הוסף את הקשת הראשונה.",
             bowName: "שם הקשת", style: "סגנון", barebow: "ברבו", trad: "מסורתי",
             riser: "רייזר", riserMake: "יצרן רייזר", riserLen: "אורך רייזר (אינץ׳)", limbs: "כנפיים", limbMake: "יצרן כנפיים", limbSize: "אורך כנפיים", limbS: "קצרות", limbM: "בינוניות", limbL: "ארוכות", labelWeight: "כח על התווית (ליב׳)", bowLenCalc: "אורך קשת",
@@ -1107,7 +1107,7 @@
                 h += `<button class="sec-btn" onclick="startOverTuning(${b.id})">${tt('startOver')}</button>`;
                 if (T.done) h += `<button class="sec-btn" onclick="redoShooting(${b.id})">${tt('redoShoot')}</button>`;
             }
-            h += `<div class="gear-section-title">${tt('tuneHist')}</div><div class="tune-card">${tuneHistHtml(b)}</div>`;
+            h += `<div class="gear-section-title">${tt('myTuning')}</div><div class="tune-card">${myTuningHtml(b, true)}</div>`;
             h += `<button onclick="deleteBow()" style="background:none; border:none; color:var(--red); font-weight:800; font-size:13px; margin-top:20px;">${tt('deleteBow')}</button>`;
         }
         document.getElementById('bow-form').innerHTML = h;
@@ -1189,6 +1189,47 @@
     function spineUseAnyway() { tuneCtx.spineOverride = true; const st = spineStatus(tuneBow()); logTune('spine', `${st.s} (${spineRangeTxt(st.c)})`, false, {}); renderTune(); }
     function startOverTuning(id) { uiDialog(tt('startOverQ'), () => { updateBow(id, b => { b.setup = Object.assign(b.setup || {}, { passed: {} }); }); startTuning(id); }, () => {}); }
     function setBowStyle(v) { setBowField('style', v, true); }
+    function myTuningHtml(b, editable) {
+        const su = b.setup || {}, inp = (val, on, w) => `<input ${isIn() ? 'type="text" autocomplete="off"' : 'type="text" inputmode="decimal"'} class="gear-input" style="width:${w || 90}px; padding:8px; text-align:center;" value="${esc(val)}" onchange="${on}">`;
+        const lenVal = (v, kind) => v == null || v === '' ? '' : (isIn() ? frac(kind === 'cm' ? v / 2.54 : v / 25.4).replace('"', '') : Math.round(v * 10) / 10);
+        const sel = (val, opts, on) => `<select class="gear-input" style="width:auto; padding:8px;" onchange="${on}"><option value=""></option>${opts.map(([v, l]) => `<option value="${v}"${String(val) === String(v) ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
+        const row = (label, content) => `<div class="hist-line" style="align-items:center; gap:8px;"><span>${label}</span><span dir="ltr" style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; justify-content:flex-end;">${content}</span></div>`;
+        const u = k => `<span style="color:var(--gray);">${unitLabel(k)}</span>`;
+        const tl = su.tillerTop != null && su.tillerTop !== '' && su.tillerBottom != null && su.tillerBottom !== '' ? ` <b>${fmtLen(su.tillerTop - su.tillerBottom, 'mm', true)}</b>` : '';
+        const cs = [['I', tt('inside')], ['C', tt('centered2')], ['S', tt('slightOut')], ['F', tt('farOut')]], sp = [['S', tt('soft')], ['M', tt('medium')], ['H', tt('stiff')]];
+        let h = `<div style="font-size:12px; color:var(--gray); margin-bottom:4px;">${su.tunedAt ? tt('tunedOn', { d: new Date(su.tunedAt).toLocaleDateString() }) : tt('notTuned')}</div>`;
+        if (editable) {
+            h += row(tt('brace'), inp(lenVal(su.brace, 'cm'), `mySet(${b.id},'brace',this.value,'cm')`) + u('cm'));
+            h += row(tt('tiller'), inp(lenVal(su.tillerTop, 'mm'), `mySet(${b.id},'tillerTop',this.value,'mm')`, 70) + '/' + inp(lenVal(su.tillerBottom, 'mm'), `mySet(${b.id},'tillerBottom',this.value,'mm')`, 70) + u('mm') + tl);
+            h += row(tt('nockPt'), inp(lenVal(su.nock, 'mm'), `mySet(${b.id},'nock',this.value,'mm')`) + u('mm'));
+            h += row(tt('center'), sel(su.centerShot, cs, `mySet(${b.id},'centerShot',this.value)`));
+            if (b.style !== 'trad') h += row(tt('plunger'), sel(su.plungerSpring, sp, `mySet(${b.id},'plungerSpring',this.value)`) + `<span style="color:var(--gray);">${tt('plPos')}</span>` + `<input type="text" class="gear-input" style="width:60px; padding:8px; text-align:center;" value="${esc(su.plungerPos || '')}" onchange="mySet(${b.id},'plungerPos',this.value,'text')">`);
+        } else {
+            const L = (k, v) => v ? row(k, v) : '';
+            h += L(tt('brace'), su.brace ? fmtLen(su.brace, 'cm') : '');
+            h += L(tt('tiller'), su.tillerTop != null && su.tillerTop !== '' ? `${fmtLen(su.tillerTop, 'mm')} / ${fmtLen(su.tillerBottom, 'mm')}${tl}` : '');
+            h += L(tt('nockPt'), su.nock ? fmtLen(su.nock, 'mm') : '');
+            h += L(tt('center'), su.centerShot ? (cs.find(x => x[0] === su.centerShot) || [])[1] : '');
+            h += L(tt('plunger'), su.plungerSpring ? (sp.find(x => x[0] === su.plungerSpring) || [])[1] + (su.plungerPos ? ` · ${tt('plPos')} ${esc(su.plungerPos)}` : '') : '');
+        }
+        const nt = b.nockTune || {}, n = num(nt.count) || 0;
+        if (n) {
+            h += `<div class="gear-label" style="margin-top:8px;">${tt('nockPositions')}</div>`;
+            for (let i = 1; i <= n; i++) {
+                const cur = (nt.aside || []).includes(i) ? 'aside' : String((nt.pos || {})[i] || 0);
+                h += row(`${tt('arrowW')} ${i}`, editable ? sel(cur, [['0', '0°'], ['90', '90°'], ['180', '180°'], ['270', '270°'], ['aside', tt('ntAsideLbl')]], `myNock(${b.id},${i},this.value)`) : (cur === 'aside' ? tt('ntAsideLbl') : cur + '°'));
+            }
+        }
+        if (editable) h += `<div style="font-size:11px; color:var(--gray); margin-top:8px;">${tt('editHint')}</div>`;
+        return h;
+    }
+    function mySet(id, k, v, kind) {
+        let val = v;
+        if (kind === 'cm' || kind === 'mm') { const x = parseGapCm(v); val = String(v).trim() === '' ? '' : x == null ? null : Math.round((isIn() && kind === 'mm' ? x * 10 : x) * 100) / 100; if (val === null) { renderBowForm(); return; } }
+        updateBow(id, b => { b.setup = Object.assign(b.setup || {}, { [k]: val }); });
+        renderBowForm();
+    }
+    function myNock(id, i, v) { updateBow(id, b => { const nt = b.nockTune = b.nockTune || { count: '', pos: {}, aside: [] }; nt.pos = nt.pos || {}; nt.aside = (nt.aside || []).filter(x => x !== i); if (v === 'aside') nt.aside.push(i); else nt.pos[i] = +v; }); renderBowForm(); }
     function tuneHistHtml(b) {
         const list = (b.tuning || []).slice().reverse().slice(0, 30);
         if (!list.length) return `<div style="color:var(--gray); font-size:12px;">${tt('noHist')}</div>`;
@@ -1262,7 +1303,7 @@
     }
     function nockRange(b) { return b.style === 'trad' ? [10, 20] : [5, 15]; }
     function tillerAdjustable(b) { return b.style !== 'trad' || (b.takedown === 'yes' && b.tillerBolts === 'yes'); }
-    function isIn() { return tuneCtx && tuneCtx.unit === 'in'; }
+    function isIn() { return tuneCtx ? tuneCtx.unit === 'in' : getProfile().tuneUnit === 'in'; }
     function frac(inches, signed) {
         const neg = inches < 0, x = Math.round(Math.abs(inches) * 16), w = Math.floor(x / 16); let n = x % 16, d = 16;
         while (n && n % 2 === 0) { n /= 2; d /= 2; }
@@ -1278,7 +1319,7 @@
     function toMetric(v, kind) { return isIn() ? Math.round((kind === 'cm' ? v * 2.54 : v * 25.4) * 10) / 10 : v; }
     function fromMetric(v, kind) { if (v === '' || v == null) return ''; return isIn() ? Math.round((kind === 'cm' ? v / 2.54 : v / 25.4) * 100) / 100 : v; }
     function logTune(step, txt, ok, setupPatch) {
-        updateBow(tuneCtx.bowId, b => { b.tuning = b.tuning || []; b.tuning.push({ t: Date.now(), step, txt, ok }); b.setup = Object.assign(b.setup || {}, setupPatch || {}); b.setup.passed = Object.assign({}, b.setup.passed || {}, { [step]: !!ok }); });
+        updateBow(tuneCtx.bowId, b => { delete b.tuning; b.setup = Object.assign(b.setup || {}, setupPatch || {}, { tunedAt: Date.now() }); b.setup.passed = Object.assign({}, b.setup.passed || {}, { [step]: !!ok }); });
     }
     function tInput(id, label, val) {
         const inch = isIn(), shown = inch && val !== '' && val != null ? frac(val).replace('"', '') : (val == null ? '' : val);
@@ -1357,6 +1398,7 @@
             h += `<div class="tune-card"><div class="tune-instr">${tt('plungerInstr')}</div>${picPlunger()}</div>`;
             h += chRow('ps', tt('spring'), [['S', tt('soft')], ['M', tt('medium')], ['H', tt('stiff')]]);
             h += chRow('pt', tt('tension'), [['L', tt('low')], ['M', tt('middle')], ['H', tt('high')]]);
+            h += `<div class="gear-grid" style="grid-template-columns:1fr; margin-top:6px;"><div class="gear-input-group"><label class="gear-label">${tt('plPosLbl')}</label><input type="text" class="gear-input" value="${esc(((b.setup || {}).plungerPos) || '')}" oninput="updateBow(tuneCtx.bowId, bb => { bb.setup = Object.assign(bb.setup || {}, { plungerPos: this.value }); })"></div></div>`;
         } else if (st === 'nockTune') {
             const nt = b.nockTune || {}, n = num(nt.count), pos = nt.pos || {}, aside = nt.aside || [], out = tuneCtx.ch.out || [];
             h += `<div class="tune-card"><div class="gear-label" style="margin-bottom:6px;">${tt('ntBefore')}</div><ul style="margin:0; padding-inline-start:18px; display:flex; flex-direction:column; gap:6px;" class="tune-instr">${['ntB1', 'ntB2', 'ntB3', 'ntB4'].map(k => `<li>${tt(k)}</li>`).join('')}</ul></div>`;
@@ -1421,21 +1463,8 @@
                 h += `</div>`;
             });
             h += `<div class="tune-range">${tt('wbTol')}</div>`;
-        } else if (st === 'done' && tuneCtx.phase === 'shoot') {
-            const nt = getBow(tuneCtx.bowId).nockTune || {}, n = num(nt.count) || 0;
-            h += `<div class="tune-result ok">${tt('ntDone')}</div><div class="tune-card"><div class="tune-instr" style="margin-bottom:6px;">${tt('ntFinal')}</div>`;
-            for (let i = 1; i <= n; i++) h += `<div class="hist-line"><span>${tt('arrowW')} ${i}</span><span dir="ltr">${(nt.aside || []).includes(i) ? tt('ntAsideLbl') : ((nt.pos || {})[i] || 0) + '°'}</span></div>`;
-            h += `</div>`;
-            const su = getBow(tuneCtx.bowId).setup || {};
-            if (su.brace) h += `<div class="hist-line"><span>${tt('brace')}</span><span dir="ltr">${fmtLen(su.brace, 'cm')}</span></div>`;
-            ['bare18', 'bare30', 'braceFine', 'walkback', 'crawls'].forEach(k => { if (su[k]) h += `<div class="hist-line"><span>${tt('stepNames')[k]}</span><span>✓</span></div>`; });
         } else if (st === 'done') {
-            const s = getBow(tuneCtx.bowId).setup || {};
-            h += `<div class="tune-result ok">${tt('doneMsg')}</div><div class="tune-card">`;
-            if (s.brace) h += `<div class="hist-line"><span>${tt('brace')}</span><span dir="ltr">${fmtLen(s.brace, 'cm')}</span></div>`;
-            if (s.tillerTop != null && s.tillerTop !== '') h += `<div class="hist-line"><span>${tt('tiller')}</span><span dir="ltr">${fmtLen(s.tillerTop, 'mm')} / ${fmtLen(s.tillerBottom, 'mm')} (${fmtLen(s.tillerTop - s.tillerBottom, 'mm', true)})</span></div>`;
-            if (s.nock) h += `<div class="hist-line"><span>${tt('nockPt')}</span><span dir="ltr">${fmtLen(s.nock, 'mm')}</span></div>`;
-            h += `</div>`;
+            h += `<div class="tune-result ok">${tuneCtx.phase === 'shoot' ? tt('shootComplete') : tt('doneMsg')}</div>${tuneCtx.phase === 'shoot' && num((getBow(tuneCtx.bowId).nockTune || {}).count) ? `<div class="tune-instr" style="padding:2px;">${tt('ntFinal')}</div>` : ''}<div class="tune-card">${myTuningHtml(getBow(tuneCtx.bowId), false)}</div>`;
         }
         h += `<div id="tune-result">${resultHtml()}</div>`;
         document.getElementById('tune-body').innerHTML = h;
@@ -1738,6 +1767,7 @@
     function clearHistory() { if(confirm(i18n[state.lang].wipe)) { localStorage.removeItem(state.mode); showHistory(state.mode); } }
     window.onload = () => { 
         migrateGear();
+        (() => { const bs = loadBows(); if (bs.some(x => x.tuning)) { bs.forEach(x => { if (x.tuning) { if (!(x.setup || {}).tunedAt && x.tuning.length) x.setup = Object.assign(x.setup || {}, { tunedAt: x.tuning[x.tuning.length - 1].t }); delete x.tuning; } }); saveBows(bs); } })();
         setTextSize(localStorage.getItem('archer_textsize') || 1);
         toggleLang(localStorage.getItem('archer_lang') || 'en');
         state.gear = JSON.parse(localStorage.getItem('archer_gear') || '{"ownerName":""}');
