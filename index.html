@@ -901,7 +901,7 @@
             newBow: "NEW BOW", bow: "BOW", save: "SAVE", noBows: "No bows yet. Add your first bow.",
             bowName: "Bow name", style: "Style", barebow: "Barebow", trad: "Traditional",
             riser: "Riser", riserMake: "Riser make", riserLen: "Riser length (in)", limbs: "Limbs", limbMake: "Limb make", limbSize: "Limb length", limbS: "Short", limbM: "Medium", limbL: "Long", labelWeight: "Label weight (lb)", bowLenCalc: "Bow length",
-            bowDetails: "Bow", tradType: "Bow type", longbow: "Longbow", flatbow: "Flatbow", tradRecurve: "Recurve", bowMake: "Bow make", bowLen: "Bow length (in)", bowWeight: "Draw weight (lb)", takedown: "Takedown", tillerBolts: "Tiller bolts", yes: "Yes", no: "No",
+            bowDetails: "Bow", limbType: "Limbs", ilfW: "ILF", fixedW: "Fixed (not ILF)", tradType: "Bow type", longbow: "Longbow", flatbow: "Flatbow", tradRecurve: "Recurve", bowMake: "Bow make", bowLen: "Bow length (in)", bowWeight: "Draw weight (lb)", takedown: "Takedown", tillerBolts: "Tiller bolts", yes: "Yes", no: "No",
             arrows: "Arrows", arrMake: "Arrow make", material: "Material", carbon: "Carbon", aluminum: "Aluminum", wood: "Wood", spine: "Spine", arrLen: "Arrow length (in)", point: "Point weight (gr)", nock: "Nock", fletch: "Vanes / feathers", limbMat: "Limb material", carbonLimb: "Carbon / foam", woodGlass: "Wood / glass", measuredW: "Measured weight at your draw (lb, optional)",
             spineTool: "Which spine do I need?", spineWant: "Arrow length you want (in)", spineFor: "For a {len}\" {mat} arrow with a {pt} gr point", labelAt: "Label weight", drawAdj: "Your draw ({d}\")", riserAdj: "Riser length ({r}\")", pointAdj: "Point weight ({p} gr)", limbAdj: "Wood / glass limbs", measuredUsed: "Measured weight", chartWeight: "Weight used for the chart", woodDraw: "Draw past 28\" (+5# per inch)", woodPoint: "Point over 125 gr (+5# per 45 gr)",
             spineResult: "Suggested spine: {r}", spineWeaker: "If both fit, Easton says choose the weaker one: {w}.", spineGroup: "Easton group {g}", spineOff: "Outside the Easton chart for this weight and length.", spineNeed: "Fill in weight, draw length, arrow length and point weight.", spineStart: "A starting point. The bare shaft test is the real check.",
@@ -948,7 +948,7 @@
             newBow: "קשת חדשה", bow: "קשת", save: "שמור", noBows: "אין עדיין קשתות. הוסף את הקשת הראשונה.",
             bowName: "שם הקשת", style: "סגנון", barebow: "ברבו", trad: "מסורתי",
             riser: "רייזר", riserMake: "יצרן רייזר", riserLen: "אורך רייזר (אינץ׳)", limbs: "כנפיים", limbMake: "יצרן כנפיים", limbSize: "אורך כנפיים", limbS: "קצרות", limbM: "בינוניות", limbL: "ארוכות", labelWeight: "כח על התווית (ליב׳)", bowLenCalc: "אורך קשת",
-            bowDetails: "קשת", tradType: "סוג קשת", longbow: "לונגבו", flatbow: "פלטבו", tradRecurve: "רקרב", bowMake: "יצרן קשת", bowLen: "אורך קשת (אינץ׳)", bowWeight: "כח משיכה (ליב׳)", takedown: "מתפרקת", tillerBolts: "ברגי טילר", yes: "כן", no: "לא",
+            bowDetails: "קשת", limbType: "כנפיים", ilfW: "ILF", fixedW: "קבועות (לא ILF)", tradType: "סוג קשת", longbow: "לונגבו", flatbow: "פלטבו", tradRecurve: "רקרב", bowMake: "יצרן קשת", bowLen: "אורך קשת (אינץ׳)", bowWeight: "כח משיכה (ליב׳)", takedown: "מתפרקת", tillerBolts: "ברגי טילר", yes: "כן", no: "לא",
             arrows: "חצים", arrMake: "יצרן חץ", material: "חומר", carbon: "קרבון", aluminum: "אלומיניום", wood: "עץ", spine: "ספיין", arrLen: "אורך חץ (אינץ׳)", point: "משקל פוינט (גריין)", nock: "נוק", fletch: "כנפונים / נוצות", limbMat: "חומר הכנפיים", carbonLimb: "קרבון / פוֹם", woodGlass: "עץ / פיברגלס", measuredW: "כח נמדד במשיכה שלך (ליב׳, לא חובה)",
             spineTool: "איזה ספיין אני צריך?", spineWant: "אורך החץ הרצוי (אינץ׳)", spineFor: "לחץ {mat} באורך {len}\" עם פוינט {pt} גריין", labelAt: "כח על התווית", drawAdj: "המשיכה שלך ({d}\")", riserAdj: "אורך רייזר ({r}\")", pointAdj: "משקל פוינט ({p} גריין)", limbAdj: "כנפיים מעץ / פיברגלס", measuredUsed: "כח נמדד", chartWeight: "הכח לטבלה", woodDraw: "משיכה מעל 28\" (5+ ליב׳ לאינץ׳)", woodPoint: "פוינט מעל 125 גריין (5+ ליב׳ ל-45 גריין)",
             spineResult: "ספיין מומלץ: {r}", spineWeaker: "אם שניהם מתאימים, איסטון ממליצים על החלש יותר: {w}.", spineGroup: "קבוצת איסטון {g}", spineOff: "מחוץ לטבלת איסטון לכח ולאורך האלה.", spineNeed: "מלא כח, אורך משיכה, אורך חץ ומשקל פוינט.", spineStart: "נקודת התחלה. הבדיקה האמיתית היא חצים ללא נוצות.",
@@ -1070,8 +1070,7 @@
             h += fieldHtml(tt('bowLen'), 'bowLen', b.bowLen, 'number');
             h += fieldHtml(tt('bowWeight'), 'l_weight', b.l_weight, 'number');
             h += fieldHtml(tt('measuredW'), 'w_measured', b.w_measured, 'number');
-            h += selectHtml(tt('takedown'), 'takedown', b.takedown, yn);
-            if (b.takedown === 'yes') h += selectHtml(tt('tillerBolts'), 'tillerBolts', b.tillerBolts, yn);
+            h += selectHtml(tt('limbType'), 'limbType', b.limbType, [['ilf', tt('ilfW')], ['fixed', tt('fixedW')]]);
             h += `</div>`;
         } else {
             h += `<div class="gear-section-title">${tt('riser')}</div><div class="gear-grid">${fieldHtml(tt('riserMake'), 'r_make', b.r_make)}${fieldHtml(tt('riserLen'), 'r_len', b.r_len, 'number')}</div>`;
@@ -1202,7 +1201,7 @@
             h += row(tt('brace'), inp(lenVal(su.brace, 'cm'), `mySet(${b.id},'brace',this.value,'cm')`) + u('cm'));
             h += row(tt('tiller'), inp(lenVal(su.tillerTop, 'mm'), `mySet(${b.id},'tillerTop',this.value,'mm')`, 70) + '/' + inp(lenVal(su.tillerBottom, 'mm'), `mySet(${b.id},'tillerBottom',this.value,'mm')`, 70) + u('mm') + tl);
             h += row(tt('nockPt'), inp(lenVal(su.nock, 'mm'), `mySet(${b.id},'nock',this.value,'mm')`) + u('mm'));
-            h += row(tt('center'), sel(su.centerShot, cs, `mySet(${b.id},'centerShot',this.value)`));
+            if (b.style !== 'trad' || b.limbType === 'ilf') h += row(tt('center'), sel(su.centerShot, cs, `mySet(${b.id},'centerShot',this.value)`));
             if (b.style !== 'trad') h += row(tt('plunger'), sel(su.plungerSpring, sp, `mySet(${b.id},'plungerSpring',this.value)`) + `<span style="color:var(--gray);">${tt('plPos')}</span>` + `<input type="text" class="gear-input" style="width:60px; padding:8px; text-align:center;" value="${esc(su.plungerPos || '')}" onchange="mySet(${b.id},'plungerPos',this.value,'text')">`);
         } else {
             const L = (k, v) => v ? row(k, v) : '';
@@ -1270,10 +1269,10 @@
         if (phase === undefined) phase = (tuneCtx && b && tuneCtx.bowId === b.id && tuneCtx.phase) || 'setup';
         if (phase === 'shoot') return ['gear', 'nockTune', 'bare18', 'bare30', 'braceFine', 'walkback'].concat(b && b.style === 'trad' ? [] : ['crawls'], ['done']);
         const s = ['gear', 'brace'];
-        if (b.style !== 'trad' || b.takedown === 'yes') s.push('align');
+        if (b.style !== 'trad' || b.limbType === 'ilf') s.push('align');
         s.push('tiller', 'recheck', 'nock');
         if (b.style !== 'trad') s.push('rest');
-        s.push('center');
+        if (b.style !== 'trad' || b.limbType === 'ilf') s.push('center');
         if (b.style !== 'trad') s.push('plunger');
         s.push('done');
         return s;
@@ -1288,8 +1287,7 @@
     function missingFields(b) {
         const p = getProfile(), m = [];
         if (!p.hand) m.push(['p', 'hand']); if (!num(p.drawLen)) m.push(['p', 'drawLen']);
-        const need = b.style === 'trad' ? ['tradType', 'bowLen', 'l_weight', 'takedown'] : ['r_len', 'l_size', 'l_weight'];
-        if (b.style === 'trad' && b.takedown === 'yes') need.push('tillerBolts');
+        const need = b.style === 'trad' ? ['tradType', 'bowLen', 'l_weight', 'limbType'] : ['r_len', 'l_size', 'l_weight'];
         need.push('a_material', 'a_spine', 'a_len', 'a_point');
         need.forEach(k => { if (!String(b[k] || '').trim()) m.push(['b', k]); });
         return m;
@@ -1302,7 +1300,7 @@
         return [22.2, 24.1];
     }
     function nockRange(b) { return b.style === 'trad' ? [10, 20] : [5, 15]; }
-    function tillerAdjustable(b) { return b.style !== 'trad' || (b.takedown === 'yes' && b.tillerBolts === 'yes'); }
+    function tillerAdjustable(b) { return b.style !== 'trad' || b.limbType === 'ilf'; }
     function isIn() { return tuneCtx ? tuneCtx.unit === 'in' : getProfile().tuneUnit === 'in'; }
     function frac(inches, signed) {
         const neg = inches < 0, x = Math.round(Math.abs(inches) * 16), w = Math.floor(x / 16); let n = x % 16, d = 16;
@@ -1359,8 +1357,8 @@
             }
             else {
                 h += `<div class="tune-instr" style="padding:4px 2px;">${tt('gearMissing')}</div><div class="gear-grid">`;
-                const labels = { hand: tt('hand'), drawLen: tt('drawLen'), tradType: tt('tradType'), bowLen: tt('bowLen'), l_weight: b.style === 'trad' ? tt('bowWeight') : tt('labelWeight'), takedown: tt('takedown'), tillerBolts: tt('tillerBolts'), r_len: tt('riserLen'), l_size: tt('limbSize'), a_material: tt('material'), a_spine: tt('spine'), a_len: tt('arrLen'), a_point: tt('point') };
-                const opts = { hand: [['R', tt('handR')], ['L', tt('handL')]], tradType: [['longbow', tt('longbow')], ['flatbow', tt('flatbow')], ['recurve', tt('tradRecurve')]], takedown: [['yes', tt('yes')], ['no', tt('no')]], tillerBolts: [['yes', tt('yes')], ['no', tt('no')]], l_size: [['S', tt('limbS')], ['M', tt('limbM')], ['L', tt('limbL')]], a_material: [['carbon', tt('carbon')], ['aluminum', tt('aluminum')], ['wood', tt('wood')]] };
+                const labels = { hand: tt('hand'), drawLen: tt('drawLen'), tradType: tt('tradType'), bowLen: tt('bowLen'), l_weight: b.style === 'trad' ? tt('bowWeight') : tt('labelWeight'), limbType: tt('limbType'), r_len: tt('riserLen'), l_size: tt('limbSize'), a_material: tt('material'), a_spine: tt('spine'), a_len: tt('arrLen'), a_point: tt('point') };
+                const opts = { hand: [['R', tt('handR')], ['L', tt('handL')]], tradType: [['longbow', tt('longbow')], ['flatbow', tt('flatbow')], ['recurve', tt('tradRecurve')]], limbType: [['ilf', tt('ilfW')], ['fixed', tt('fixedW')]], l_size: [['S', tt('limbS')], ['M', tt('limbM')], ['L', tt('limbL')]], a_material: [['carbon', tt('carbon')], ['aluminum', tt('aluminum')], ['wood', tt('wood')]] };
                 miss.forEach(([src, k]) => {
                     const fn = src === 'p' ? `tuneSetProfile('${k}', this.value)` : `tuneSetBow('${k}', this.value)`;
                     if (opts[k]) h += `<div class="gear-input-group"><label class="gear-label">${labels[k]}</label><select class="gear-input" onchange="${fn}"><option value=""></option>${opts[k].map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></div>`;
