@@ -1267,7 +1267,7 @@
     let tuneCtx = null;
     function tuneSteps(b, phase) {
         if (phase === undefined) phase = (tuneCtx && b && tuneCtx.bowId === b.id && tuneCtx.phase) || 'setup';
-        if (phase === 'shoot') return ['gear', 'nockTune', 'bare18', 'bare30', 'braceFine', 'walkback'].concat(b && b.style === 'trad' ? [] : ['crawls'], ['done']);
+        if (phase === 'shoot') return ['gear', 'nockTune', 'bare18', 'bare30', 'braceFine'].concat(b && b.style === 'trad' ? [] : ['walkback', 'crawls'], ['done']);
         const s = ['gear', 'brace'];
         if (b.style !== 'trad' || b.limbType === 'ilf') s.push('align');
         if (b.style !== 'trad' || b.limbType === 'ilf') s.push('tiller', 'recheck');
