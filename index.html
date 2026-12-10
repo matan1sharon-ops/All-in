@@ -1270,7 +1270,8 @@
         if (phase === 'shoot') return ['gear', 'nockTune', 'bare18', 'bare30', 'braceFine', 'walkback'].concat(b && b.style === 'trad' ? [] : ['crawls'], ['done']);
         const s = ['gear', 'brace'];
         if (b.style !== 'trad' || b.limbType === 'ilf') s.push('align');
-        s.push('tiller', 'recheck', 'nock');
+        if (b.style !== 'trad' || b.limbType === 'ilf') s.push('tiller', 'recheck');
+        s.push('nock');
         if (b.style !== 'trad') s.push('rest');
         if (b.style !== 'trad' || b.limbType === 'ilf') s.push('center');
         if (b.style !== 'trad') s.push('plunger');
