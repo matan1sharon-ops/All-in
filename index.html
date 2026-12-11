@@ -27,6 +27,12 @@
         body.zoomed .gear-link { padding: 12px 16px; }
         body.zoomed .gear-text { white-space: nowrap; }
         body.zoomed #home { overflow-y: auto; }
+        body.zoomed .home-top { flex-wrap: wrap; row-gap: 8px; }
+        body.zoomed #scoring header > div:first-child { gap: 6px !important; }
+        body.zoomed #scoring .header-center { flex: 1; padding: 0 2px; }
+        body.zoomed #scoring header { flex-wrap: wrap; row-gap: 2px; flex-shrink: 0; }
+        body.zoomed #scoring .header-right { gap: 7px; margin-left: auto; }
+        body.zoomed #scoring #timer-btn { padding: 0 2px; }
         .home-top { display: flex; justify-content: flex-end; align-items: center; gap: 8px; padding-top: 10px; }
         .flag-btn { background: #111; border: 1px solid #333; border-radius: 10px; font-size: 22px; line-height: 1; padding: 6px 8px; cursor: pointer; opacity: 0.45; }
         .flag-btn.on { opacity: 1; border-color: var(--accent); }
