@@ -1,4 +1,4 @@
-const CACHE = 'archer-scoring-v11';
+const CACHE = 'archer-scoring-v12';
 const ASSETS = [
   './scoring.html',
   './manifest.json',

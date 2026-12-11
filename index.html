@@ -23,10 +23,8 @@
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
         body { background: var(--bg); color: var(--text); font-family: -apple-system, sans-serif; height: 100vh; overflow: hidden; padding-top: env(safe-area-inset-top); }
         .app-container { width: 100%; max-width: 500px; height: 100%; margin: 0 auto; position: relative; direction: ltr; }
-        body.zoomed .home-footer { position: static; margin: 24px 0 30px; flex-wrap: wrap; }
-        body.zoomed .gear-link, body.zoomed .gear-link.gear-main { padding: 12px 12px; gap: 6px; }
-        body.zoomed .gear-text { letter-spacing: 0.3px; }
-        body.zoomed .home-footer { gap: 8px !important; }
+        body.zoomed .home-footer { flex-wrap: nowrap; }
+        body.zoomed .home-footer .gear-link { justify-content: center; padding-top: 0; padding-bottom: 0; padding-left: 6px; padding-right: 6px; }
         body.zoomed .gear-text { white-space: nowrap; }
         body.zoomed #home { overflow-y: auto; }
         body.zoomed #scoring header > div:first-child { gap: 6px !important; }
@@ -169,17 +167,17 @@
         <div id="participant-names-container" style="width:100%; display:flex; flex-direction:column; gap:10px;"></div>
         <button class="next-btn" onclick="confirmParticipants()">START SESSION</button>
     </div>
-    <div id="home" class="screen active-screen">
-        <div class="home-top keep-size"><button class="flag-btn" id="flag-en" onclick="toggleLang('en')" aria-label="English">🇬🇧</button><button class="flag-btn" id="flag-he" onclick="toggleLang('he')" aria-label="עברית">🇮🇱</button><select id="text-size" class="size-select" onchange="setTextSize(this.value)"><option value="1" id="ts-1"></option><option value="1.15" id="ts-2"></option><option value="1.3" id="ts-3"></option></select></div>
+    <div id="home" class="screen active-screen keep-size">
+        <div class="home-top"><button class="flag-btn" id="flag-en" onclick="toggleLang('en')" aria-label="English">🇬🇧</button><button class="flag-btn" id="flag-he" onclick="toggleLang('he')" aria-label="עברית">🇮🇱</button><select id="text-size" class="size-select" onchange="setTextSize(this.value)"><option value="1" id="ts-1"></option><option value="1.15" id="ts-2"></option><option value="1.3" id="ts-3"></option></select></div>
         <div style="text-align:center; margin-top:14px;">
-            <div class="logo-badge keep-size">
+            <div class="logo-badge">
                 <img src="logo.png" style="width: 75%; height: 75%; object-fit: contain;">
             </div>
-            <div class="keep-size" style="font-size:32px; font-weight:900; letter-spacing:6px;">ALL IN</div>
-            <p id="l-tagline" style="color:var(--gray); font-size:12px;"></p>
+            <div style="font-size:32px; font-weight:900; letter-spacing:6px;">ALL IN</div>
+            <p id="l-tagline" style="color:var(--gray); font-size:calc(12px * var(--hz, 1)); height:18px; line-height:18px; white-space:nowrap;"></p>
         </div>
-        <div class="menu-list keep-size" id="main-menu"></div>
-        <div class="home-footer keep-size" style="gap:10px;"><div class="gear-link gear-main" onclick="showGearScreen()"><span>🏹</span><span id="l-gear-link" class="gear-text"></span></div><div class="gear-link" onclick="importSession()"><span>📥</span><span id="l-import" class="gear-text"></span></div></div>
+        <div class="menu-list" id="main-menu"></div>
+        <div class="home-footer" style="gap:10px;"><div class="gear-link gear-main" onclick="showGearScreen()"><span>🏹</span><span id="l-gear-link" class="gear-text"></span></div><div class="gear-link" onclick="importSession()"><span>📥</span><span id="l-import" class="gear-text"></span></div></div>
     </div>
     <div id="scoring" class="screen">
         <header>
@@ -373,7 +371,7 @@
         ids.forEach((id, i) => { if(document.getElementById(id)) document.getElementById(id).innerText = t[keys[i]]; });
         ['en','he'].forEach(l => { const f = document.getElementById('flag-' + l); if (f) f.classList.toggle('on', l === lang); });
         [['ts-1','tsNormal'],['ts-2','tsLarge'],['ts-3','tsXL'],['l-gear-link','gearBowTune'],['l-back-gear','back'],['l-back-bow','back'],['l-back-tune','back'],['l-hand','hand'],['l-hand-r','handR'],['l-hand-l','handL'],['l-drawlen','drawLen'],['l-bows-title','myBows'],['l-add-bow','addBow']].forEach(([id,k]) => { const el = document.getElementById(id); if (el) el.innerText = tt(k); });
-        renderMainMenu(); localStorage.setItem('archer_lang', lang);
+        renderMainMenu(); lockHomePills(); localStorage.setItem('archer_lang', lang);
         if (document.getElementById('gear-screen').classList.contains('active-screen')) renderBowCards();
         if (document.getElementById('bow-screen').classList.contains('active-screen')) renderBowForm();
     }
@@ -991,7 +989,16 @@
     };
     function fitZoomHeight() { const z = window.__z || 1; document.body.style.height = z === 1 ? '' : (window.innerHeight / z) + 'px'; }
     window.addEventListener('resize', fitZoomHeight);
-    function setTextSize(v) { const z = [1, 1.15, 1.3].includes(+v) ? +v : 1; document.documentElement.style.zoom = z === 1 ? '' : String(z); document.documentElement.classList.toggle('zoomed', z > 1); document.body.classList.toggle('zoomed', z > 1); window.__z = z; document.documentElement.style.setProperty('--hz', String(z)); document.querySelectorAll('#score-pad, .keep-size').forEach(el => { el.style.zoom = z === 1 ? '' : String(1 / z); }); fitZoomHeight(); try { localStorage.setItem('archer_textsize', z); } catch (e) {} const sel = document.getElementById('text-size'); if (sel) sel.value = String(z); }
+    function lockHomePills() {
+        const f = document.querySelector('#home .home-footer'); if (!f) return; const pills = [...f.querySelectorAll('.gear-link')];
+        pills.forEach(p => { p.style.width = ''; p.style.height = ''; });
+        if ((window.__z || 1) === 1) return;
+        const zoomed = document.body.classList.contains('zoomed'); document.body.classList.remove('zoomed'); f.style.setProperty('--hz', '1');
+        const sz = pills.map(p => [p.offsetWidth, p.offsetHeight]);
+        f.style.removeProperty('--hz'); if (zoomed) document.body.classList.add('zoomed');
+        pills.forEach((p, i) => { p.style.width = sz[i][0] + 'px'; p.style.height = sz[i][1] + 'px'; });
+    }
+    function setTextSize(v) { const z = [1, 1.15, 1.3].includes(+v) ? +v : 1; document.documentElement.style.zoom = z === 1 ? '' : String(z); document.documentElement.classList.toggle('zoomed', z > 1); document.body.classList.toggle('zoomed', z > 1); window.__z = z; document.documentElement.style.setProperty('--hz', String(z)); document.querySelectorAll('#score-pad, .keep-size').forEach(el => { el.style.zoom = z === 1 ? '' : String(1 / z); }); fitZoomHeight(); lockHomePills(); try { localStorage.setItem('archer_textsize', z); } catch (e) {} const sel = document.getElementById('text-size'); if (sel) sel.value = String(z); }
     function tt(k, vars) { let s = (TT[state.lang] || TT.en)[k]; if (s === undefined) s = TT.en[k]; if (typeof s === 'string' && vars) Object.keys(vars).forEach(v => { s = s.split('{' + v + '}').join(vars[v]); }); return s; }
     function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
     function num(v) { const n = parseFloat(String(v == null ? '' : v).replace(',', '.')); return isNaN(n) ? null : n; }
