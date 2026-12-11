@@ -195,7 +195,7 @@
         <div id="archer-tabs" class="archer-tabs"></div>
         <div class="timer-container" id="t-cont"><div class="timer-bar" id="t-bar"></div></div>
         <div id="score-list"></div>
-        <div style="padding-bottom:30px; border-top: 1px solid #222; background: var(--bg);">
+        <div id="score-pad" style="padding-bottom:30px; border-top: 1px solid #222; background: var(--bg);">
             <div class="control-row">
                 <button id="back-btn" class="back-btn" onclick="undoLastMarker()">⌫</button>
                 <button id="next-btn" class="next-btn" style="margin-top:0;" onclick="handleMainAction()"></button>
@@ -984,7 +984,7 @@
     };
     function fitZoomHeight() { const z = window.__z || 1; document.body.style.height = z === 1 ? '' : (window.innerHeight / z) + 'px'; }
     window.addEventListener('resize', fitZoomHeight);
-    function setTextSize(v) { const z = [1, 1.15, 1.3].includes(+v) ? +v : 1; document.documentElement.style.zoom = z === 1 ? '' : String(z); document.documentElement.classList.toggle('zoomed', z > 1); document.body.classList.toggle('zoomed', z > 1); window.__z = z; fitZoomHeight(); try { localStorage.setItem('archer_textsize', z); } catch (e) {} const sel = document.getElementById('text-size'); if (sel) sel.value = String(z); }
+    function setTextSize(v) { const z = [1, 1.15, 1.3].includes(+v) ? +v : 1; document.documentElement.style.zoom = z === 1 ? '' : String(z); document.documentElement.classList.toggle('zoomed', z > 1); document.body.classList.toggle('zoomed', z > 1); window.__z = z; const pad = document.getElementById('score-pad'); if (pad) pad.style.zoom = z === 1 ? '' : String(1 / z); fitZoomHeight(); try { localStorage.setItem('archer_textsize', z); } catch (e) {} const sel = document.getElementById('text-size'); if (sel) sel.value = String(z); }
     function tt(k, vars) { let s = (TT[state.lang] || TT.en)[k]; if (s === undefined) s = TT.en[k]; if (typeof s === 'string' && vars) Object.keys(vars).forEach(v => { s = s.split('{' + v + '}').join(vars[v]); }); return s; }
     function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
     function num(v) { const n = parseFloat(String(v == null ? '' : v).replace(',', '.')); return isNaN(n) ? null : n; }
