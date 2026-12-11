@@ -1489,6 +1489,7 @@
         }
         const ok = tuneCtx.result && tuneCtx.result.ok;
         f.innerHTML = `<div class="tune-btn-row"><button class="sec-btn" onclick="tuneCheck()">${tt('check')}</button><button class="next-btn" onclick="tuneNext()"${ok ? '' : ' disabled'}>${tt('nextStep')}</button></div>`;
+        if (st === 'gaps' && b.gapShooter === 'no') f.innerHTML = `<button class="next-btn" onclick="tuneNext()">${tt('nextStep')}</button>`;
         if (st === 'braceFine' && !ok && !tuneCtx.bfTouched) f.innerHTML = `<div class="tune-btn-row"><button class="sec-btn" onclick="tuneCheck()">${tt('check')}</button><button class="next-btn" onclick="tuneSkip()">${tt('skipStep')}</button></div>`;
     }
     function tuneSkip() { const st = tuneSteps(tuneBow())[tuneCtx.idx]; logTune(st, 'skipped', true, {}); tuneCtx.result = { ok: true }; tuneNext(); }
@@ -1560,7 +1561,7 @@
         });
         if (ctx === 'tune') { bsReset(); renderTune(); } else renderBowForm();
     }
-    function gapSetShooter(v) { updateBow(tuneCtx.bowId, b => { b.gapShooter = v; }); bsReset(); renderTune(); }
+    function gapSetShooter(v) { updateBow(tuneCtx.bowId, b => { b.gapShooter = v; }); bsReset(); if (v === 'no') { tuneCtx.result = { ok: true, msg: tt('gapNone') }; logTune('gaps', '', true, {}); } renderTune(); }
     function crSetUnit(v) { updateBow(tuneCtx.bowId, b => { b.crawlUnit = v; }); bsReset(); renderTune(); }
     function crSetFrom(v) { updateBow(tuneCtx.bowId, b => { b.crawlFrom = v; }); bsReset(); renderTune(); }
     function crSetVal(d, v) { updateBow(tuneCtx.bowId, b => { b.crawls = Object.assign({}, b.crawls || {}, { [d]: v }); }); bsReset(); }
