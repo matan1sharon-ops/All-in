@@ -1,4 +1,4 @@
-const CACHE = 'archer-scoring-v12';
+const CACHE = 'archer-scoring-v13';
 const ASSETS = [
   './scoring.html',
   './manifest.json',
@@ -16,15 +16,27 @@ self.addEventListener('activate', e => {
   ).then(() => self.clients.claim()));
 });
 
+function saveCopy(req, res) {
+  if (res && res.status === 200 && res.type !== 'opaque') {
+    const copy = res.clone();
+    caches.open(CACHE).then(c => c.put(req, copy));
+  }
+  return res;
+}
+
 self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const isPage = req.mode === 'navigate' || /\.html?$/.test(new URL(req.url).pathname) || new URL(req.url).pathname.endsWith('/');
+  if (isPage) {
+    // Pages: get the newest version when online, use the saved copy when offline.
+    e.respondWith(
+      fetch(req, { cache: 'no-store' }).then(res => saveCopy(req, res))
+        .catch(() => caches.match(req).then(c => c || caches.match('./scoring.html')))
+    );
+    return;
+  }
   e.respondWith(
-    caches.match(e.request).then(cached => {
-      if (cached) return cached;
-      return fetch(e.request).then(res => {
-        if (!res || res.status !== 200 || res.type === 'opaque') return res;
-        caches.open(CACHE).then(c => c.put(e.request, res.clone()));
-        return res;
-      }).catch(() => caches.match('./scoring.html'));
-    })
+    caches.match(req).then(cached => cached || fetch(req).then(res => saveCopy(req, res)))
   );
 });
