@@ -1070,13 +1070,13 @@
         let h = `<div class="gear-grid" style="grid-template-columns:1fr;">${fieldHtml(tt('bowName'), 'name', b.name)}</div>`;
         h += `<div class="gear-section-title">${tt('style')}</div>${segHtml([['barebow', tt('barebow')], ['trad', tt('trad')]], b.style, 'setBowStyle')}`;
         if (b.style === 'trad') {
+            h += `<div class="gear-section-title">${tt('limbType')}</div>${segHtml([['ilf', tt('ilfW')], ['fixed', tt('fixedW')]], b.limbType, 'setLimbType')}`;
             h += `<div class="gear-section-title">${tt('bowDetails')}</div><div class="gear-grid">`;
             h += selectHtml(tt('tradType'), 'tradType', b.tradType, [['longbow', tt('longbow')], ['flatbow', tt('flatbow')], ['recurve', tt('tradRecurve')]]);
             h += fieldHtml(tt('bowMake'), 'bowMake', b.bowMake);
             h += fieldHtml(tt('bowLen'), 'bowLen', b.bowLen, 'number');
             h += fieldHtml(tt('bowWeight'), 'l_weight', b.l_weight, 'number');
             h += fieldHtml(tt('measuredW'), 'w_measured', b.w_measured, 'number');
-            h += selectHtml(tt('limbType'), 'limbType', b.limbType, [['ilf', tt('ilfW')], ['fixed', tt('fixedW')]]);
             h += `</div>`;
         } else {
             h += `<div class="gear-section-title">${tt('riser')}</div><div class="gear-grid">${fieldHtml(tt('riserMake'), 'r_make', b.r_make)}${fieldHtml(tt('riserLen'), 'r_len', b.r_len, 'number')}</div>`;
@@ -1195,6 +1195,7 @@
     function spineUseAnyway() { tuneCtx.spineOverride = true; const st = spineStatus(tuneBow()); logTune('spine', `${st.s} (${spineRangeTxt(st.c)})`, false, {}); renderTune(); }
     function startOverTuning(id) { uiDialog(tt('startOverQ'), () => { updateBow(id, b => { b.setup = Object.assign(b.setup || {}, { passed: {} }); }); startTuning(id); }, () => {}); }
     function setBowStyle(v) { setBowField('style', v, true); }
+    function setLimbType(v) { setBowField('limbType', v, true); }
     function myTuningHtml(b, editable) {
         const su = b.setup || {}, inp = (val, on, w) => `<input ${isIn() ? 'type="text" autocomplete="off"' : 'type="text" inputmode="decimal"'} class="gear-input" style="width:${w || 90}px; padding:8px; text-align:center;" value="${esc(val)}" onchange="${on}">`;
         const lenVal = (v, kind) => v == null || v === '' ? '' : (isIn() ? frac(kind === 'cm' ? v / 2.54 : v / 25.4).replace('"', '') : Math.round(v * 10) / 10);
