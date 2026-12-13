@@ -227,10 +227,6 @@
                     <input type="text" id="g-owner-name" class="gear-input" placeholder="Your Name">
                 </div>
             </div>   
-            <div class="gear-grid">
-                <div class="gear-input-group"><label class="gear-label" id="l-hand"></label><select id="g-hand" class="gear-input"><option value=""></option><option value="R" id="l-hand-r"></option><option value="L" id="l-hand-l"></option></select></div>
-                <div class="gear-input-group"><label class="gear-label" id="l-drawlen"></label><input type="number" inputmode="decimal" id="g-drawlen" class="gear-input"></div>
-            </div>
             <div class="gear-section-title" id="l-bows-title"></div>
             <div id="bow-cards" style="display:flex; flex-direction:column; gap:8px;"></div>
             <button class="next-btn" style="font-size:15px; padding:14px;" onclick="addBow()" id="l-add-bow"></button>
@@ -876,15 +872,12 @@
     function showGearScreen() {
         const g = JSON.parse(localStorage.getItem('archer_gear') || "{}");
         document.getElementById('g-owner-name').value = g.ownerName || "";
-        document.getElementById('g-hand').value = g.hand || ""; document.getElementById('g-drawlen').value = g.drawLen || "";
         renderBowCards();
         showScreen('gear-screen');
     }
     function saveGear() {
         const g = getProfile();
         g.ownerName = document.getElementById('g-owner-name')?.value || "";
-        g.hand = document.getElementById('g-hand')?.value || "";
-        g.drawLen = document.getElementById('g-drawlen')?.value || "";
         localStorage.setItem('archer_gear', JSON.stringify(g)); state.gear = g; showScreen('home');
     }
     // ===== Bows + tuning =====
@@ -1006,6 +999,12 @@
     function getProfile() { try { return JSON.parse(localStorage.getItem('archer_gear') || '{}'); } catch (e) { return {}; } }
     function setProfile(k, v) { const g = getProfile(); g[k] = v; localStorage.setItem('archer_gear', JSON.stringify(g)); state.gear = g; }
     function loadBows() { try { return JSON.parse(localStorage.getItem('archer_bows') || '[]'); } catch (e) { return []; } }
+    (function moveHandDrawToBows() {
+        const g = getProfile(); if (!g.hand && !g.drawLen) return;
+        const bows = loadBows(); bows.forEach(b => { if (!b.hand && g.hand) b.hand = g.hand; if (!b.drawLen && g.drawLen) b.drawLen = g.drawLen; });
+        if (bows.length) localStorage.setItem('archer_bows', JSON.stringify(bows));
+        delete g.hand; delete g.drawLen; localStorage.setItem('archer_gear', JSON.stringify(g));
+    })();
     function saveBows(b) { localStorage.setItem('archer_bows', JSON.stringify(b)); }
     function getBow(id) { return loadBows().find(b => b.id === id); }
     function updateBow(id, fn) { const bows = loadBows(), b = bows.find(x => x.id === id); if (!b) return null; fn(b); saveBows(bows); return b; }
@@ -1048,7 +1047,7 @@
     function setBowField(k, v, rerender) {
         if (bowEdit.id) updateBow(bowEdit.id, b => { b[k] = v; }); else bowEdit.draft[k] = v;
         if (rerender) renderBowForm();
-        else if (['l_weight', 'w_measured', 'r_len'].includes(k) && document.getElementById('sp-out')) renderSpineTool();
+        else if (['l_weight', 'w_measured', 'r_len', 'drawLen'].includes(k) && document.getElementById('sp-out')) renderSpineTool();
         else if (k === 'r_len' || k === 'l_size' || k === 'name') { const el = document.getElementById('bow-len-readout'); if (el) el.innerText = bowLength(curBow()) ? bowLength(curBow()) + '"' : '–'; }
     }
     function setCrawl(d, v) { const b = curBow(); const c = Object.assign({}, b.crawls || {}); c[d] = v; setBowField('crawls', c); }
@@ -1068,6 +1067,7 @@
         document.getElementById('bow-save-btn').innerText = tt('save');
         const yn = [['yes', tt('yes')], ['no', tt('no')]];
         let h = `<div class="gear-grid" style="grid-template-columns:1fr;">${fieldHtml(tt('bowName'), 'name', b.name)}</div>`;
+        h += `<div class="gear-grid">${selectHtml(tt('hand'), 'hand', b.hand, [['R', tt('handR')], ['L', tt('handL')]])}${fieldHtml(tt('drawLen'), 'drawLen', b.drawLen, 'number')}</div>`;
         h += `<div class="gear-section-title">${tt('style')}</div>${segHtml([['barebow', tt('barebow')], ['trad', tt('trad')]], b.style, 'setBowStyle')}`;
         if (b.style === 'trad') h += `<div class="gear-section-title">${tt('limbType')}</div>${segHtml([['ilf', tt('ilfW')], ['fixed', tt('fixedW')]], b.limbType, 'setLimbType')}`;
         if (b.style === 'trad' && b.limbType === 'fixed') {
@@ -1139,7 +1139,7 @@
         ['T7', 'T8', 'T9', 'T10', 'T11', 'T12', 'T13', 'T13', 'T14', null]];
     const SP_GROUPS = { '00': [1800, 1800], '01': [1500, 1600], '02': [1250, 1400], '03': [1100, 1200], T1: [920, 1000], T2: [780, 850], T3: [720, 780], T4: [670, 720], T5: [620, 670], T6: [570, 620], T7: [520, 570], T8: [470, 520], T9: [430, 470], T10: [400, 430], T11: [370, 400], T12: [340, 370], T13: [300, 325], T14: [260, 270] };
     function spineCalc(b, o) {
-        const p = getProfile(), draw = num(p.drawLen), label = num(b.l_weight), meas = num(b.w_measured), len = num(o.len), pt = num(o.point), mat = o.material || 'carbon';
+        const draw = num(b.drawLen), label = num(b.l_weight), meas = num(b.w_measured), len = num(o.len), pt = num(o.point), mat = o.material || 'carbon';
         const lines = [];
         if (!len || pt == null || ((label == null || !draw) && !(meas && mat !== 'wood'))) return { need: true };
         if (mat === 'wood') {
@@ -1296,7 +1296,7 @@
     }
     function missingFields(b) {
         const p = getProfile(), m = [];
-        if (!p.hand) m.push(['p', 'hand']); if (!num(p.drawLen)) m.push(['p', 'drawLen']);
+        if (!b.hand) m.push(['b', 'hand']); if (!num(b.drawLen)) m.push(['b', 'drawLen']);
         const need = b.style !== 'trad' || b.limbType === 'ilf' ? ['r_len', 'l_size', 'l_weight'] : b.limbType === 'fixed' ? ['tradType', 'bowLen', 'l_weight'] : ['limbType'];
         need.push('a_material', 'a_spine', 'a_len', 'a_point');
         need.forEach(k => { if (!String(b[k] || '').trim()) m.push(['b', k]); });
@@ -1399,7 +1399,7 @@
             h += chRow('rh', tt('restQ1'), [['H', tt('high')], ['C', tt('centered2')], ['L', tt('low')]]);
             h += chRow('ra', tt('restQ2'), [['O', tt('sticksOut')], ['J', tt('justShort')], ['S', tt('tooShort')]]);
         } else if (st === 'center') {
-            const lh = getProfile().hand === 'L';
+            const lh = tuneBow().hand === 'L';
             h += `<div class="tune-card"><div class="tune-instr">${tt('centerInstr')}</div>${picCenter(lh, tuneCtx.ch.cp)}<div class="tune-range">${tt(lh ? 'centerTargetL' : 'centerTargetR')}</div></div>`;
             h += chRow('cp', tt('center'), [['I', tt('inside')], ['C', tt('centered2')], ['S', tt('slightOut')], ['F', tt('farOut')]], true);
         } else if (st === 'plunger') {
@@ -1670,7 +1670,7 @@
                 off[d] = r.d === 'R' ? v : -v;
             }
             const outs = WB_D.filter(d => Math.abs(off[d]) > WB_TOL[d]), ok = !outs.length;
-            const lh = getProfile().hand === 'L', trad = b.style === 'trad';
+            const lh = tuneBow().hand === 'L', trad = b.style === 'trad';
             let msg = tt('wbOk');
             if (!ok) {
                 const hasL = outs.some(d => off[d] < 0), hasR = outs.some(d => off[d] > 0);
@@ -1695,7 +1695,7 @@
                 dx = bs.lr === 'R' ? xv : bs.lr === 'L' ? -xv : 0; dy = bs.hl === 'H' ? yv : bs.hl === 'D' ? -yv : 0;
             }
             bs.together = false;
-            const tol = bsTolCm(st), lh = getProfile().hand === 'L', offX = Math.abs(dx) > tol, offY = Math.abs(dy) > tol, ok = !offX && !offY;
+            const tol = bsTolCm(st), lh = tuneBow().hand === 'L', offX = Math.abs(dx) > tol, offY = Math.abs(dy) > tol, ok = !offX && !offY;
             const lrTxt = dx > 0 ? tt('rightW') : tt('leftW'), hlTxt = dy > 0 ? tt('highW').toLowerCase() : tt('lowW').toLowerCase();
             const x = fmtLen(Math.abs(dx), 'cm'), y = fmtLen(Math.abs(dy), 'cm');
             const parts = [], prev = bs.stage || 'ud';
