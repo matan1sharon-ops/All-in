@@ -1094,7 +1094,7 @@
           + `<div class="gear-input-group"><label class="gear-label">${tt('spineWant')}</label><input type="number" inputmode="decimal" id="sp-len" class="gear-input" value="${esc(b.a_len)}" oninput="renderSpineTool()"></div>`
           + `<div class="gear-input-group"><label class="gear-label">${tt('point')}</label><input type="number" inputmode="decimal" id="sp-pt" class="gear-input" value="${esc(b.a_point)}" oninput="renderSpineTool()"></div>`
           + `<div class="gear-input-group" style="grid-column:1 / -1;"><label class="gear-label">${tt('material')}</label><select id="sp-mat" class="gear-input" onchange="renderSpineTool()">${[['carbon', tt('carbon')], ['aluminum', tt('aluminum')], ['wood', tt('wood')]].map(([v, l]) => `<option value="${v}"${(b.a_material || 'carbon') === v ? ' selected' : ''}>${l}</option>`).join('')}</select></div></div><div id="sp-out" style="margin-top:10px;"></div></div>`;
-        if (b.style === 'trad' && b.gapShooter === 'yes') h += `<div class="gear-section-title">${tt('gapsTitle')}</div>` + gapRowsHtml(b, 'bow');
+        if (b.style === 'trad') h += `<div class="gear-section-title">${tt('gapsTitle')}</div>` + gapRowsHtml(b, 'bow');
         if (b.style !== 'trad') {
             h += `<div class="gear-section-title">${tt('crawls')}${b.crawlUnit ? ' · ' + tt('crInfo', { u: tt(b.crawlUnit === 'mm' ? 'crMm' : 'crMarks'), f: tt(b.crawlFrom === 'bottom' ? 'crBottom' : 'crTop').toLowerCase() }) : ''}</div><div class="crawl-grid">`;
             for (let d = 5; d <= 50; d += 5) h += `<div class="crawl-item"><div class="crawl-dist">${d}m</div><input type="text" class="crawl-val" value="${esc((b.crawls || {})[d] || '')}" oninput="setCrawl(${d}, this.value)"></div>`;
@@ -1569,11 +1569,12 @@
         return h;
     }
     function gapSet(id, d, k, v, ctx) {
-        updateBow(id, b => {
+        const edit = b => {
             const g = b.gaps = Object.assign({}, b.gaps || {}), r = g[d] = Object.assign({}, g[d] || {});
             if (k === 'd') { r.d = r.d === v ? '' : v; if (r.d !== 'B' && r.d !== 'A') r.v = ''; }
             else { const x = parseGapCm(v); r.v = String(v).trim() === '' ? '' : x == null ? r.v : Math.round(x * 100) / 100; }
-        });
+        };
+        if (ctx === 'bow' && !bowEdit.id && bowEdit.draft) edit(bowEdit.draft); else updateBow(id, edit);
         if (ctx === 'tune') { bsReset(); renderTune(); } else renderBowForm();
     }
     function gapSetShooter(v) { updateBow(tuneCtx.bowId, b => { b.gapShooter = v; }); bsReset(); if (v === 'no') { tuneCtx.result = { ok: true, msg: tt('gapNone') }; logTune('gaps', '', true, {}); } renderTune(); }
