@@ -642,7 +642,7 @@
         const isTargetTable = (state.mode === 'TARGET OUTDOOR' || state.mode === 'TARGET INDOOR') && state.scoringType === 'pad';
 
         if (document.getElementById('x-stat-wrap')) {
-            const pair = isTargetTable ? ['X', 10] : state.mode === '3D PRACTICE' ? [11, 10] : state.mode === 'FIELD PRACTICE' ? [6, 5] : null;
+            const pair = isTargetTable ? (state.mode === 'TARGET INDOOR' ? [10, 9] : ['X', 10]) : state.mode === '3D PRACTICE' ? [11, 10] : state.mode === 'FIELD PRACTICE' ? [6, 5] : null;
             if (pair) {
                 const allArrows = [...state.history.flatMap(e => e.rawScores), ...(state.editingIndex === -1 ? state.current : [])];
                 document.getElementById('x-stat-label').innerText = pair[0]; document.getElementById('ten-stat-label').innerText = pair[1];
