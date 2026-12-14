@@ -1,9 +1,12 @@
-const CACHE = 'archer-scoring-v18';
+const CACHE = 'allin-v19';
 const ASSETS = [
-  './scoring.html',
-  './manifest.json',
-  './scoring-icon-192.png',
-  './scoring-icon-512.png'
+  './',
+  './index.html',
+  './manifest-allin.json',
+  './icon-180.png',
+  './icon-192.png',
+  './icon-512.png',
+  './logo.png'
 ];
 
 self.addEventListener('install', e => {
@@ -32,7 +35,7 @@ self.addEventListener('fetch', e => {
     // Pages: get the newest version when online, use the saved copy when offline.
     e.respondWith(
       fetch(req, { cache: 'no-store' }).then(res => saveCopy(req, res))
-        .catch(() => caches.match(req).then(c => c || caches.match('./scoring.html')))
+        .catch(() => caches.match(req, { ignoreSearch: true }).then(c => c || caches.match('./index.html')))
     );
     return;
   }
