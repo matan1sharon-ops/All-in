@@ -158,7 +158,7 @@
          <div style="width:100%; display:flex; align-items:center; margin-bottom:4px;">
         <button onclick="document.getElementById('participant-modal').style.display='none'" style="background:none; border:none; color:var(--gray); font-size:22px; cursor:pointer;">←</button>
     </div>
-        <h2 style="font-weight: 900; letter-spacing: 1px;">ARCHERS</h2>
+        <h2 style="font-weight: 900; letter-spacing: 1px;" id="l-archers"></h2>
         <div class="p-count-row">
             <button class="p-count-btn active" onclick="setParticipantCount(1, this)">1</button>
             <button class="p-count-btn" onclick="setParticipantCount(2, this)">2</button>
@@ -166,7 +166,7 @@
             <button class="p-count-btn" onclick="setParticipantCount(4, this)">4</button>
         </div>
         <div id="participant-names-container" style="width:100%; display:flex; flex-direction:column; gap:10px;"></div>
-        <button class="next-btn" onclick="confirmParticipants()">START SESSION</button>
+        <button class="next-btn" onclick="confirmParticipants()" id="l-start-sess"></button>
     </div>
     <div id="home" class="screen active-screen keep-size">
         <div class="home-top"><button class="flag-btn" id="flag-en" onclick="toggleLang('en')" aria-label="English">🇬🇧</button><button class="flag-btn" id="flag-he" onclick="toggleLang('he')" aria-label="עברית">🇮🇱</button><select id="text-size" class="size-select" onchange="setTextSize(this.value)"><option value="1" id="ts-1"></option><option value="1.15" id="ts-2"></option><option value="1.3" id="ts-3"></option></select></div>
@@ -220,10 +220,10 @@
     <div id="gear-screen" class="screen">
         <header><button onclick="showScreen('home')" id="l-back-gear" style="background:none; border:none; color:#fff; font-weight:bold;">BACK</button><div class="header-center"><div id="l-setup-title" class="stat-label" style="color:#fff;"></div></div><button id="l-save" onclick="saveGear()" style="background:none; border:none; color:var(--accent); font-weight:bold;"></button></header>
         <div id="gear-list" style="padding-bottom: 40px;">
-            <div class="gear-section-title">Profile / פרופיל</div>
+            <div class="gear-section-title" id="l-profile"></div>
             <div class="gear-grid" style="grid-template-columns: 1fr;">
                 <div class="gear-input-group">
-                    <label class="gear-label">Owner Name / שם בעל המכשיר</label>
+                    <label class="gear-label" id="l-owner"></label>
                     <input type="text" id="g-owner-name" class="gear-input" placeholder="Your Name">
                 </div>
             </div>   
@@ -252,7 +252,7 @@
 <script>
     const i18n = {
         en: { tagline: "ARCHERY TRACKER", gear: "Gear / Setup", avg: "AVG", total: "TOTAL", clear: "CLEAR", setup: "MY SETUP", save: "SAVE", next: "NEXT END", update: "UPDATE END", finish: "FINISH SESSION", close: "CLOSE SCORING", exit: "Exit?", delSess: "Delete this session?", wipe: "Wipe all history?", riser: "Riser Details", riserMake: "Riser Make", riserLen: "Riser Length", limbs: "Limb Details", limbMake: "Limb Make", limbLen: "Limb Length", limbWeight: "Limb Weight", arrows: "Arrow Details", arrMake: "Arrow Make", arrSpine: "Arrow Spine", arrLen: "Arrow Length", point: "Point Weight", nock: "Nock Details", vanes: "Vanes Details", crawls: "Barebow Crawls", history: "HISTORY", detail: "SESSION DETAIL", arrowsS: "ARROWS", prep: "PREP", stamina: "Stamina Trend", hits: "Hits Breakdown", pie: "Score Distribution", importBtn: "Import", linkCopied: "Link copied ✓", savedMsg: "Saved ✓\n\niPhone with the ALL IN app installed? Open the app and tap IMPORT on the home screen.", importPrompt: "Paste the session link:", imported: "Session imported ✓", alreadySaved: "This session is already saved", badLink: "This link is not a valid session", heatmap: "SESSION HEAT MAP", compare: "Vs Previous Sessions (avg per arrow)", vsLast: "VS LAST", pb: "BEST", newPb: "NEW BEST!", last5: "LAST 5 AVG", noPrev: "No previous sessions yet", insights: "Session Insights", best: "BEST END", worst: "WORST END", consistency: "CONSISTENCY", halves: "1st Half vs 2nd Half (avg per arrow)", half1: "1ST HALF", half2: "2ND HALF", diff: "CHANGE", pct: "Hit Percentages", gold: "GOLD 9+", redUp: "RED+ 7+", misses: "MISSES", group: "GROUP CENTER", groupSize: "GROUP SIZE", rings: "rings", centered: "Centered", high: "high", low: "low", left: "left", right: "right", endW: "End", showCard: "SHOW SCORECARD", hideCard: "HIDE SCORECARD", modes: ["3D PRACTICE", "FIELD PRACTICE", "TARGET INDOOR", "TARGET OUTDOOR"], nextArcher: "Next Archer", nextEnd: "Next End", },
-        he: { tagline: "מעקב קליעה בקשת", gear: "ציוד / הגדרות", avg: "ממוצע", total: "סה״כ", clear: "נקה", setup: "הציוד שלי", save: "שמור", next: "סבב הבא", update: "עדכן סבב", finish: "סיים אימון", close: "סגור ניקוד", exit: "לצאת מהאימון?", delSess: "למחוק אימון זה?", wipe: "למחוק את כל ההיסטוריה?", riser: "רייזר", riserMake: "יצרן רייזר", riserLen: "אורך רייזר", limbs: "כנפיים", limbMake: "יצרן כנפיים", limbLen: "אורך כנפיים", limbWeight: "כח כנפיים", arrows: "פרטי חצים", arrMake: "יצרן חץ", arrSpine: "ספיין חץ", arrLen: "אורך חץ", point: "משקל פוינט", nock: "פרטי נוק", vanes: "פרטי כנפונים", crawls: "Crawls", history: "היסטוריה", detail: "פירוט אימון", arrowsS: "חצים", prep: "הכנה", stamina: "מגמת עייפות", hits: "פירוט פגיעות", pie: "התפלגות ניקוד", importBtn: "ייבוא", linkCopied: "הקישור הועתק ✓", savedMsg: "נשמר ✓\n\nיש לך אייפון עם אפליקציית ALL IN? פתח את האפליקציה ולחץ על ייבוא במסך הבית.", importPrompt: "הדבק את קישור האימון:", imported: "האימון יובא ✓", alreadySaved: "האימון הזה כבר שמור", badLink: "הקישור אינו אימון תקין", heatmap: "מפת פגיעות", compare: "השוואה לאימונים קודמים (ממוצע לחץ)", vsLast: "מול הקודם", pb: "שיא", newPb: "שיא חדש!", last5: "ממוצע 5 אחרונים", noPrev: "אין עדיין אימונים קודמים", insights: "סיכום אימון", best: "סבב הכי טוב", worst: "סבב הכי חלש", consistency: "יציבות", halves: "חצי ראשון מול שני (ממוצע לחץ)", half1: "חצי 1", half2: "חצי 2", diff: "שינוי", pct: "אחוזי פגיעה", gold: "זהב 9+", redUp: "אדום+ 7+", misses: "החטאות", group: "מרכז קבוצה", groupSize: "גודל קבוצה", rings: "טבעות", centered: "ממורכז", high: "גבוה", low: "נמוך", left: "שמאל", right: "ימין", endW: "סבב", showCard: "הצג כרטיס ניקוד", hideCard: "הסתר כרטיס ניקוד", modes: ["3D", "פילד", "טארגט אולם", "טארגט חוץ"], nextArcher: "קשת הבא", nextEnd: "מקצה הבא", }
+        he: { tagline: "מעקב קליעה בקשת", gear: "ציוד / הגדרות", avg: "ממוצע", total: "סה״כ", clear: "נקה", setup: "הציוד שלי", save: "שמור", next: "סבב הבא", update: "עדכן סבב", finish: "סיים אימון", close: "סגור ניקוד", exit: "לצאת מהאימון?", delSess: "למחוק אימון זה?", wipe: "למחוק את כל ההיסטוריה?", riser: "רייזר", riserMake: "יצרן רייזר", riserLen: "אורך רייזר", limbs: "כנפיים", limbMake: "יצרן כנפיים", limbLen: "אורך כנפיים", limbWeight: "כח כנפיים", arrows: "פרטי חצים", arrMake: "יצרן חץ", arrSpine: "ספיין חץ", arrLen: "אורך חץ", point: "משקל פוינט", nock: "פרטי נוק", vanes: "פרטי כנפונים", crawls: "קרולים", history: "היסטוריה", detail: "פירוט אימון", arrowsS: "חצים", prep: "הכנה", stamina: "מגמת עייפות", hits: "פירוט פגיעות", pie: "התפלגות ניקוד", importBtn: "ייבוא", linkCopied: "הקישור הועתק ✓", savedMsg: "נשמר ✓\n\nיש לך אייפון עם אפליקציית ALL IN? פתח את האפליקציה ולחץ על ייבוא במסך הבית.", importPrompt: "הדבק את קישור האימון:", imported: "האימון יובא ✓", alreadySaved: "האימון הזה כבר שמור", badLink: "הקישור אינו אימון תקין", heatmap: "מפת פגיעות", compare: "השוואה לאימונים קודמים (ממוצע לחץ)", vsLast: "מול הקודם", pb: "שיא", newPb: "שיא חדש!", last5: "ממוצע 5 אחרונים", noPrev: "אין עדיין אימונים קודמים", insights: "סיכום אימון", best: "סבב הכי טוב", worst: "סבב הכי חלש", consistency: "יציבות", halves: "חצי ראשון מול שני (ממוצע לחץ)", half1: "חצי 1", half2: "חצי 2", diff: "שינוי", pct: "אחוזי פגיעה", gold: "זהב 9+", redUp: "אדום+ 7+", misses: "החטאות", group: "מרכז קבוצה", groupSize: "גודל קבוצה", rings: "טבעות", centered: "ממורכז", high: "גבוה", low: "נמוך", left: "שמאל", right: "ימין", endW: "סבב", showCard: "הצג כרטיס ניקוד", hideCard: "הסתר כרטיס ניקוד", modes: ["3D", "פילד", "טארגט אולם", "טארגט חוץ"], nextArcher: "קשת הבא", nextEnd: "מקצה הבא", }
     };
     let state = { current: [], history: [], arrows: 2, ends: 24, mode: '', editingIndex: -1, lang: 'en', scoringType: 'pad', markers: [], participants: [], activeArcherIdx: 0 };
     let timer = { interval: null, timeLeft: 0, totalTime: 0, active: false, phase: 'READY', startTime: null };
@@ -271,13 +271,13 @@
         container.innerHTML = '';
         for(let i=0; i<num; i++) {
             const nameToUse = (i === 0) ? owner : "";
-            container.innerHTML += `<input type="text" id="archer-name-${i}" class="gear-input participant-name-input" style="text-align:center" placeholder="Archer ${i+1}" value="${nameToUse}">`;
+            container.innerHTML += `<input type="text" id="archer-name-${i}" class="gear-input participant-name-input" style="text-align:center" placeholder="${tt('archerW')} ${i+1}" value="${nameToUse}">`;
         }
     }
     function confirmParticipants() {
         const inputs = document.querySelectorAll('.participant-name-input');
         state.participants = Array.from(inputs).map((input, idx) => ({
-            name: input.value || `Archer ${idx + 1}`,
+            name: input.value || `${tt('archerW')} ${idx + 1}`,
             history: [],
             current: [],
             markers: []
@@ -367,7 +367,7 @@
         const keys = ['tagline', 'gear', 'avg', 'total', 'clear', 'setup', 'save', 'riser', 'riserMake', 'riserLen', 'limbs', 'limbMake', 'limbLen', 'limbWeight', 'arrows', 'arrMake', 'arrSpine', 'arrLen', 'point', 'nock', 'vanes', 'crawls', 'importBtn'];
         ids.forEach((id, i) => { if(document.getElementById(id)) document.getElementById(id).innerText = t[keys[i]]; });
         ['en','he'].forEach(l => { const f = document.getElementById('flag-' + l); if (f) f.classList.toggle('on', l === lang); });
-        [['ts-1','tsNormal'],['ts-2','tsLarge'],['ts-3','tsXL'],['l-gear-link','gearBowTune'],['l-back-gear','back'],['l-back-bow','back'],['l-back-tune','back'],['l-hand','hand'],['l-hand-r','handR'],['l-hand-l','handL'],['l-drawlen','drawLen'],['l-bows-title','myBows'],['l-add-bow','addBow']].forEach(([id,k]) => { const el = document.getElementById(id); if (el) el.innerText = tt(k); });
+        [['l-archers','archersT'],['l-start-sess','startSess'],['l-profile','profileT'],['l-owner','ownerName'],['ts-1','tsNormal'],['ts-2','tsLarge'],['ts-3','tsXL'],['l-gear-link','gearBowTune'],['l-back-gear','back'],['l-back-bow','back'],['l-back-tune','back'],['l-hand','hand'],['l-hand-r','handR'],['l-hand-l','handL'],['l-drawlen','drawLen'],['l-bows-title','myBows'],['l-add-bow','addBow']].forEach(([id,k]) => { const el = document.getElementById(id); if (el) el.innerText = tt(k); }); { const on = document.getElementById('g-owner-name'); if (on) on.placeholder = tt('ownerPh'); }
         renderMainMenu(); lockHomePills(); localStorage.setItem('archer_lang', lang);
         if (document.getElementById('gear-screen').classList.contains('active-screen')) renderBowCards();
         if (document.getElementById('bow-screen').classList.contains('active-screen')) renderBowForm();
@@ -545,7 +545,7 @@
             const ra = (isActive || isEditing) && ea.length < 3;
             const r2 = (isActive || isEditing) && ea.length >= 3 && ea.length < 6;
             const labelOnclick = isCompleted ? ` onclick="editEnd(${e})"` : '';
-            html += `<tr><td rowspan="2" class="sc-end-label"${labelOnclick}>End ${e + 1}${isActive ? ' ▶' : isEditing ? ' ✏' : ''}</td>`
+            html += `<tr><td rowspan="2" class="sc-end-label"${labelOnclick}>${i18n[state.lang].endW} ${e + 1}${isActive ? ' ▶' : isEditing ? ' ✏' : ''}</td>`
                 + scCellHtml(ea[0], ra && ea.length === 0, isEditing && ea.length === 0, e, isCompleted)
                 + scCellHtml(ea[1], ra && ea.length === 1, isEditing && ea.length === 1, e, isCompleted)
                 + scCellHtml(ea[2], ra && ea.length === 2, isEditing && ea.length === 2, e, isCompleted)
@@ -558,7 +558,7 @@
                 + scCellHtml(ea[5], r2 && ea.length === 5, isEditing && ea.length === 5, e, isCompleted)
                 + `<td class="sc-sum-box">${s2}</td><td class="sc-end-total">${et}</td><td class="sc-stat"></td><td class="sc-stat"></td></tr>`;
         }
-        html += `<tr class="sc-half-total"><td colspan="5">HALF TOTAL</td><td>${running}</td><td></td><td>${tens}</td><td>${xs}</td></tr>`;
+        html += `<tr class="sc-half-total"><td colspan="5">${tt('halfTotal')}</td><td>${running}</td><td></td><td>${tens}</td><td>${xs}</td></tr>`;
         document.getElementById(bodyId).innerHTML = html;
     }
     function renderTrgIndoor(ends, startEnd, endEnd, bodyId, curEnd, readOnly) {
@@ -576,39 +576,39 @@
             const c10 = n3d ? ea.filter(x => x === 11).length : fld ? ea.filter(x => x === 6).length : ea.filter(x => x === 10 || x === 'X').length, c9 = ea.filter(x => x === (n3d ? 10 : fld ? 5 : 9)).length;
             if (ea.length > 0) { tens += c10; nines += c9; }
             const labelOnclick = isCompleted ? ` onclick="editEnd(${e})"` : '';
-            html += `<tr class="sc-end-sep"><td class="sc-end-label"${labelOnclick}>${fld || n3d ? 'T' : 'End '}${e + 1}${isActive ? ' ▶' : isEditing ? ' ✏' : ''}</td>`
+            html += `<tr class="sc-end-sep"><td class="sc-end-label"${labelOnclick}>${fld || n3d ? 'T' : i18n[state.lang].endW + ' '}${e + 1}${isActive ? ' ▶' : isEditing ? ' ✏' : ''}</td>`
                 + Array.from({ length: nA }, (_, k) => scCellHtml(ea[k], isActive && ea.length === k, isEditing && ea.length === k, e, isCompleted)).join('')
                 + `<td class="sc-end-total">${et}</td><td class="sc-running">${et !== '' ? running : ''}</td>`
                 + `<td class="sc-stat">${ea.length > 0 ? c10 : ''}</td><td class="sc-stat">${ea.length > 0 ? c9 : ''}</td></tr>`;
         }
-        html += `<tr class="sc-half-total"><td colspan="${state.mode === '3D PRACTICE' ? 3 : 4}">${state.mode === 'FIELD PRACTICE' || state.mode === '3D PRACTICE' ? 'UNIT TOTAL' : 'HALF TOTAL'}</td><td>${running}</td><td></td><td>${tens}</td><td>${nines}</td></tr>`;
+        html += `<tr class="sc-half-total"><td colspan="${state.mode === '3D PRACTICE' ? 3 : 4}">${tt(state.mode === 'FIELD PRACTICE' || state.mode === '3D PRACTICE' ? 'unitTotal' : 'halfTotal')}</td><td>${running}</td><td></td><td>${tens}</td><td>${nines}</td></tr>`;
         document.getElementById(bodyId).innerHTML = html;
     }
     function scTableShell(mode, prefix) {
         if (mode === 'TARGET OUTDOOR') {
-            return `<div class="sc-half-header"><div class="sc-half-title">1st HALF (Ends 1–6)</div><div>10+X</div><div>X</div></div>`
+            return `<div class="sc-half-header"><div class="sc-half-title">${tt('half1')} (${tt('endsW')} 1–6)</div><div>10+X</div><div>X</div></div>`
                 + `<table class="sc-table"><colgroup><col style="width:42px"><col><col><col><col style="width:32px"><col style="width:36px"><col style="width:42px"><col style="width:28px"><col style="width:28px"></colgroup><tbody id="${prefix}-1"></tbody></table>`
-                + `<div class="sc-half-header" style="margin-top:6px;"><div class="sc-half-title">2nd HALF (Ends 7–12)</div><div>10+X</div><div>X</div></div>`
+                + `<div class="sc-half-header" style="margin-top:6px;"><div class="sc-half-title">${tt('half2')} (${tt('endsW')} 7–12)</div><div>10+X</div><div>X</div></div>`
                 + `<table class="sc-table"><colgroup><col style="width:42px"><col><col><col><col style="width:32px"><col style="width:36px"><col style="width:42px"><col style="width:28px"><col style="width:28px"></colgroup><tbody id="${prefix}-2"></tbody></table>`
                 + `<div style="height:10px;"></div>`;
         }
         if (mode === '3D PRACTICE') {
-            return `<div class="sc-half-header"><div class="sc-half-title">UNIT 1 (Targets 1–12)</div><div>11s</div><div>10s</div></div>`
+            return `<div class="sc-half-header"><div class="sc-half-title">${tt('unitW')} 1 (${tt('targetsW')} 1–12)</div><div>11s</div><div>10s</div></div>`
                 + `<table class="sc-table"><colgroup><col style="width:42px"><col><col><col style="width:36px"><col style="width:42px"><col style="width:28px"><col style="width:28px"></colgroup><tbody id="${prefix}-1"></tbody></table>`
-                + `<div class="sc-half-header" style="margin-top:6px;"><div class="sc-half-title">UNIT 2 (Targets 13–24)</div><div>11s</div><div>10s</div></div>`
+                + `<div class="sc-half-header" style="margin-top:6px;"><div class="sc-half-title">${tt('unitW')} 2 (${tt('targetsW')} 13–24)</div><div>11s</div><div>10s</div></div>`
                 + `<table class="sc-table"><colgroup><col style="width:42px"><col><col><col style="width:36px"><col style="width:42px"><col style="width:28px"><col style="width:28px"></colgroup><tbody id="${prefix}-2"></tbody></table>`
                 + `<div style="height:10px;"></div>`;
         }
         if (mode === 'FIELD PRACTICE') {
-            return `<div class="sc-half-header"><div class="sc-half-title">UNIT 1 (Targets 1–12)</div><div>6s</div><div>5s</div></div>`
+            return `<div class="sc-half-header"><div class="sc-half-title">${tt('unitW')} 1 (${tt('targetsW')} 1–12)</div><div>6s</div><div>5s</div></div>`
                 + `<table class="sc-table"><colgroup><col style="width:42px"><col><col><col><col style="width:36px"><col style="width:42px"><col style="width:28px"><col style="width:28px"></colgroup><tbody id="${prefix}-1"></tbody></table>`
-                + `<div class="sc-half-header" style="margin-top:6px;"><div class="sc-half-title">UNIT 2 (Targets 13–24)</div><div>6s</div><div>5s</div></div>`
+                + `<div class="sc-half-header" style="margin-top:6px;"><div class="sc-half-title">${tt('unitW')} 2 (${tt('targetsW')} 13–24)</div><div>6s</div><div>5s</div></div>`
                 + `<table class="sc-table"><colgroup><col style="width:42px"><col><col><col><col style="width:36px"><col style="width:42px"><col style="width:28px"><col style="width:28px"></colgroup><tbody id="${prefix}-2"></tbody></table>`
                 + `<div style="height:10px;"></div>`;
         }
-        return `<div class="sc-half-header"><div class="sc-half-title">1st HALF (Ends 1–10)</div><div>10</div><div>9</div></div>`
+        return `<div class="sc-half-header"><div class="sc-half-title">${tt('half1')} (${tt('endsW')} 1–10)</div><div>10</div><div>9</div></div>`
             + `<table class="sc-table"><colgroup><col style="width:42px"><col><col><col><col style="width:36px"><col style="width:42px"><col style="width:28px"><col style="width:28px"></colgroup><tbody id="${prefix}-1"></tbody></table>`
-            + `<div class="sc-half-header" style="margin-top:6px;"><div class="sc-half-title">2nd HALF (Ends 11–20)</div><div>10</div><div>9</div></div>`
+            + `<div class="sc-half-header" style="margin-top:6px;"><div class="sc-half-title">${tt('half2')} (${tt('endsW')} 11–20)</div><div>10</div><div>9</div></div>`
             + `<table class="sc-table"><colgroup><col style="width:42px"><col><col><col><col style="width:36px"><col style="width:42px"><col style="width:28px"><col style="width:28px"></colgroup><tbody id="${prefix}-2"></tbody></table>`
             + `<div style="height:10px;"></div>`;
     }
@@ -618,7 +618,7 @@
             const is3d = mode === '3D PRACTICE', nA = is3d ? 2 : 3, hi = is3d ? 11 : 6, lo = is3d ? 10 : 5;
             renderTrgIndoor(ends, 0, 12, prefix + '-1', curEnd, readOnly); renderTrgIndoor(ends, 12, 24, prefix + '-2', curEnd, readOnly);
             const done = ends.slice(0, 24).filter(ea => ea.length >= nA), all = ends.slice(0, 24).flat();
-            document.getElementById(prefix + '-2').insertAdjacentHTML('beforeend', `<tr class="sc-half-total" style="background:#000 !important;"><td colspan="${nA + 1}">TOTAL</td><td>${done.reduce((x, ea) => x + ea.reduce((y, v) => y + getVal(v), 0), 0)}</td><td></td><td>${all.filter(v => v === hi).length}</td><td>${all.filter(v => v === lo).length}</td></tr>`);
+            document.getElementById(prefix + '-2').insertAdjacentHTML('beforeend', `<tr class="sc-half-total" style="background:#000 !important;"><td colspan="${nA + 1}">${i18n[state.lang].total}</td><td>${done.reduce((x, ea) => x + ea.reduce((y, v) => y + getVal(v), 0), 0)}</td><td></td><td>${all.filter(v => v === hi).length}</td><td>${all.filter(v => v === lo).length}</td></tr>`);
         }
         else { renderTrgIndoor(ends, 0, 10, prefix + '-1', curEnd, readOnly); renderTrgIndoor(ends, 10, 20, prefix + '-2', curEnd, readOnly); }
     }
@@ -885,6 +885,8 @@
         en: {
             gearBowTune: "Gear / Bow tune", back: "BACK", myTuning: "My tuning", tunedOn: "Tuned on {d}", notTuned: "Not tuned yet", plPosLbl: "Tension position on your plunger's scale (optional)", plPos: "position", nockPositions: "Nock positions", editHint: "You can change any value here after tuning.", tsNormal: "App size: Normal", tsLarge: "App size: Large", tsXL: "App size: Extra large", hand: "Hand", handR: "Right-handed", handL: "Left-handed", drawLen: "Draw length (in)", myBows: "My bows", addBow: "+ ADD BOW",
             newBow: "NEW BOW", bow: "BOW", save: "SAVE", noBows: "No bows yet. Add your first bow.",
+            archersT: "ARCHERS", archerW: "Archer", startSess: "START SESSION", profileT: "Profile", ownerName: "Owner name", ownerPh: "Your name",
+            half1: "1st HALF", half2: "2nd HALF", endsW: "Ends", unitW: "UNIT", targetsW: "Targets", halfTotal: "HALF TOTAL", unitTotal: "UNIT TOTAL",
             bowName: "Bow name", style: "Style", barebow: "Barebow", trad: "Traditional",
             riser: "Riser", riserMake: "Riser make", riserLen: "Riser length (in)", limbs: "Limbs", limbMake: "Limb make", limbSize: "Limb length", limbS: "Short", limbM: "Medium", limbL: "Long", labelWeight: "Label weight (lb)", bowLenCalc: "Bow length",
             bowDetails: "Bow", limbType: "Limb type", ilfW: "ILF", fixedW: "Fixed (not ILF)", tradType: "Bow type", longbow: "Longbow", flatbow: "Flatbow", tradRecurve: "Recurve", bowMake: "Bow make", bowLen: "Bow length (in)", bowWeight: "Draw weight (lb)", takedown: "Takedown", tillerBolts: "Tiller bolts", yes: "Yes", no: "No",
@@ -934,6 +936,8 @@
         he: {
             gearBowTune: "ציוד / כוונון קשת", back: "חזרה", myTuning: "הכוונון שלי", tunedOn: "כוונן ב-{d}", notTuned: "עדיין לא כוונן", plPosLbl: "מיקום המתח על הסקאלה של הפלאנג׳ר (לא חובה)", plPos: "מיקום", nockPositions: "מיקומי נוקים", editHint: "אפשר לשנות כל ערך כאן אחרי הכוונון.", tsNormal: "גודל תצוגה: רגיל", tsLarge: "גודל תצוגה: גדול", tsXL: "גודל תצוגה: גדול מאוד", hand: "יד", handR: "ימני", handL: "שמאלי", drawLen: "אורך משיכה (אינץ׳)", myBows: "הקשתות שלי", addBow: "+ הוסף קשת",
             newBow: "קשת חדשה", bow: "קשת", save: "שמור", noBows: "אין עדיין קשתות. הוסף את הקשת הראשונה.",
+            archersT: "קשתים", archerW: "קשת", startSess: "התחל אימון", profileT: "פרופיל", ownerName: "שם הקשת", ownerPh: "השם שלך",
+            half1: "מחצית 1", half2: "מחצית 2", endsW: "סבבים", unitW: "יחידה", targetsW: "מטרות", halfTotal: "סה״כ מחצית", unitTotal: "סה״כ יחידה",
             bowName: "שם הקשת", style: "סגנון", barebow: "ברבו", trad: "מסורתי",
             riser: "רייזר", riserMake: "יצרן רייזר", riserLen: "אורך רייזר (אינץ׳)", limbs: "כנפיים", limbMake: "יצרן כנפיים", limbSize: "אורך כנפיים", limbS: "קצרות", limbM: "בינוניות", limbL: "ארוכות", labelWeight: "כח על התווית (ליב׳)", bowLenCalc: "אורך קשת",
             bowDetails: "קשת", limbType: "סוג כנפיים", ilfW: "ILF", fixedW: "קבועות (לא ILF)", tradType: "סוג קשת", longbow: "לונגבו", flatbow: "פלטבו", tradRecurve: "רקרב", bowMake: "יצרן קשת", bowLen: "אורך קשת (אינץ׳)", bowWeight: "כח משיכה (ליב׳)", takedown: "מתפרקת", tillerBolts: "ברגי טילר", yes: "כן", no: "לא",
@@ -941,7 +945,7 @@
             spineTool: "איזה ספיין אני צריך?", spineWant: "אורך החץ הרצוי (אינץ׳)", spineFor: "לחץ {mat} באורך {len}\" עם פוינט {pt} גריין", labelAt: "כח על התווית", drawAdj: "המשיכה שלך ({d}\")", riserAdj: "אורך רייזר ({r}\")", pointAdj: "משקל פוינט ({p} גריין)", limbAdj: "כנפיים מעץ / פיברגלס", measuredUsed: "כח נמדד", chartWeight: "הכח לטבלה", woodDraw: "משיכה מעל 28\" (5+ ליב׳ לאינץ׳)", woodPoint: "פוינט מעל 125 גריין (5+ ליב׳ ל-45 גריין)",
             spineResult: "ספיין מומלץ: {r}", spineWeaker: "אם שניהם מתאימים, איסטון ממליצים על החלש יותר: {w}.", spineGroup: "קבוצת איסטון {g}", spineOff: "מחוץ לטבלת איסטון לכח ולאורך האלה.", spineNeed: "מלא כח, אורך משיכה, אורך חץ ומשקל פוינט.", spineStart: "נקודת התחלה. הבדיקה האמיתית היא חצים ללא נוצות.",
             spineOk: "ספיין {s} מתאים ✓", spineWeak: "ספיין {s} נראה חלש מדי. מומלץ: {r}.", spineStiff: "ספיין {s} נראה קשיח מדי. מומלץ: {r}.", spineUnknown: "בדיקת ספיין דולגה: {why}", spineOverridden: "הספיין נשאר כמו שהוא (בכל זאת).", changeArrows: "שנה חצים", useAnyway: "השתמש בכל זאת",
-            crawls: "Crawls", tuneBow: "כוונון הקשת", tuneHist: "היסטוריית כוונון", noHist: "עדיין אין כוונונים", deleteBow: "מחק קשת", delConfirm: "למחוק את הקשת ואת היסטוריית הכוונון שלה?",
+            crawls: "קרולים", tuneBow: "כוונון הקשת", tuneHist: "היסטוריית כוונון", noHist: "עדיין אין כוונונים", deleteBow: "מחק קשת", delConfirm: "למחוק את הקשת ואת היסטוריית הכוונון שלה?",
             startTuning: "הקשת נשמרה. להתחיל כוונון עכשיו?", nameNeeded: "הכנס שם לקשת קודם",
             stepOf: "שלב {a} מתוך {b}", gearCheck: "בדיקת ציוד", gearOk: "הציוד שלך מלא. אשר כדי להתחיל כוונון.", gearMissing: "מלא את הפרטים החסרים כדי להמשיך. הם נשמרים לקשת אוטומטית.", profile: "קשת (ארצ׳ר)", units: "יחידות לכוונון", metric: "מטרי (מ״מ / ס״מ)", inches: "אינץ׳", edit: "ערוך", confirm: "אשר",
             brace: "גובה מיתר", recheck: "בדיקה חוזרת של גובה מיתר", align: "יישור כנפיים", tiller: "טילר", nockPt: "נקודת נוק", done: "ההכנה הושלמה",
@@ -967,18 +971,18 @@
             nockTune: "כוונון נוקים", ntBefore: "לפני שיורים", ntB1: "מספר כל חץ בסט.", ntB2: "סמן על כל חץ את מיקום ההתחלה של הנוק: קו דק בקו אחד עם חריץ הנוק. זה 0°.", ntB3: "הכי טוב על חצים ללא נוצות, לפני ההדבקה. בחצים עם נוצות, סיבוב הנוק מסובב גם את הנוצות ביחס למשענת.", ntB4: "18 מ׳, מטרה גדולה, אותה נקודת כיוון, רק יריות טובות.",
             ntCount: "כמה חצים בסט?", ntTap: "ירה את כל החצים לאותה נקודת כיוון.|סמן את החצים שנחתו <b>מחוץ לקבוצה</b>, ולחץ <b>בדוק</b>.|<b>השאר את החצים שבקבוצה במטרה.</b> שלוף רק את החצים שמחוץ לקבוצה וסובב את הנוקים שלהם לפי ההוראה באפליקציה.|ירה <b>רק את החצים האלה</b> שוב, לאותה נקודת כיוון. סמן כל חץ שעדיין מחוץ לקבוצה.|חזור על זה עד <b>שכל החצים בקבוצה</b>. כולם בקבוצה? פשוט לחץ <b>בדוק</b>.", ntWarn: "⚠️ זהירות: אתה עלול לפגוע בחצים שכבר במטרה.", ntTurn: "חץ {n}: סובב את הנוק עוד רבע סיבוב, ל-{deg}° מהסימון.", ntAside: "חץ {n}: נוסו כל ארבעת המיקומים. הוצא אותו לחץ אימון.", ntAgain: "השאר את החצים שבקבוצה במטרה, סובב את הנוקים שלמעלה, וירה שוב רק את החצים האלה.", ntOk: "כל החצים נוחתים בקבוצה ✓", ntFinal: "סמן סימון סופי על כל חץ במיקום הנוק שלו:", ntAsideLbl: "הוצא", ntCountNeeded: "הכנס קודם כמה חצים", ntDone: "כוונון הנוקים הושלם. נשמר בקשת.",
             startShoot: "התחל שלב ירי", shootProgress: "שלב הירי: {a} מתוך {b} הושלמו", shootComplete: "שלב הירי הושלם ✓", redoShoot: "חזור על שלב הירי", redoShootQ: "להתחיל את שלב הירי מחדש? מיקומי הנוקים חוזרים ל-0°. ההיסטוריה נשמרת.", arrowW: "חץ", doneShoot: "שלב הירי הושלם",
-            bare: "בר שאפט", bsB1: "3 חצים עם נוצות ו-3 חצים ללא נוצות מאותו סט שכוונן נוקים, עם אותם פוינטים.", bsB2: "קודם חימום, עד שהטכניקה מרגישה יציבה.", bsB3: "השתמש במטרה גדולה. בהתחלה חצים ללא נוצות עלולים לנחות רחוק מהקבוצה.", bsB4: "ברבו: השתמש ב-crawl הרגיל שלך למרחק הזה.", bsB5: "אותה נקודת כיוון לכל 6 החצים. באולם או בלי רוח אם אפשר.", bsB6: "רק יריות טובות נחשבות. ירייה רעה — ירה שוב.",
+            bare: "בר שאפט", bsB1: "3 חצים עם נוצות ו-3 חצים ללא נוצות מאותו סט שכוונן נוקים, עם אותם פוינטים.", bsB2: "קודם חימום, עד שהטכניקה מרגישה יציבה.", bsB3: "השתמש במטרה גדולה. בהתחלה חצים ללא נוצות עלולים לנחות רחוק מהקבוצה.", bsB4: "ברבו: השתמש בקרול הרגיל שלך למרחק הזה.", bsB5: "אותה נקודת כיוון לכל 6 החצים. באולם או בלי רוח אם אפשר.", bsB6: "רק יריות טובות נחשבות. ירייה רעה — ירה שוב.",
             bsShoot: "ירה את 3 החצים עם הנוצות, ואז את 3 החצים בלי נוצות.", bsFace: "פני מטרה", bsManual: "ידני", faceSize: "גודל פני מטרה", bsTapFl: "סמן איפה פגעו 3 החצים עם הנוצות ({n}/3)", bsTapBare: "עכשיו סמן איפה פגעו 3 החצים ללא נוצות ({n}/3)", bsTapDone: "כל 6 החצים סומנו. לחץ בדוק. לסבב חדש, לחץ נקה וסמן שוב.", bsNext: "🔄 <b>הסבב הבא:</b> ירה שוב, לחץ <b>נקה — סבב חדש</b> כדי למחוק את הסימונים, ואז סמן את הפגיעות החדשות: קודם 3 החצים עם הנוצות, ואז 3 החצים ללא נוצות.", bsNextManual: "🔄 <b>הסבב הבא:</b> ירה שוב, שנה את ערכי ימינה/שמאלה ולמעלה/למטה לתוצאה החדשה, ולחץ <b>בדוק</b>.", bsClearRound: "נקה — סבב חדש", skipStep: "דלג על השלב", undo: "בטל", clear: "נקה",
-            bsWhere: "איפה נחתו החצים ללא נוצות ביחס לקבוצה עם הנוצות?", leftW2: "שמאלה", rightW2: "ימינה", highW: "גבוה", lowW: "נמוך", bsGap: "מרחק ({u})", bsTogether: "הקבוצות ביחד", crawlUsed: "Crawl בשימוש (לא חובה)",
+            bsWhere: "איפה נחתו החצים ללא נוצות ביחס לקבוצה עם הנוצות?", leftW2: "שמאלה", rightW2: "ימינה", highW: "גבוה", lowW: "נמוך", bsGap: "מרחק ({u})", bsTogether: "הקבוצות ביחד", crawlUsed: "קרול בשימוש (לא חובה)",
             bsOk: "החצים ללא נוצות בקבוצה עם החצים עם הנוצות ✓", bsGapIs: "החצים ללא נוצות {x} {lr} ו-{y} {hl} מהקבוצה עם הנוצות.", bsGapIsX: "החצים ללא נוצות {x} {lr} מהקבוצה עם הנוצות.", bsGapIsY: "החצים ללא נוצות {y} {hl} מהקבוצה עם הנוצות.",
             bsStiffFixed: "החץ מתנהג קשיח: הוסף משקל פוינט.", bsWeakFixed: "החץ מתנהג חלש: פוינט קל יותר, או קצר את החץ (חתוך אותו). חץ קצר יותר מתנהג קשיח יותר.", bsStiff: "החץ מתנהג קשיח: הוסף משקל פוינט, או הגדל את כח הקשת.", bsWeak: "החץ מתנהג חלש: פוינט קל יותר, או הקטן את כח הקשת.", bsNockDown: "הנמך את נקודת הנוק.", bsNockUp: "הגבה את נקודת הנוק.", bsRound: "עשה שינוי אחד, ואז ירה עוד סבב.", bsTol: "נחשב ביחד בטווח {t}.", bsNeedTaps: "סמן קודם את כל 6 החצים", bsUD: "למעלה / למטה", bsLR: "שמאלה / ימינה", bsUDgap: "החצים ללא נוצות {y} {hl}.", bsLRgap: "החצים ללא נוצות {x} {lr}.", bsOneThing: "שנה דבר אחד בכל פעם. התחל בנקודת הנוק.", bsStage1: "1 · נקודת נוק (למעלה / למטה)", bsStage2: "2 · ספיין (שמאלה / ימינה)", bsUDdone: "למעלה / למטה תקין ✓ עכשיו שמאלה / ימינה.", bsDrift: "הגובה זז אחרי השינוי. תקן קודם את נקודת הנוק.", bsOneOnly: "שנה דבר אחד בכל פעם.", bsUDok: "למעלה / למטה תקין ✓", braceFine: "כוונון עדין של גובה המיתר", bfB1: "חצים עם נוצות ב-18 מ׳, על פני מטרה. רק יריות טובות.", bfB2: "בודקים 3 גבהים: הנוכחי, בערך 3 מ״מ נמוך יותר, ובערך 3 מ״מ גבוה יותר.", bfB3: "ירה 2 סבבים של 3 חצים בכל גובה.", bfCurrent: "גובה המיתר הנוכחי ({u})", bfSet: "כוון ל-{h}", bfSound: "רעש", quiet: "שקט", normal: "רגיל", loud: "רועש", bfFeel: "תחושה", smooth: "חלק", okW: "בסדר", harsh: "קשה", bfGroup: "גודל קבוצה ({u})",
             bfBest: "הכי טוב: {h}. כוון אליו, והוא נשמר בקשת כגובה המיתר שלך.", bfWhy: "דירוג לפי גודל קבוצה, אחר כך רעש, אחר כך תחושה.", bfEdge: "הכי טוב יצא בקצה ה{e}. ייתכן שהנקודה הטובה רחוקה יותר: אפשר לבדוק עוד גובה.", lowEnd: "נמוך", highEnd: "גבוה", bfMore: "בדוק עוד אחד: {h}", bfNeedBase: "הכנס קודם את גובה המיתר הנוכחי", bfMissing: "עדיין חסר עבור {h}: {what}", badNum: "הכנס מספר, למשל {ex}",
-            walkback: "ווק-בק", wbB1: "הדבק קו אנכי על המטרה, עם סימן כיוון בראשו.", wbB2: "ירה 3 חצים עם נוצות מכל מרחק: 10, 20, 30 ו-40 מ׳.", wbB3: "כוון לאותו סימן בכל פעם ואל תשנה שום דבר אחר.", wbB4: "ברבו: crawl קבוע אחד לכל המרחקים.", wbB5: "רק יריות טובות. באולם או בלי רוח אם אפשר.", wbWhere: "איפה נחתה כל קבוצה ביחס לקו?", onLine: "על הקו", wbTol: "נחשב על הקו בטווח 2 ס״מ ב-10 מ׳, עד 5 ס״מ ב-40 מ׳.",
+            walkback: "ווק-בק", wbB1: "הדבק קו אנכי על המטרה, עם סימן כיוון בראשו.", wbB2: "ירה 3 חצים עם נוצות מכל מרחק: 10, 20, 30 ו-40 מ׳.", wbB3: "כוון לאותו סימן בכל פעם ואל תשנה שום דבר אחר.", wbB4: "ברבו: קרול קבוע אחד לכל המרחקים.", wbB5: "רק יריות טובות. באולם או בלי רוח אם אפשר.", wbWhere: "איפה נחתה כל קבוצה ביחס לקו?", onLine: "על הקו", wbTol: "נחשב על הקו בטווח 2 ס״מ ב-10 מ׳, עד 5 ס״מ ב-40 מ׳.",
             wbOk: "כל הקבוצות על הקו ✓ הסנטר שוט טוב.", wbLeft: "הקבוצות זזות שמאלה מהקו.", wbRight: "הקבוצות זזות ימינה מהקו.", wbPlR: "הזז את הפלאנג׳ר ימינה (את המיקום שלו, לא את הקפיץ).", wbPlL: "הזז את הפלאנג׳ר שמאלה (את המיקום שלו, לא את הקפיץ).", wbPlateThin: "השתמש בפלטת צד דקה יותר.", wbPlateThick: "השתמש בפלטת צד עבה יותר.", wbMixed: "אין דפוס ברור: קבוצות משני הצדדים. בדוק את הטכניקה וירה שוב את המרחקים.", wbRound: "עשה את השינוי, ואז ירה שוב את כל המרחקים.", bsDriftCheck: "הגובה זז: החצים ללא נוצות {y} {hl}. ירה עוד סבב, ובדוק שגובה נקודת הנוק לא זז.", bsNoChange: "אל תשנה כלום בינתיים.",
-            crawlStep: "טבלת crawls", crB1: "אותה נקודת כיוון בכל מרחק, למשל מרכז הצהוב.", crB2: "התחל ב-5 מ׳, ואז התרחק כל פעם ב-5 מ׳: 10, 15, 20 … עד 50 מ׳. התחלה מקרוב שומרת את החצים על המטרה. מקרוב ה-crawl הכי גדול (האצבעות הכי נמוך במיתר), והוא קטן ככל שמתרחקים. בכל מרחק ירה 3 חצים: חצים גבוהים ← הורד את האצבעות במיתר, חצים נמוכים ← העלה אותן, עד שהקבוצה במרכז.", crB3: "קרא את ה-crawl בראש האצבע המורה, על הטאב.", crB4: "אותו עיגון ואותו מיקום פנים בכל פעם. שינוי עיגון משנה את כל ה-crawls.", crUnit: "יחידה", crMarks: "סימני טאב", crMm: "מ״מ", crFrom: "סופרים מ", crTop: "ראש הטאב", crBottom: "תחתית הטאב", crValues: "Crawl לכל מרחק (השאר ריק אם לא יורים בו)", crNeedSetup: "בחר יחידה ומאיפה סופרים", crNeedOne: "הכנס לפחות crawl אחד", crOk: "טבלת ה-crawls נשמרה בקשת ✓", crInfo: "{u}, מ{f}",
-            gapStep: "טבלת גאפים", gapQ: "אתה יורה עם גאפים?", gapYes: "כן, גאפים", gapNo: "לא, אינסטינקטיבי", gapB1: "שים את קצה החץ על המטרה ושים לב איפה הוא ביחס למרכז. ההפרש הזה הוא הגאפ שלך.", gapB2: "התחל ב-5 מ׳, ואז התרחק כל פעם ב-5 מ׳ עד 30 מ׳. התחלה מקרוב שומרת את החצים על המטרה.", gapB3: "בכל מרחק ירה 3 חצים: חצים גבוהים ← החזק את הקצה נמוך יותר, חצים נמוכים ← גבוה יותר, עד שהקבוצה במרכז.", gapB4: "במרחק ה-point-on הגאפ הוא 0. מעבר לו, הקצה מעל המרכז.", gapB5: "אותו עיגון בכל פעם. שינוי עיגון משנה את כל הגאפים.",
+            crawlStep: "טבלת קרולים", crB1: "אותה נקודת כיוון בכל מרחק, למשל מרכז הצהוב.", crB2: "התחל ב-5 מ׳, ואז התרחק כל פעם ב-5 מ׳: 10, 15, 20 … עד 50 מ׳. התחלה מקרוב שומרת את החצים על המטרה. מקרוב הקרול הכי גדול (האצבעות הכי נמוך במיתר), והוא קטן ככל שמתרחקים. בכל מרחק ירה 3 חצים: חצים גבוהים ← הורד את האצבעות במיתר, חצים נמוכים ← העלה אותן, עד שהקבוצה במרכז.", crB3: "קרא את הקרול בראש האצבע המורה, על הטאב.", crB4: "אותו עיגון ואותו מיקום פנים בכל פעם. שינוי עיגון משנה את כל הקרולים.", crUnit: "יחידה", crMarks: "סימני טאב", crMm: "מ״מ", crFrom: "סופרים מ", crTop: "ראש הטאב", crBottom: "תחתית הטאב", crValues: "קרול לכל מרחק (השאר ריק אם לא יורים בו)", crNeedSetup: "בחר יחידה ומאיפה סופרים", crNeedOne: "הכנס לפחות קרול אחד", crOk: "טבלת הקרולים נשמרה בקשת ✓", crInfo: "{u}, מ{f}",
+            gapStep: "טבלת גאפים", gapQ: "אתה יורה עם גאפים?", gapYes: "כן, גאפים", gapNo: "לא, אינסטינקטיבי", gapB1: "שים את קצה החץ על המטרה ושים לב איפה הוא ביחס למרכז. ההפרש הזה הוא הגאפ שלך.", gapB2: "התחל ב-5 מ׳, ואז התרחק כל פעם ב-5 מ׳ עד 30 מ׳. התחלה מקרוב שומרת את החצים על המטרה.", gapB3: "בכל מרחק ירה 3 חצים: חצים גבוהים ← החזק את הקצה נמוך יותר, חצים נמוכים ← גבוה יותר, עד שהקבוצה במרכז.", gapB4: "במרחק שבו קצה החץ על המרכז (פוינט-און) הגאפ הוא 0. מעבר לו, הקצה מעל המרכז.", gapB5: "אותו עיגון בכל פעם. שינוי עיגון משנה את כל הגאפים.",
             gapWhere: "איפה אתה מחזיק את קצה החץ בכל מרחק? (השאר ריק אם לא יורים בו)", below: "מתחת", onSpot: "על", above: "מעל", gapsTitle: "גאפים", gapNone: "אינסטינקטיבי: אין צורך בטבלת גאפים ✓", gapOk: "טבלת הגאפים נשמרה בקשת ✓", gapNeedQ: "ענה קודם על שאלת הגאפים", gapNeedOne: "הכנס לפחות גאפ אחד",
-            stepNames: { gaps: "טבלת גאפים", crawls: "טבלת crawls", braceFine: "כוונון גובה מיתר", walkback: "ווק-בק", bare18: "בר שאפט 18 מ׳", bare30: "בר שאפט 30 מ׳", nockTune: "כוונון נוקים", brace: "גובה מיתר", recheck: "בדיקה חוזרת", align: "יישור", tiller: "טילר", nock: "נקודת נוק", rest: "משענת", center: "סנטר שוט", plunger: "פלאנג׳ר" }
+            stepNames: { gaps: "טבלת גאפים", crawls: "טבלת קרולים", braceFine: "כוונון גובה מיתר", walkback: "ווק-בק", bare18: "בר שאפט 18 מ׳", bare30: "בר שאפט 30 מ׳", nockTune: "כוונון נוקים", brace: "גובה מיתר", recheck: "בדיקה חוזרת", align: "יישור", tiller: "טילר", nock: "נקודת נוק", rest: "משענת", center: "סנטר שוט", plunger: "פלאנג׳ר" }
         }
     };
     function fitZoomHeight() { const z = window.__z || 1; document.body.style.height = z === 1 ? '' : (window.innerHeight / z) + 'px'; }
@@ -1387,7 +1391,7 @@
             });
         } else if (st === 'tiller') {
             const adj = tillerAdjustable(b);
-            h += `<div class="tune-card"><div class="tune-instr">${tt('tillerInstr')}</div>${picTiller()}${adj ? `<div class="tune-range">${tt('tillerTarget', { r: isIn() ? '0 to −1/4"' : '0 to −6.4 mm' })}</div>` : ''}</div>`;
+            h += `<div class="tune-card"><div class="tune-instr">${tt('tillerInstr')}</div>${picTiller()}${adj ? `<div class="tune-range">${tt('tillerTarget', { r: isIn() ? '0 – −1/4"' : '0 – −6.4 mm' })}</div>` : ''}</div>`;
             const rv = tuneCtx.result || {};
             h += `<div class="gear-grid">${tInput('t-ttop', tt('tillerTop', { u: unitLabel('mm') }), fromMetric(rv.top != null ? rv.top : (setup.tillerTop || ''), 'mm'))}${tInput('t-tbot', tt('tillerBottom', { u: unitLabel('mm') }), fromMetric(rv.bottom != null ? rv.bottom : (setup.tillerBottom || ''), 'mm'))}</div>`;
         } else if (st === 'nock') {
