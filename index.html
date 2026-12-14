@@ -230,6 +230,9 @@
             <div class="gear-section-title" id="l-bows-title"></div>
             <div id="bow-cards" style="display:flex; flex-direction:column; gap:8px;"></div>
             <button class="next-btn" style="font-size:15px; padding:14px;" onclick="addBow()" id="l-add-bow"></button>
+            <div class="gear-section-title" id="l-backup-title"></div>
+            <div class="tune-btn-row"><button class="sec-btn" style="margin-top:0;" onclick="saveBackup()" id="l-backup-save"></button><button class="sec-btn" style="margin-top:0;" onclick="document.getElementById('backup-file').click()" id="l-backup-restore"></button></div>
+            <input type="file" id="backup-file" accept=".json,application/json" style="display:none" onchange="restoreBackup(this)">
         </div>
     </div>
     <div id="ui-dialog" class="modal-overlay">
@@ -367,7 +370,7 @@
         const keys = ['tagline', 'gear', 'avg', 'total', 'clear', 'setup', 'save', 'riser', 'riserMake', 'riserLen', 'limbs', 'limbMake', 'limbLen', 'limbWeight', 'arrows', 'arrMake', 'arrSpine', 'arrLen', 'point', 'nock', 'vanes', 'crawls', 'importBtn'];
         ids.forEach((id, i) => { if(document.getElementById(id)) document.getElementById(id).innerText = t[keys[i]]; });
         ['en','he'].forEach(l => { const f = document.getElementById('flag-' + l); if (f) f.classList.toggle('on', l === lang); });
-        [['l-archers','archersT'],['l-start-sess','startSess'],['l-profile','profileT'],['l-owner','ownerName'],['ts-1','tsNormal'],['ts-2','tsLarge'],['ts-3','tsXL'],['l-gear-link','gearBowTune'],['l-back-gear','back'],['l-back-bow','back'],['l-back-tune','back'],['l-hand','hand'],['l-hand-r','handR'],['l-hand-l','handL'],['l-drawlen','drawLen'],['l-bows-title','myBows'],['l-add-bow','addBow']].forEach(([id,k]) => { const el = document.getElementById(id); if (el) el.innerText = tt(k); }); { const on = document.getElementById('g-owner-name'); if (on) on.placeholder = tt('ownerPh'); }
+        [['l-backup-title','backupT'],['l-backup-save','backupSave'],['l-backup-restore','backupRestore'],['l-archers','archersT'],['l-start-sess','startSess'],['l-profile','profileT'],['l-owner','ownerName'],['ts-1','tsNormal'],['ts-2','tsLarge'],['ts-3','tsXL'],['l-gear-link','gearBowTune'],['l-back-gear','back'],['l-back-bow','back'],['l-back-tune','back'],['l-hand','hand'],['l-hand-r','handR'],['l-hand-l','handL'],['l-drawlen','drawLen'],['l-bows-title','myBows'],['l-add-bow','addBow']].forEach(([id,k]) => { const el = document.getElementById(id); if (el) el.innerText = tt(k); }); { const on = document.getElementById('g-owner-name'); if (on) on.placeholder = tt('ownerPh'); }
         renderMainMenu(); lockHomePills(); localStorage.setItem('archer_lang', lang);
         if (document.getElementById('gear-screen').classList.contains('active-screen')) renderBowCards();
         if (document.getElementById('bow-screen').classList.contains('active-screen')) renderBowForm();
@@ -894,6 +897,7 @@
         en: {
             gearBowTune: "Gear / Bow tune", back: "BACK", myTuning: "My tuning", tunedOn: "Tuned on {d}", notTuned: "Not tuned yet", plPosLbl: "Tension position on your plunger's scale (optional)", plPos: "position", nockPositions: "Nock positions", editHint: "You can change any value here after tuning.", tsNormal: "App size: Normal", tsLarge: "App size: Large", tsXL: "App size: Extra large", hand: "Hand", handR: "Right-handed", handL: "Left-handed", drawLen: "Draw length (in)", myBows: "My bows", addBow: "+ ADD BOW",
             newBow: "NEW BOW", bow: "BOW", save: "SAVE", noBows: "No bows yet. Add your first bow.",
+            backupT: "Backup", backupSave: "Save backup", backupRestore: "Restore backup", backupNone: "No bows to back up yet.", backupSaved: "Backup file ready ✓ Keep it somewhere safe (Files, iCloud, Drive, WhatsApp to yourself).", backupBad: "This file is not an ALL IN backup.", backupAsk: "Restore {n} bow(s) from the backup of {d}? Bows with the same name in the app will be replaced by the backup.", backupDone: "Backup restored ✓ {n} bow(s).",
             archersT: "ARCHERS", archerW: "Archer", startSess: "START SESSION", profileT: "Profile", ownerName: "Owner name", ownerPh: "Your name",
             half1: "1st HALF", half2: "2nd HALF", endsW: "Ends", unitW: "UNIT", targetsW: "Targets", halfTotal: "HALF TOTAL", unitTotal: "UNIT TOTAL",
             bowName: "Bow name", style: "Style", barebow: "Barebow", trad: "Traditional",
@@ -945,6 +949,7 @@
         he: {
             gearBowTune: "ציוד / כוונון קשת", back: "חזרה", myTuning: "הכוונון שלי", tunedOn: "כוונן ב-{d}", notTuned: "עדיין לא כוונן", plPosLbl: "מיקום המתח על הסקאלה של הפלאנג׳ר (לא חובה)", plPos: "מיקום", nockPositions: "מיקומי נוקים", editHint: "אפשר לשנות כל ערך כאן אחרי הכוונון.", tsNormal: "גודל תצוגה: רגיל", tsLarge: "גודל תצוגה: גדול", tsXL: "גודל תצוגה: גדול מאוד", hand: "יד", handR: "ימני", handL: "שמאלי", drawLen: "אורך משיכה (אינץ׳)", myBows: "הקשתות שלי", addBow: "+ הוסף קשת",
             newBow: "קשת חדשה", bow: "קשת", save: "שמור", noBows: "אין עדיין קשתות. הוסף את הקשת הראשונה.",
+            backupT: "גיבוי", backupSave: "שמור גיבוי", backupRestore: "שחזר גיבוי", backupNone: "אין עדיין קשתות לגבות.", backupSaved: "קובץ הגיבוי מוכן ✓ שמור אותו במקום בטוח (קבצים, iCloud, Drive, וואטסאפ לעצמך).", backupBad: "הקובץ הזה אינו גיבוי של ALL IN.", backupAsk: "לשחזר {n} קשתות מהגיבוי של {d}? קשתות עם אותו שם באפליקציה יוחלפו בגיבוי.", backupDone: "הגיבוי שוחזר ✓ {n} קשתות.",
             archersT: "קשתים", archerW: "קשת", startSess: "התחל אימון", profileT: "פרופיל", ownerName: "שם הקשת", ownerPh: "השם שלך",
             half1: "מחצית 1", half2: "מחצית 2", endsW: "סבבים", unitW: "יחידה", targetsW: "מטרות", halfTotal: "סה״כ מחצית", unitTotal: "סה״כ יחידה",
             bowName: "שם הקשת", style: "סגנון", barebow: "ברבו", trad: "מסורתי",
@@ -1271,6 +1276,36 @@
     function deleteBow() { const id = bowEdit.id; uiDialog(tt('delConfirm'), () => { saveBows(loadBows().filter(b => b.id !== id)); showGearScreen(); }, () => {}, true); }
     // In-app dialog (pop-ups are blocked in some previews)
     let uiDlg = null;
+    async function saveBackup() {
+        const bows = loadBows(); if (!bows.length) return uiDialog(tt('backupNone'));
+        const g = getProfile(), d = new Date(), ds = d.toISOString().slice(0, 10);
+        const data = { app: 'ALL IN', type: 'bows', v: 1, date: d.toISOString(), profile: { ownerName: g.ownerName || '', tuneUnit: g.tuneUnit || '', bsMode: g.bsMode || '', bsFace: g.bsFace || '' }, bows };
+        const name = `ALL-IN-backup-${ds}.json`, text = JSON.stringify(data, null, 1);
+        try {
+            const file = new File([text], name, { type: 'application/json' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: name }); uiDialog(tt('backupSaved')); return; }
+        } catch (e) { if (e && e.name === 'AbortError') return; }
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = name;
+        document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+        uiDialog(tt('backupSaved'));
+    }
+    function restoreBackup(input) {
+        const f = input.files && input.files[0]; input.value = ''; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+            let data; try { data = JSON.parse(r.result); } catch (e) { data = null; }
+            if (!data || data.app !== 'ALL IN' || !Array.isArray(data.bows)) return uiDialog(tt('backupBad'));
+            const n = data.bows.length, d = (data.date || '').slice(0, 10);
+            uiDialog(tt('backupAsk', { n, d }), () => {
+                const key = b => String(b.name || '').trim().toLowerCase();
+                const cur = loadBows().filter(b => !data.bows.some(x => x.id === b.id || (key(x) && key(x) === key(b))));
+                saveBows(cur.concat(data.bows));
+                const g = getProfile(); Object.entries(data.profile || {}).forEach(([k, v]) => { if (v && !g[k]) g[k] = v; }); localStorage.setItem('archer_gear', JSON.stringify(g));
+                showGearScreen(); uiDialog(tt('backupDone', { n }));
+            });
+        };
+        r.readAsText(f);
+    }
     function uiDialog(msg, onYes, onNo, danger) {
         uiDlg = { onYes, onNo };
         const ask = typeof onYes === 'function';
