@@ -192,8 +192,8 @@
     </div>
     <div class="header-right">
         <button id="timer-btn" onclick="toggleTimer()" style="background:none; border:none; color:var(--gray); font-size:20px;">⏰</button>
-        <div style="display:none; flex-direction:column;" id="x-stat-wrap"><span class="stat-label">X</span><span id="x-score" class="stat-val" style="color:var(--accent);">0</span></div>
-        <div style="display:none; flex-direction:column;" id="ten-stat-wrap"><span class="stat-label">10</span><span id="ten-score" class="stat-val" style="color:var(--accent);">0</span></div>
+        <div style="display:none; flex-direction:column;" id="x-stat-wrap"><span class="stat-label" id="x-stat-label">X</span><span id="x-score" class="stat-val" style="color:var(--accent);">0</span></div>
+        <div style="display:none; flex-direction:column;" id="ten-stat-wrap"><span class="stat-label" id="ten-stat-label">10</span><span id="ten-score" class="stat-val" style="color:var(--accent);">0</span></div>
         <div style="display:flex; flex-direction:column;"><span id="l-avg" class="stat-label"></span><span id="avg-score" class="stat-val">0.0</span></div>
         <div style="display:flex; flex-direction:column;"><span id="l-total" class="stat-label"></span><span id="total-score" class="stat-val" style="color:var(--accent);">0</span></div>
     </div>
@@ -642,10 +642,12 @@
         const isTargetTable = (state.mode === 'TARGET OUTDOOR' || state.mode === 'TARGET INDOOR') && state.scoringType === 'pad';
 
         if (document.getElementById('x-stat-wrap')) {
-            if (isTargetTable) {
+            const pair = isTargetTable ? ['X', 10] : state.mode === '3D PRACTICE' ? [11, 10] : state.mode === 'FIELD PRACTICE' ? [6, 5] : null;
+            if (pair) {
                 const allArrows = [...state.history.flatMap(e => e.rawScores), ...(state.editingIndex === -1 ? state.current : [])];
-                document.getElementById('x-score').innerText = allArrows.filter(v => v === 'X').length;
-                document.getElementById('ten-score').innerText = allArrows.filter(v => v === 10).length;
+                document.getElementById('x-stat-label').innerText = pair[0]; document.getElementById('ten-stat-label').innerText = pair[1];
+                document.getElementById('x-score').innerText = allArrows.filter(v => v === pair[0]).length;
+                document.getElementById('ten-score').innerText = allArrows.filter(v => v === pair[1]).length;
                 document.getElementById('x-stat-wrap').style.display = 'flex';
                 document.getElementById('ten-stat-wrap').style.display = 'flex';
             } else {
