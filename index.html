@@ -1181,10 +1181,20 @@
         const ri = SP_ROWS.findIndex((r, i) => w >= r[0] && (w < r[1] || (i === SP_ROWS.length - 1 && w <= r[1])));
         const ci = Math.round(len) - 23;
         const g = ri >= 0 && ci >= 0 && ci <= 9 ? SP_CHART[ri][ci] : null;
-        return { lines, weight: w, group: g, range: g ? SP_GROUPS[g] : null, len, pt, mat };
+        let range = g ? SP_GROUPS[g] : null, steps = null;
+        if (range) {
+            steps = []; for (let v = Math.ceil(range[0] / 50) * 50; v <= range[1]; v += 50) steps.push(v);
+            if (!steps.length) steps = [Math.floor(range[0] / 50) * 50, Math.ceil(range[1] / 50) * 50];
+            range = [steps[0], steps[steps.length - 1]];
+        }
+        return { lines, weight: w, group: g, range, steps, len, pt, mat };
     }
     function fmtLb(v) { const r = Math.round(v * 10) / 10; return (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r) + ' lb'; }
-    function spineRangeTxt(c) { return c.wood ? `${c.range[0]}–${c.range[1]}#` : (c.range[0] === c.range[1] ? `${c.range[0]}` : `${c.range[0]}–${c.range[1]}`); }
+    function spineRangeTxt(c) {
+        if (c.wood) return `${c.range[0]}–${c.range[1]}#`;
+        const st = c.steps || [c.range[0]], or = state.lang === 'he' ? ' או ' : ' or ';
+        return st.length === 1 ? `${st[0]}` : st.slice(0, -1).join(', ') + or + st[st.length - 1];
+    }
     function spineCalcHtml(c) {
         if (c.need) return `<div class="tune-range">${tt('spineNeed')}</div>`;
         let h = `<div class="tune-range" style="margin-top:0;">${tt('spineFor', { len: c.len, mat: state.lang === 'he' ? tt(c.mat) : tt(c.mat).toLowerCase(), pt: c.pt })}</div>`;
