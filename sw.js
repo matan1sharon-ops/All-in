@@ -1,4 +1,4 @@
-const CACHE = 'allin-v26';
+const CACHE = 'allin-v27';
 const ASSETS = [
   './',
   './index.html',
