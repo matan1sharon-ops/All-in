@@ -230,6 +230,7 @@
             <div class="gear-section-title" id="l-bows-title"></div>
             <div id="bow-cards" style="display:flex; flex-direction:column; gap:8px;"></div>
             <button class="next-btn" style="font-size:15px; padding:14px;" onclick="addBow()" id="l-add-bow"></button>
+            <button class="sec-btn" style="margin-top:8px; font-size:15px; padding:14px; display:none;" onclick="copyBowPick()" id="l-copy-bow"></button>
             <div class="gear-section-title" id="l-backup-title"></div>
             <div class="tune-btn-row"><button class="sec-btn" style="margin-top:0;" onclick="saveBackup()" id="l-backup-save"></button><button class="sec-btn" style="margin-top:0;" onclick="document.getElementById('backup-file').click()" id="l-backup-restore"></button></div>
             <input type="file" id="backup-file" accept=".json,application/json" style="display:none" onchange="restoreBackup(this)">
@@ -370,7 +371,7 @@
         const keys = ['tagline', 'gear', 'avg', 'total', 'clear', 'setup', 'save', 'riser', 'riserMake', 'riserLen', 'limbs', 'limbMake', 'limbLen', 'limbWeight', 'arrows', 'arrMake', 'arrSpine', 'arrLen', 'point', 'nock', 'vanes', 'crawls', 'importBtn'];
         ids.forEach((id, i) => { if(document.getElementById(id)) document.getElementById(id).innerText = t[keys[i]]; });
         ['en','he'].forEach(l => { const f = document.getElementById('flag-' + l); if (f) f.classList.toggle('on', l === lang); });
-        [['l-backup-title','backupT'],['l-backup-save','backupSave'],['l-backup-restore','backupRestore'],['l-archers','archersT'],['l-start-sess','startSess'],['l-profile','profileT'],['l-owner','ownerName'],['ts-1','tsNormal'],['ts-2','tsLarge'],['ts-3','tsXL'],['l-gear-link','gearBowTune'],['l-back-gear','back'],['l-back-bow','back'],['l-back-tune','back'],['l-hand','hand'],['l-hand-r','handR'],['l-hand-l','handL'],['l-drawlen','drawLen'],['l-bows-title','myBows'],['l-add-bow','addBow']].forEach(([id,k]) => { const el = document.getElementById(id); if (el) el.innerText = tt(k); }); { const on = document.getElementById('g-owner-name'); if (on) on.placeholder = tt('ownerPh'); }
+        [['l-copy-bow','copyBow'],['l-backup-title','backupT'],['l-backup-save','backupSave'],['l-backup-restore','backupRestore'],['l-archers','archersT'],['l-start-sess','startSess'],['l-profile','profileT'],['l-owner','ownerName'],['ts-1','tsNormal'],['ts-2','tsLarge'],['ts-3','tsXL'],['l-gear-link','gearBowTune'],['l-back-gear','back'],['l-back-bow','back'],['l-back-tune','back'],['l-hand','hand'],['l-hand-r','handR'],['l-hand-l','handL'],['l-drawlen','drawLen'],['l-bows-title','myBows'],['l-add-bow','addBow']].forEach(([id,k]) => { const el = document.getElementById(id); if (el) el.innerText = tt(k); }); { const on = document.getElementById('g-owner-name'); if (on) on.placeholder = tt('ownerPh'); }
         renderMainMenu(); lockHomePills(); localStorage.setItem('archer_lang', lang);
         if (document.getElementById('gear-screen').classList.contains('active-screen')) renderBowCards();
         if (document.getElementById('bow-screen').classList.contains('active-screen')) renderBowForm();
@@ -897,6 +898,7 @@
         en: {
             gearBowTune: "Gear / Bow tune", back: "BACK", myTuning: "My tuning", tunedOn: "Tuned on {d}", notTuned: "Not tuned yet", plPosLbl: "Tension position on your plunger's scale (optional)", plPos: "position", nockPositions: "Nock positions", editHint: "You can change any value here after tuning.", tsNormal: "App size: Normal", tsLarge: "App size: Large", tsXL: "App size: Extra large", hand: "Hand", handR: "Right-handed", handL: "Left-handed", drawLen: "Draw length (in)", myBows: "My bows", addBow: "+ ADD BOW",
             newBow: "NEW BOW", bow: "BOW", save: "SAVE", noBows: "No bows yet. Add your first bow.",
+            copyBow: "⧉ COPY BOW", copyWhich: "Which bow do you want to copy?", copySuffix: "(copy)", cancel: "Cancel",
             backupT: "Backup", backupSave: "Save backup", backupRestore: "Restore backup", backupNone: "No bows to back up yet.", backupSaved: "Backup file ready ✓ Keep it somewhere safe (Files, iCloud, Drive, WhatsApp to yourself).", backupBad: "This file is not an ALL IN backup.", backupAsk: "Restore {n} bow(s) from the backup of {d}? Bows with the same name in the app will be replaced by the backup.", backupDone: "Backup restored ✓ {n} bow(s).",
             archersT: "ARCHERS", archerW: "Archer", startSess: "START SESSION", profileT: "Profile", ownerName: "Owner name", ownerPh: "Your name",
             half1: "1st HALF", half2: "2nd HALF", endsW: "Ends", unitW: "UNIT", targetsW: "Targets", halfTotal: "HALF TOTAL", unitTotal: "UNIT TOTAL",
@@ -949,6 +951,7 @@
         he: {
             gearBowTune: "ציוד / כוונון קשת", back: "חזרה", myTuning: "הכוונון שלי", tunedOn: "כוונן ב-{d}", notTuned: "עדיין לא כוונן", plPosLbl: "מיקום המתח על הסקאלה של הפלאנג׳ר (לא חובה)", plPos: "מיקום", nockPositions: "מיקומי נוקים", editHint: "אפשר לשנות כל ערך כאן אחרי הכוונון.", tsNormal: "גודל תצוגה: רגיל", tsLarge: "גודל תצוגה: גדול", tsXL: "גודל תצוגה: גדול מאוד", hand: "יד", handR: "ימני", handL: "שמאלי", drawLen: "אורך משיכה (אינץ׳)", myBows: "הקשתות שלי", addBow: "+ הוסף קשת",
             newBow: "קשת חדשה", bow: "קשת", save: "שמור", noBows: "אין עדיין קשתות. הוסף את הקשת הראשונה.",
+            copyBow: "⧉ העתק קשת", copyWhich: "איזו קשת להעתיק?", copySuffix: "(עותק)", cancel: "ביטול",
             backupT: "גיבוי", backupSave: "שמור גיבוי", backupRestore: "שחזר גיבוי", backupNone: "אין עדיין קשתות לגבות.", backupSaved: "קובץ הגיבוי מוכן ✓ שמור אותו במקום בטוח (קבצים, iCloud, Drive, וואטסאפ לעצמך).", backupBad: "הקובץ הזה אינו גיבוי של ALL IN.", backupAsk: "לשחזר {n} קשתות מהגיבוי של {d}? קשתות עם אותו שם באפליקציה יוחלפו בגיבוי.", backupDone: "הגיבוי שוחזר ✓ {n} קשתות.",
             archersT: "קשתים", archerW: "קשת", startSess: "התחל אימון", profileT: "פרופיל", ownerName: "שם הקשת", ownerPh: "השם שלך",
             half1: "מחצית 1", half2: "מחצית 2", endsW: "סבבים", unitW: "יחידה", targetsW: "מטרות", halfTotal: "סה״כ מחצית", unitTotal: "סה״כ יחידה",
@@ -1054,11 +1057,27 @@
         const box = document.getElementById('bow-cards'); if (!box) return;
         const bows = loadBows();
         box.innerHTML = bows.length ? '' : `<div style="color:var(--gray); font-size:13px; padding:6px 0;">${tt('noBows')}</div>`;
+        const cb = document.getElementById('l-copy-bow'); if (cb) cb.style.display = bows.length ? '' : 'none';
         bows.forEach(b => {
             box.insertAdjacentHTML('beforeend', `<div class="bow-card" onclick="openBow(${b.id})"><div><div class="bow-card-name">${esc(b.name || tt('bow'))}</div><div class="bow-card-sub">${esc(bowSummary(b))}</div></div><span style="color:var(--gray); font-size:20px;">›</span></div>`);
         });
     }
     let bowEdit = { id: null, draft: null };
+    function copyBowPick() {
+        const bows = loadBows(); if (!bows.length) return;
+        if (bows.length === 1) return copyBow(bows[0].id);
+        uiDlg = null;
+        document.getElementById('ui-dialog-msg').innerText = tt('copyWhich');
+        document.getElementById('ui-dialog-btns').innerHTML = bows.map(b => `<button class="sec-btn" style="margin-top:0; grid-column:1 / -1;" onclick="uiDialogClose(false); copyBow(${b.id})">${esc(b.name || tt('bow'))}</button>`).join('') + `<button class="next-btn" style="margin-top:0; font-size:16px; padding:15px; grid-column:1 / -1;" onclick="uiDialogClose(false)">${tt('cancel')}</button>`;
+        document.getElementById('ui-dialog').style.display = 'flex';
+    }
+    function copyBow(id) {
+        const src = getBow(id); if (!src) return;
+        const c = JSON.parse(JSON.stringify(src));
+        c.id = Date.now(); c.name = `${src.name || tt('bow')} ${tt('copySuffix')}`;
+        c.setup = {}; c.crawls = {}; c.gaps = {}; c.tuning = [];
+        bowEdit = { id: null, draft: c }; renderBowForm(); showScreen('bow-screen');
+    }
     function addBow() { bowEdit = { id: null, draft: blankBow() }; renderBowForm(); showScreen('bow-screen'); }
     function openBow(id) { bowEdit = { id: id, draft: null }; renderBowForm(); showScreen('bow-screen'); }
     function curBow() { return bowEdit.id ? getBow(bowEdit.id) : bowEdit.draft; }
